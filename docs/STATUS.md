@@ -29,11 +29,11 @@ Last updated 30 Nov 2026, by Claude.
 
 ## Open work
 
-1. Real photos for the last 3 pieces: GRP-0005 Grip package (own bundle), LGT-0079 Barkan (`/equipment/barkan.jpg` does not exist), LGT-0081 "Pipelight Pank 88" (real product name unclear). CAM-0019 uses a DZOFilm family shot; swap for a photo of the actual kit. Then chapter polish.
-2. Replace `[YOUR BRAND]` in meta/copy once the public name is final (logo files are in `public/`).
-3. Optional: automatic WhatsApp alert to Omar on every hold (Meta WhatsApp Cloud API: business verification, approved template, per-message fee). Not started; only if Omar asks.
-4. PCA gaps: durable rate limits (both limiters are in-process `Map`s), reserve idempotency, decimal money, audit trail.
-5. Hosting gaps (see `docs/HOSTING-BACKEND-PLAN.md`): HSTS, nightly offsite backup, uptime check, fix `scripts/barakat-redeploy-app.sh`.
+1. (#40) Real photos for the last 3 pieces: GRP-0005 Grip package (own bundle), LGT-0079 Barkan (`/equipment/barkan.jpg` does not exist), LGT-0081 "Pipelight Pank 88" (real product name unclear). CAM-0019 uses a DZOFilm family shot; swap for a photo of the actual kit. Then chapter polish.
+2. (#41) Replace `[YOUR BRAND]` in meta/copy once the public name is final (logo files are in `public/`).
+3. (#42) Optional: automatic WhatsApp alert to Omar on every hold (Meta WhatsApp Cloud API: business verification, approved template, per-message fee). Not started; only if Omar asks.
+4. (#43) PCA gaps: durable rate limits (both limiters are in-process `Map`s), reserve idempotency, decimal money, audit trail.
+5. (#44) Hosting gaps (see `docs/HOSTING-BACKEND-PLAN.md`): HSTS, nightly offsite backup, uptime check, fix `scripts/barakat-redeploy-app.sh`.
 
 ## Next up, in order
 
@@ -76,3 +76,4 @@ Last updated 30 Nov 2026, by Claude.
 - 27 Nov, 9:10 PM Riyadh: PR #31 closed. Live DB photos set for LGT-0080 (Antari), GRP-0018 (Matthews flag), GRP-0031 (bounce board, replaces trampoline), CAM-0019 (DZO family shot). All 4 kit pages show them; image URLs return 200.
 - 29 Nov: Business WhatsApp saved in live `rental_settings`. Read fresh on every reserve (`getPublicBusinessWhatsapp`), so no redeploy. Not tested with a real hold.
 - 30 Nov: Matt Pocock engineering skills set up: `docs/agents/` (GitHub Issues tracker, default triage labels, single-context domain docs) plus an `## Agent skills` block in `CLAUDE.md`. Labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` created on GitHub.
+- 30 Nov: Open work filed as GitHub issues #40–#44 (`needs-triage`, `enhancement`).
