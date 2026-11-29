@@ -2,7 +2,7 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 29 Nov 2026, by Claude.
+Last updated 30 Nov 2026, by Claude.
 
 ## Now: idle, business WhatsApp set (`claude/business-whatsapp`)
 
@@ -75,3 +75,4 @@ Last updated 29 Nov 2026, by Claude.
 - 27 Nov, 7:55 PM Riyadh: Docs drift check. Removed the stale Cursor/Barakat handoff docs; hosting plan status refreshed.
 - 27 Nov, 9:10 PM Riyadh: PR #31 closed. Live DB photos set for LGT-0080 (Antari), GRP-0018 (Matthews flag), GRP-0031 (bounce board, replaces trampoline), CAM-0019 (DZO family shot). All 4 kit pages show them; image URLs return 200.
 - 29 Nov: Business WhatsApp saved in live `rental_settings`. Read fresh on every reserve (`getPublicBusinessWhatsapp`), so no redeploy. Not tested with a real hold.
+- 30 Nov: Matt Pocock engineering skills set up: `docs/agents/` (GitHub Issues tracker, default triage labels, single-context domain docs) plus an `## Agent skills` block in `CLAUDE.md`. Labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` created on GitHub.

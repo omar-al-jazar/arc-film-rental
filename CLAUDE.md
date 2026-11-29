@@ -39,3 +39,17 @@ The build uses the same placeholders as the `Dockerfile`, so it must pass withou
 ## Reporting to the user
 
 Keep it short and plain. Lead with what happened, use at most 5 numbered points, give times in Riyadh time, and end with one next action the user can do in under 2 minutes.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `omar-al-jazar/arcks-warehouse` (use `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root (created when needed). See `docs/agents/domain.md`.
