@@ -61,12 +61,12 @@ function toArDigits(n: number | string) {
 }
 
 const en: RentCopy = {
-  brandPlaceholder: "[YOUR BRAND]",
+  brandPlaceholder: "ARC",
   navHelp: "Need help?",
   navWhatsapp: "WhatsApp us",
   navAdmin: "Admin",
   localeSwitchTo: "العربية",
-  heroBrand: "[YOUR BRAND]",
+  heroBrand: "ARC",
   heroHeadline: "Film gear, held for your shoot.",
   heroSupport: "Pick a kit, choose dates in Riyadh, reserve a 10-minute hold.",
   heroCta: "Browse the gear",
@@ -109,17 +109,17 @@ const en: RentCopy = {
   rangeTaken: "That range includes a booked day.",
   daysUnit: (n) => (n === 1 ? "1 day" : `${n} days`),
   kitPhotoPlaceholder: "[ KIT PHOTO ]",
-  metaTitle: "Gear — [YOUR BRAND]",
+  metaTitle: "Gear — ARC",
   metaKitTitle: (name) => `${name} — reserve`,
 };
 
 const ar: RentCopy = {
-  brandPlaceholder: "[YOUR BRAND]",
+  brandPlaceholder: "ARC",
   navHelp: "تحتاج مساعدة؟",
   navWhatsapp: "راسلنا على واتساب",
   navAdmin: "الإدارة",
   localeSwitchTo: "English",
-  heroBrand: "[YOUR BRAND]",
+  heroBrand: "ARC",
   heroHeadline: "معدات تصوير محجوزة لتصويرك.",
   heroSupport: "اختر عدة، حدد التواريخ بالرياض، واحجزها ١٠ دقائق.",
   heroCta: "تصفح المعدات",
@@ -162,7 +162,7 @@ const ar: RentCopy = {
   rangeTaken: "هالمدى فيه يوم محجوز.",
   daysUnit: (n) => `${toArDigits(n)} ${n === 1 ? "يوم" : "أيام"}`,
   kitPhotoPlaceholder: "[ صورة العدة ]",
-  metaTitle: "المعدات — [YOUR BRAND]",
+  metaTitle: "المعدات — ARC",
   metaKitTitle: (name) => `${name} — احجز`,
 };
 
