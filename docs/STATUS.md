@@ -4,7 +4,7 @@ The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and 
 
 Last updated 30 Nov 2026, by Claude.
 
-## Now: idle, business WhatsApp set (`claude/business-whatsapp`)
+## Now: idle, ARC brand live (`claude/arc-live`)
 
 `https://arcfilmrental.com` serves `/rent` through the Cloudflare tunnel (`arc-rent` → Barakat `127.0.0.1:3001`). Porkbun NS → Cloudflare (`ace` / `haley`).
 
@@ -23,23 +23,22 @@ Last updated 30 Nov 2026, by Claude.
 | Photos for LGT-0080, GRP-0018, GRP-0031, CAM-0019 | Live in Barakat Postgres (hotlinked vendor images) |
 | Brag video | `brag-output/brag.mp4` on `main` |
 | Official domain / HTTPS | `arcfilmrental.com` live via Cloudflare tunnel |
-| Public brand string | `ARC` in hero, screen-reader logo label, and page titles, both locales (#41). Needs a Barakat redeploy to go live |
+| Public brand string | `ARC` in hero, screen-reader logo label, and page titles, both locales (#41). Live since 30 Nov, 10:04 PM |
 | Business WhatsApp | Set in live `rental_settings` (`9665…68`); reserve shows the wa.me button |
 | Owner alert on hold | Customer's WhatsApp button only. Omar chose WhatsApp over email/Telegram; no automatic alert |
 
 ## Open work
 
 1. (#40) Real photos for the last 3 pieces: GRP-0005 Grip package (own bundle), LGT-0079 Barkan (`/equipment/barkan.jpg` does not exist), LGT-0081 "Pipelight Pank 88" (real product name unclear). CAM-0019 uses a DZOFilm family shot; swap for a photo of the actual kit. Then chapter polish.
-2. (#46) Owner photo upload from Edit: private bucket, served at `/rent/photo/<name>` through the app. `ready-for-agent`; unblocks #40.
+2. Photo upload (#46) closed, not planned: Omar wants high-quality stock photos found online only.
 3. (#42) Optional: automatic WhatsApp alert to Omar on every hold (Meta WhatsApp Cloud API: business verification, approved template, per-message fee). Not started; only if Omar asks.
 4. (#43) PCA gaps: durable rate limits (both limiters are in-process `Map`s), reserve idempotency, decimal money, audit trail.
 5. (#44) Hosting gaps (see `docs/HOSTING-BACKEND-PLAN.md`): HSTS, nightly offsite backup, uptime check, fix `scripts/barakat-redeploy-app.sh`.
 
 ## Next up, in order
 
-1. Build #46 (photo upload), then Omar's own photos for #40; chapter polish.
-2. Redeploy Barakat so `ARC` goes live.
-3. PCA and hosting hardening.
+1. Stock photos for the pieces in #40; chapter polish.
+2. PCA and hosting hardening.
 
 ## Waiting on the user
 
@@ -78,3 +77,4 @@ Last updated 30 Nov 2026, by Claude.
 - 30 Nov: Matt Pocock engineering skills set up: `docs/agents/` (GitHub Issues tracker, default triage labels, single-context domain docs) plus an `## Agent skills` block in `CLAUDE.md`. Labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` created on GitHub.
 - 30 Nov: Open work filed as GitHub issues #40–#44 (`needs-triage`, `enhancement`).
 - 30 Nov: Public brand is `ARC` (#41); replaced `[YOUR BRAND]` in `lib/rent/i18n.ts`. #40 triaged `ready-for-human`; #46 (photo upload) filed and triaged `ready-for-agent`.
+- 30 Nov, 10:04 PM Riyadh: Rsynced `main` @ `997e58a` to Barakat and rebuilt the app. Title shows `ARC`; `/`, `/rent`, `/rent/gear`, `/rent/LGT-0080`, `/login` return 200. #46 closed: stock photos only.
