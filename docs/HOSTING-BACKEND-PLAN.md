@@ -32,7 +32,7 @@ Goal: customers reach ARC on **your domain over HTTPS**, while Barakat stays rec
    - **Open:** no `Strict-Transport-Security` header yet (`lib/security/headers.ts`). Add once the host is final.
 4. **What “official website” means in this codebase**
    - The public face is already `/rent` (hero, catalog, kit pages, Arabic).
-   - **Open:** replace `[YOUR BRAND]` in `lib/rent/i18n.ts` (hero and every public page title, both locales).
+   - **Done (#41):** public brand is `ARC` in `lib/rent/i18n.ts` (hero and every public page title, both locales).
    - **Done:** signed-out `/` redirects to `/rent` (`app/page.tsx`).
 5. **Split public vs staff access**
    - Public: domain → `/rent` (and maybe `/`).
