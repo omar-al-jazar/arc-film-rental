@@ -4,7 +4,7 @@ The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and 
 
 Last updated 1 Dec 2026, by Claude.
 
-## Now: bright hero redesign in review (`claude/hallmark-hero`)
+## Now: bright shop in review (#49, `claude/hallmark-hero`); pixel-art prototype next
 
 `https://arcfilmrental.com` serves `/rent` through the Cloudflare tunnel (`arc-rent` → Barakat `127.0.0.1:3001`). Porkbun NS → Cloudflare (`ace` / `haley`).
 
@@ -16,7 +16,7 @@ Last updated 1 Dec 2026, by Claude.
 |---|---|
 | Phase 1–2 + security + Arabic/Thmanyah | Live |
 | Shop hero + chapters + logo lockup | Merged (#32, `d2f640c`); live |
-| Bright hero (Hallmark redesign) | Daylight paper, R mark alone, support line shown; nav shows `ARC`. In review, not deployed |
+| Bright shop (Hallmark redesign, #49) | Whole `/rent` on daylight paper (nav stays dark); 3D CSS R turning in the hero; gear photos whole in a white 4:3 frame on chapters and kit page. In review, not deployed |
 | Junk photo filter | Merged (#33); live |
 | Chapter leads with a photo | Merged (#34); live |
 | CI (lint, tsc, tests, build) | Merged (#35, `8ce8f32`); runs on every PR and push to `main` |
@@ -80,3 +80,4 @@ Last updated 1 Dec 2026, by Claude.
 - 30 Nov: Open work filed as GitHub issues #40–#44 (`needs-triage`, `enhancement`).
 - 30 Nov: Public brand is `ARC` (#41); replaced `[YOUR BRAND]` in `lib/rent/i18n.ts`. #40 triaged `ready-for-human`; #46 (photo upload) filed and triaged `ready-for-agent`.
 - 1 Dec: Hero redesigned with Hallmark at Omar's request: bright daylight paper, the R mark alone (no wordmark), tungsten pool under it, support sentence now shown. Nav shows the `ARC` wordmark and its logo link uses `me-auto` (was `mr-auto`, which pushed it the wrong way in Arabic). Chapters below unchanged. Local dev DB needed migrations 0011–0013 to render `/rent`.
+- 1 Dec: Omar asked for the whole shop bright: `.rent` tokens are now light, `.rent-nav` keeps the dark slate. `text-primary` on paper uses `--primary-ink` (#9a5200). Chapters and the kit page show gear as product on paper (white 4:3 frame, `object-contain`), which fixes the black bars on the square Apple Box. Hero R is now a 3D CSS model (`components/rent/logo-3d.tsx`, hand-built from the flat logo) turning every 18s; hover pauses, reduced motion keeps it still.

@@ -108,34 +108,55 @@
 
 /* Public rental pages. Tungsten + daylight, scoped so the warehouse desk keeps ARC. */
 .rent {
-  --background: #0a0a0b;
-  --foreground: #f5f3f0;
-  --card: #141416;
-  --card-foreground: #f5f3f0;
-  --popover: #141416;
-  --popover-foreground: #f5f3f0;
+  --background: #f7f2ea;
+  --foreground: #15130f;
+  --card: #fffdf9;
+  --card-foreground: #15130f;
+  --popover: #fffdf9;
+  --popover-foreground: #15130f;
   --primary: #ffa534;
-  --primary-foreground: #0a0a0b;
-  --secondary: #1a1a1e;
-  --secondary-foreground: #f5f3f0;
-  --muted: #1a1a1e;
-  --muted-foreground: #9a9792;
-  --accent: #1a1a1e;
-  --accent-foreground: #f5f3f0;
-  --border: #2a2a2e;
-  --input: #2a2a2e;
-  --ring: #ffa534;
-  --daylight: #4da3ff;
-  --daylight-text: #9fcbff;
-  --daylight-bg: #16222e;
-  --daylight-line: #27465f;
-  --hero-paper: #f7f2ea;
-  --hero-paper-warm: #fbe3bd;
-  --hero-ink: #15130f;
-  --hero-ink-soft: #57514a;
+  --primary-foreground: #15130f;
+  --primary-ink: #9a5200;
+  --secondary: #ece4d6;
+  --secondary-foreground: #15130f;
+  --muted: #ece4d6;
+  --muted-foreground: #5f584f;
+  --accent: #ece4d6;
+  --accent-foreground: #15130f;
+  --border: #e0d6c6;
+  --input: #d6cab6;
+  --ring: #15130f;
+  --daylight: #2f7fd6;
+  --daylight-text: #1c4f86;
+  --daylight-bg: #e2eefb;
+  --daylight-line: #b7d2f0;
+  --paper-warm: #fbe3bd;
+  --steel-top: #f4f4f2;
+  --steel-front: #d6d6d3;
+  --steel-side: #8f8f8c;
+  --steel-back: #b9b9b6;
+  --steel-under: #6a6a67;
+  --product-paper: #ffffff;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), "Thmanyah Sans", sans-serif;
+}
+
+/* The shop is daylight paper; the top bar stays a dark slate. */
+.rent .rent-nav {
+  --background: #0a0a0b;
+  --foreground: #f5f3f0;
+  --muted-foreground: #9a9792;
+  --border: #2a2a2e;
+  --primary-ink: #ffa534;
+  --ring: #ffa534;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Amber stays the button colour; as text on paper it needs the deeper ink. */
+.rent .text-primary {
+  color: var(--primary-ink);
 }
 
 .rent ::selection {
@@ -152,14 +173,13 @@
 
 /* /rent hero: daylight paper, the R mark alone lit like a fixture with a tungsten pool under it. */
 .rent-hero {
-  color: var(--hero-ink);
   background:
-    radial-gradient(ellipse 60% 70% at 25% 55%, var(--hero-paper-warm), transparent 70%),
-    var(--hero-paper);
+    radial-gradient(ellipse 60% 70% at 25% 55%, var(--paper-warm), transparent 70%),
+    var(--background);
 }
 
 .rent-hero-support {
-  color: var(--hero-ink-soft);
+  color: var(--muted-foreground);
 }
 
 .rent-hero-stage::before {
@@ -172,8 +192,91 @@
   pointer-events: none;
 }
 
-.rent-hero-mark {
-  filter: drop-shadow(0 30px 28px color-mix(in oklab, var(--hero-ink) 28%, transparent));
+/* The R mark as a 3D object, turning slowly like gear on a turntable. Hover or focus pauses it. */
+.logo3d {
+  font-size: clamp(30px, 7vw, 58px);
+  width: 5em;
+  height: 7em;
+  margin-inline: auto;
+  perspective: 38em;
+}
+
+.logo3d-spin {
+  position: relative;
+  width: 5em;
+  height: 7em;
+  transform-style: preserve-3d;
+  transform: rotateX(-14deg) rotateY(-32deg);
+  animation: logo3d-turn 18s linear infinite;
+}
+
+.logo3d:hover .logo3d-spin {
+  animation-play-state: paused;
+}
+
+.logo3d-block {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.logo3d-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+}
+
+.logo3d-front {
+  background: var(--steel-front);
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.logo3d-back {
+  background: var(--steel-back);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+
+.logo3d-right,
+.logo3d-left {
+  width: var(--d);
+  left: calc((var(--w) - var(--d)) / 2);
+  background: var(--steel-side);
+}
+
+.logo3d-right {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+
+.logo3d-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+
+.logo3d-top,
+.logo3d-bottom {
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+}
+
+.logo3d-top {
+  background: var(--steel-top);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+
+.logo3d-bottom {
+  background: var(--steel-under);
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+
+@keyframes logo3d-turn {
+  from {
+    transform: rotateX(-14deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-14deg) rotateY(360deg);
+  }
 }
 
 .rent-hero-text,
@@ -195,7 +298,7 @@
 }
 
 .rent-hero-action:hover {
-  background-color: color-mix(in oklab, var(--primary) 85%, var(--hero-ink));
+  background-color: color-mix(in oklab, var(--primary) 85%, var(--foreground));
 }
 
 .rent-hero-action:active {
@@ -203,9 +306,18 @@
 }
 
 .rent-hero-action:focus-visible {
-  outline: 2px solid var(--hero-ink);
+  outline: 2px solid var(--foreground);
   outline-offset: 3px;
   transition: none;
+}
+
+/* Product on paper: every gear photo whole, in one white frame, whatever its shape. */
+.rent-product {
+  aspect-ratio: 4 / 3;
+  padding: clamp(16px, 4%, 40px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--product-paper);
 }
 
 @keyframes rent-hero-rise {
@@ -217,6 +329,11 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+html:has(.rent),
+html:has(.rent) body {
+  overflow-x: clip;
 }
 
 html:has(.rent) {
@@ -236,6 +353,10 @@ html:has(.rent) {
 
   .rent-hero-action {
     transition: none;
+  }
+
+  .logo3d-spin {
+    animation: none;
   }
 
   html:has(.rent) {
