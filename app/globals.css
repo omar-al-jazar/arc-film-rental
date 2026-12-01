@@ -1,3 +1,8 @@
+/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: full · scope: /rent hero + nav wordmark
+ * paper: oklch(0.96 0.012 80) · accent: oklch(0.80 0.16 66) · display: Thmanyah Serif Display · body: Thmanyah Sans · hero: Stage (text on the start columns, the lit lockup on the end) · nav: kept, ARC wordmark made visible · footer: kept · signature: the R mark alone on daylight paper, lit like a fixture with a tungsten pool under it
+ * axes: daylight/serif-display/tungsten · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, no real gear photo in the hero because every chapter below already leads with one; lit the brand's own 3D R mark, alone, instead of an empty wash */
+/* Hallmark · answered: scaffold skipped, tokens.css/base.css would restyle the staff app; hero uses the existing .rent tokens */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -124,9 +129,17 @@
   --daylight-text: #9fcbff;
   --daylight-bg: #16222e;
   --daylight-line: #27465f;
+  --hero-paper: #f7f2ea;
+  --hero-paper-warm: #fbe3bd;
+  --hero-ink: #15130f;
+  --hero-ink-soft: #57514a;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), "Thmanyah Sans", sans-serif;
+}
+
+.rent ::selection {
+  background: color-mix(in oklab, var(--primary) 40%, transparent);
 }
 
 .rent .font-heading {
@@ -137,45 +150,62 @@
   font-family: var(--font-display), var(--font-body), "Thmanyah Serif Display", sans-serif;
 }
 
-/* Full-bleed hero on /rent — tungsten wash + daylight rim, three staged motions. */
+/* /rent hero: daylight paper, the R mark alone lit like a fixture with a tungsten pool under it. */
 .rent-hero {
+  color: var(--hero-ink);
   background:
-    radial-gradient(ellipse 70% 55% at 70% 20%, color-mix(in oklab, var(--daylight) 22%, transparent), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 15% 80%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 65%),
-    linear-gradient(165deg, #121214 0%, #0a0a0b 55%, #0d1218 100%);
-}
-
-.rent-hero-glow {
-  background:
-    linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--primary) 8%, transparent) 58%, transparent 72%);
-  animation: rent-hero-pan 14s ease-in-out infinite alternate;
-}
-
-.rent-hero-grain {
-  opacity: 0.35;
-  background-image:
-    repeating-linear-gradient(
-      -12deg,
-      transparent 0 11px,
-      color-mix(in oklab, var(--foreground) 4%, transparent) 11px 12px
-    );
-  mask-image: linear-gradient(to bottom, black 40%, transparent 95%);
-}
-
-.rent-hero-brand {
-  animation: rent-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.rent-hero-title {
-  animation: rent-hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    radial-gradient(ellipse 60% 70% at 25% 55%, var(--hero-paper-warm), transparent 70%),
+    var(--hero-paper);
 }
 
 .rent-hero-support {
-  animation: rent-hero-rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  color: var(--hero-ink-soft);
 }
 
-.rent-hero-cta {
-  animation: rent-hero-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+.rent-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% -25%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 34% 14% at 50% 90%, color-mix(in oklab, var(--primary) 55%, transparent), transparent);
+  pointer-events: none;
+}
+
+.rent-hero-mark {
+  filter: drop-shadow(0 30px 28px color-mix(in oklab, var(--hero-ink) 28%, transparent));
+}
+
+.rent-hero-text,
+.rent-hero-stage {
+  animation: rent-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rent-hero-stage {
+  animation-delay: 0.12s;
+}
+
+.rent-hero-title {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.rent-hero-action {
+  transition: transform 160ms ease-out, background-color 160ms ease-out;
+}
+
+.rent-hero-action:hover {
+  background-color: color-mix(in oklab, var(--primary) 85%, var(--hero-ink));
+}
+
+.rent-hero-action:active {
+  transform: scale(0.97);
+}
+
+.rent-hero-action:focus-visible {
+  outline: 2px solid var(--hero-ink);
+  outline-offset: 3px;
+  transition: none;
 }
 
 @keyframes rent-hero-rise {
@@ -189,15 +219,6 @@
   }
 }
 
-@keyframes rent-hero-pan {
-  from {
-    transform: translate3d(-2%, 0, 0) scale(1.02);
-  }
-  to {
-    transform: translate3d(2%, -1%, 0) scale(1.06);
-  }
-}
-
 html:has(.rent) {
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
@@ -208,12 +229,13 @@ html:has(.rent) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rent-hero-glow,
-  .rent-hero-brand,
-  .rent-hero-title,
-  .rent-hero-support,
-  .rent-hero-cta {
+  .rent-hero-text,
+  .rent-hero-stage {
     animation: none;
+  }
+
+  .rent-hero-action {
+    transition: none;
   }
 
   html:has(.rent) {
