@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { addToCart } from "@/app/actions/rent-cart-actions";
 import KitBooking from "@/components/rent/kit-booking";
+import { buttonVariants } from "@/components/ui/button";
+import { getCart } from "@/lib/rent/cart";
 import {
   availabilityFor,
   getPublicDeliveryFee,
@@ -25,11 +28,13 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
   const locale = await getRentLocale();
   const copy = rentCopy(locale);
 
-  const [availability, deliveryFeeSar, zones] = await Promise.all([
+  const [availability, deliveryFeeSar, zones, cart] = await Promise.all([
     availabilityFor(gear),
     getPublicDeliveryFee(),
     listPublicDeliveryZones(),
+    getCart(),
   ]);
+  const inCart = cart.includes(gear.barcode);
   const freeOnStrip = availability.free;
 
   return (
@@ -119,14 +124,29 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
           </section>
         </div>
 
-        <KitBooking
-          barcode={gear.barcode}
-          dayRateSar={gear.dayRateSar}
-          zones={zones}
-          fallbackFeeSar={deliveryFeeSar}
-          days={availability.days}
-          locale={locale}
-        />
+        <div className="flex w-full flex-col gap-3 lg:sticky lg:top-6 lg:w-[340px]">
+          <KitBooking
+            pieces={[{ barcode: gear.barcode, dayRateSar: gear.dayRateSar }]}
+            zones={zones}
+            fallbackFeeSar={deliveryFeeSar}
+            days={availability.days}
+            locale={locale}
+          />
+          {inCart ? (
+            <p className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">{copy.inCart}</span>
+              <Link href="/rent/cart" className="font-semibold text-primary hover:underline">
+                {copy.viewCart}
+              </Link>
+            </p>
+          ) : (
+            <form action={addToCart.bind(null, gear.barcode)}>
+              <button type="submit" className={buttonVariants({ variant: "outline", className: "h-11 w-full text-base" })}>
+                {copy.addToCart}
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </main>
   );

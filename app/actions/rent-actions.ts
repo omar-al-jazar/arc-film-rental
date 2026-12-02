@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/server";
-import { parseForm } from "@/lib/validation";
+import { parseInput } from "@/lib/validation";
 import { reserveSchema } from "@/lib/schemas/rent";
 import {
   availabilityFor,
@@ -17,6 +17,7 @@ import {
   reserveErrors,
   type RentLocale,
 } from "@/lib/rent/i18n";
+import { saveCart, saveLastHold } from "@/lib/rent/cart";
 import { allowIp, allowPhone, clientIp } from "@/lib/rent/rate-limit";
 import { holdRequestText, whatsappLink } from "@/lib/rent/whatsapp";
 
@@ -31,7 +32,11 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   const localeHint: RentLocale =
     typeof localeRaw === "string" && isRentLocale(localeRaw) ? localeRaw : "ar";
 
-  const parsed = parseForm(reserveSchema, formData);
+  // Object.fromEntries keeps one value per name; the cart sends one `barcode` field per piece.
+  const parsed = parseInput(reserveSchema, {
+    ...Object.fromEntries(formData),
+    barcodes: formData.getAll("barcode"),
+  });
   if (!parsed.ok) return { error: localizeReserveFormError(parsed.error, localeHint) };
 
   const locale: RentLocale = isRentLocale(parsed.data.locale) ? parsed.data.locale : "ar";
@@ -41,9 +46,10 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   if (!allowIp(ip)) return { error: err.rateIp };
   if (!(await allowPhone(parsed.data.phone))) return { error: err.ratePhone };
 
-  const gear = await getPublicGear(parsed.data.barcode);
-  if (!gear) return { error: err.missing };
-  if (gear.status === "maintenance") return { error: err.maintenance };
+  const gears = await Promise.all(parsed.data.barcodes.map((code) => getPublicGear(code)));
+  if (gears.some((gear) => !gear)) return { error: err.missing };
+  const pieces = gears.filter((gear) => gear != null);
+  if (pieces.some((gear) => gear.status === "maintenance")) return { error: err.maintenance };
 
   const today = riyadhToday();
   if (parsed.data.start < today) return { error: err.past };
@@ -51,50 +57,60 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   const days = rentalDays(parsed.data.start, parsed.data.end);
   if (days < 1) return { error: err.returnAfter };
 
-  const [{ days: strip }, businessWhatsapp, delivery] = await Promise.all([
-    availabilityFor(gear),
+  const [strips, businessWhatsapp, delivery] = await Promise.all([
+    Promise.all(pieces.map((gear) => availabilityFor(gear))),
     getPublicBusinessWhatsapp(),
     resolveDeliveryFee(
       parsed.data.fulfilment === "delivery" ? parsed.data.deliveryZone : undefined
     ),
   ]);
   const wanted = Array.from({ length: days }, (_, index) => addDays(parsed.data.start, index));
-  const outside = wanted.some((day) => !strip.some((entry) => entry.date === day));
-  const blocked = wanted.some((day) => strip.find((entry) => entry.date === day)?.booked);
-  if (outside || blocked) return { error: err.taken };
+  for (const { days: strip } of strips) {
+    const outside = wanted.some((day) => !strip.some((entry) => entry.date === day));
+    const blocked = wanted.some((day) => strip.find((entry) => entry.date === day)?.booked);
+    if (outside || blocked) return { error: err.taken };
+  }
 
   if (parsed.data.fulfilment === "delivery" && delivery.zoneId == null) {
     return { error: err.zone };
   }
-
-  // Price from the stored day rate and zone fee only. Never accept an amount from the form.
-  const priced = quote(days, gear.dayRateSar, parsed.data.fulfilment, delivery.feeSar);
 
   const admin = createAdminClient();
   const now = new Date();
   await admin
     .from("bookings")
     .update({ status: "cancelled" })
-    .eq("equipment_id", gear.id)
+    .in(
+      "equipment_id",
+      pieces.map((gear) => gear.id)
+    )
     .eq("status", "held")
     .lte("held_until", now.toISOString());
 
+  // One row per piece, one insert: Postgres holds all of them or none (the overlap constraint fails the whole statement).
+  // Price from stored day rates and the zone fee only; the delivery fee is charged once, on the first piece.
+  // shortcut: rows of one cart share customer, dates and hold time but no cart id; add one if Owner needs to act on a cart as a unit.
   const heldUntil = new Date(now.getTime() + HOLD_MINUTES * 60 * 1000);
-  const { error } = await admin.from("bookings").insert({
-    equipment_id: gear.id,
-    start_date: parsed.data.start,
-    end_date: parsed.data.end,
-    fulfilment: parsed.data.fulfilment,
-    status: "held",
-    held_until: heldUntil.toISOString(),
-    customer_name: parsed.data.name,
-    customer_phone: parsed.data.phone,
-    day_rate_sar: gear.dayRateSar,
-    delivery_fee_sar: priced.fee,
-    delivery_zone_id: parsed.data.fulfilment === "delivery" ? delivery.zoneId : null,
-    vat_sar: priced.vat,
-    total_sar: priced.total,
-  });
+  const { error } = await admin.from("bookings").insert(
+    pieces.map((gear, index) => {
+      const priced = quote(days, gear.dayRateSar, parsed.data.fulfilment, index === 0 ? delivery.feeSar : 0);
+      return {
+        equipment_id: gear.id,
+        start_date: parsed.data.start,
+        end_date: parsed.data.end,
+        fulfilment: parsed.data.fulfilment,
+        status: "held" as const,
+        held_until: heldUntil.toISOString(),
+        customer_name: parsed.data.name,
+        customer_phone: parsed.data.phone,
+        day_rate_sar: gear.dayRateSar,
+        delivery_fee_sar: priced.fee,
+        delivery_zone_id: parsed.data.fulfilment === "delivery" ? delivery.zoneId : null,
+        vat_sar: priced.vat,
+        total_sar: priced.total,
+      };
+    })
+  );
 
   if (error) {
     if (error.code === "23P01") return { error: err.race };
@@ -102,20 +118,25 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
     return { error: err.save };
   }
 
-  revalidatePath(`/rent/${gear.barcode}`);
+  for (const gear of pieces) revalidatePath(`/rent/${gear.barcode}`);
+  revalidatePath("/rent", "layout");
   revalidatePath("/owner/bookings");
   const text = holdRequestText(
     {
       customerName: parsed.data.name,
-      gearName: gear.name,
-      barcode: gear.barcode,
+      items: pieces.map((gear) => ({ name: gear.name, barcode: gear.barcode })),
       start: parsed.data.start,
       end: parsed.data.end,
     },
     locale
   );
-  return {
+  const result = {
     heldUntil: heldUntil.toISOString(),
     whatsappUrl: businessWhatsapp ? whatsappLink(businessWhatsapp, text) : undefined,
   };
+  if (parsed.data.fromCart) {
+    await saveLastHold(result);
+    await saveCart([]);
+  }
+  return result;
 }
