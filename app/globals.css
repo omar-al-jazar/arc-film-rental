@@ -134,10 +134,6 @@
   --product-paper: #ffffff;
   --sun-core: #fff6dc;
   --sun-glow: #ffb547;
-  --arcade-night: #140a24;
-  --arcade-dusk: #3a0f52;
-  --arcade-glow: #ff4fa0;
-  --arcade-neon: #29e6ff;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), "Thmanyah Sans", sans-serif;
@@ -183,48 +179,6 @@
   color: var(--muted-foreground);
 }
 
-.hero-mark-stage:has(.logo-lit)::before {
-  content: "";
-  position: absolute;
-  inset: -20% -10% -25%;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 34% 14% at 50% 90%, color-mix(in oklab, var(--primary) 55%, transparent), transparent);
-  pointer-events: none;
-  animation: logo-shadow 6s ease-in-out infinite;
-}
-
-/* The R exactly as drawn. A lamp sweeps across it and its shadow answers, so it reads as a lit object. */
-.logo-lit {
-  position: relative;
-  animation: logo-float 6s ease-in-out infinite;
-}
-
-.logo-lit::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--paper-warm) 55%, transparent) 50%, transparent 60%) 0 0 / 300% 100% no-repeat;
-  -webkit-mask: url("/lighting-mark.svg") center / contain no-repeat;
-  mask: url("/lighting-mark.svg") center / contain no-repeat;
-  mix-blend-mode: screen;
-  animation: logo-sheen 6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.logo-lit:hover,
-.logo-lit:hover::after,
-.hero-mark-stage:hover::before {
-  animation-play-state: paused;
-}
-
-/* Logo switcher under the R: original, sun, arcade. */
-.hero-mark {
-  display: grid;
-  justify-items: center;
-  gap: 22px;
-}
-
 .hero-mark-stage {
   position: relative;
   isolation: isolate;
@@ -234,43 +188,11 @@
   min-height: clamp(300px, 46vw, 480px);
 }
 
-.hero-mark-modes {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--card) 80%, transparent);
-}
-
-.hero-mark-modes button {
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--muted-foreground);
-  transition: background-color 160ms ease-out, color 160ms ease-out;
-}
-
-.hero-mark-modes button:hover {
-  color: var(--foreground);
-}
-
-.hero-mark-modes button[aria-pressed="true"] {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.hero-mark-modes button:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-/* Sun: a warm sun circles the R like a day over a planet; faces relight and the shadow swings. */
+/* Hero R: a warm sun circles it like a day over a planet; faces relight and the shadow swings. */
 .sun-stage {
   position: relative;
   width: min(220px, 52vw);
+  margin-inline: auto;
   display: grid;
   place-items: center;
 }
@@ -310,83 +232,16 @@
   z-index: 1;
 }
 
+@media (min-width: 1024px) {
+  .sun-stage {
+    width: min(320px, 100%);
+  }
+}
+
 @keyframes sun-breathe {
   50% {
     filter: brightness(1.08);
     scale: 1.06;
-  }
-}
-
-/* Arcade: the R floats over a neon grid that runs toward you. */
-.arcade-screen {
-  position: relative;
-  width: min(340px, 80vw);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid var(--foreground);
-  background: linear-gradient(180deg, var(--arcade-night) 0%, var(--arcade-dusk) 52%, color-mix(in oklab, var(--arcade-glow) 55%, var(--arcade-dusk)) 60%, var(--arcade-night) 61%);
-  display: grid;
-  place-items: center;
-}
-
-.arcade-floor {
-  position: absolute;
-  inset: 60% 0 0;
-  perspective: 220px;
-  overflow: hidden;
-}
-
-.arcade-grid {
-  position: absolute;
-  inset: -100% -60% 0;
-  transform: rotateX(62deg);
-  transform-origin: 50% 100%;
-  background-image:
-    linear-gradient(90deg, var(--arcade-glow) 2px, transparent 2px),
-    linear-gradient(var(--arcade-glow) 2px, transparent 2px);
-  background-size: 34px 34px;
-  animation: arcade-run 1.2s linear infinite;
-  opacity: 0.85;
-}
-
-.arcade-float {
-  position: relative;
-  width: 46%;
-  margin-top: -8%;
-  animation: arcade-bob 2.4s steps(6) infinite;
-}
-
-.arcade-mark {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 6px var(--arcade-neon)) drop-shadow(0 0 18px var(--arcade-glow));
-  animation: arcade-spin 4.8s steps(16) infinite;
-}
-
-@keyframes arcade-run {
-  to {
-    background-position: 0 34px;
-  }
-}
-
-@keyframes arcade-bob {
-  50% {
-    transform: translateY(-14px);
-  }
-}
-
-@keyframes arcade-spin {
-  0%,
-  40% {
-    transform: scaleX(1);
-  }
-  60% {
-    transform: scaleX(-1);
-  }
-  80%,
-  100% {
-    transform: scaleX(1);
   }
 }
 
@@ -429,30 +284,6 @@
   50% {
     transform: scaleX(0.82);
     opacity: 0.6;
-  }
-}
-
-@keyframes logo-float {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes logo-sheen {
-  0%,
-  20% {
-    background-position: 100% 0;
-  }
-  70%,
-  100% {
-    background-position: 0% 0;
-  }
-}
-
-@keyframes logo-shadow {
-  50% {
-    transform: scaleX(0.86);
-    opacity: 0.75;
   }
 }
 
@@ -532,13 +363,7 @@ html:has(.rent) {
     transition: none;
   }
 
-  .logo-lit,
-  .logo-lit::after,
-  .hero-mark-stage::before,
   .sun-orb,
-  .arcade-grid,
-  .arcade-float,
-  .arcade-mark,
   .rent-float img,
   .rent-float::after {
     animation: none;
