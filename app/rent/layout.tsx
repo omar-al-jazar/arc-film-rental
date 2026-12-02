@@ -59,6 +59,7 @@ export default async function RentLayout({ children }: LayoutProps<"/rent">) {
               {copy.navWhatsapp}
             </a>
           ) : null}
+          <p className="basis-full text-xs">{copy.vatNote}</p>
         </div>
       </footer>
       <span className="sr-only">{copy.brandPlaceholder}</span>

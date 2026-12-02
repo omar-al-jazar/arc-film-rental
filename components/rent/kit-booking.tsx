@@ -193,9 +193,9 @@ export default function KitBooking({
               label={fulfilment === "delivery" ? copy.feeDelivery : copy.feeCollect}
               value={money(priced.fee, "[FEE]")}
             />
-            <PriceRow label={copy.vat} value={money(priced.vat, "[VAT]")} />
             <Separator />
             <PriceRow label={copy.total} value={money(priced.total, "[TOTAL]")} strong />
+            <PriceRow label={copy.vat} value={money(priced.vat, "[VAT]")} />
           </div>
 
           <FieldGroup>

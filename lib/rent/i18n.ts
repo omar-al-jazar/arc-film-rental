@@ -41,6 +41,7 @@ export type RentCopy = {
   feeDelivery: string;
   feeCollect: string;
   vat: string;
+  vatNote: string;
   total: string;
   name: string;
   phone: string;
@@ -93,7 +94,8 @@ const en: RentCopy = {
   chooseZone: "Choose a zone",
   feeDelivery: "Riyadh delivery + pickup",
   feeCollect: "Collect from the workshop",
-  vat: "VAT 15%",
+  vat: "Includes VAT 15%",
+  vatNote: "All prices on this site include 15% VAT.",
   total: "Total",
   name: "Name",
   phone: "WhatsApp",
@@ -146,7 +148,8 @@ const ar: RentCopy = {
   chooseZone: "اختر المنطقة",
   feeDelivery: "توصيل واستلام بالرياض",
   feeCollect: "استلام من الورشة",
-  vat: "ضريبة 15%",
+  vat: "يشمل ضريبة القيمة المضافة 15%",
+  vatNote: "جميع الأسعار في الموقع شاملة ضريبة القيمة المضافة 15%.",
   total: "الإجمالي",
   name: "الاسم",
   phone: "واتساب",
