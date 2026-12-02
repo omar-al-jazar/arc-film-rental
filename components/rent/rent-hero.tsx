@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroMark from "@/components/rent/hero-mark";
 import HeroScrollLink from "@/components/rent/hero-scroll-link";
 import type { RentCopy } from "@/lib/rent/i18n";
 
@@ -21,19 +21,7 @@ export default function RentHero({ copy }: { copy: RentCopy }) {
           </HeroScrollLink>
         </div>
         <div className="rent-hero-stage relative order-first min-w-0 lg:order-none">
-          {/* The original drawing, untouched; only the light and its shadow move. */}
-          <div className="logo-lit mx-auto w-[min(220px,52vw)] lg:w-[min(340px,100%)]">
-            <Image
-              src="/lighting-mark.svg"
-              unoptimized
-              alt="Lighting Equipment"
-              width={400}
-              height={541}
-              priority
-              sizes="(min-width: 1024px) 340px, 52vw"
-              className="relative h-auto w-full"
-            />
-          </div>
+          <HeroMark copy={copy.heroMark} />
         </div>
       </div>
     </section>

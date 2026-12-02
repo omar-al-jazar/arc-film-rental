@@ -12,6 +12,7 @@ export type RentCopy = {
   heroHeadline: string;
   heroSupport: string;
   heroCta: string;
+  heroMark: { label: string; original: string; sun: string; arcade: string };
   gearHeading: string;
   gearSupport: string;
   gearEmpty: string;
@@ -70,6 +71,7 @@ const en: RentCopy = {
   heroHeadline: "Film gear, held for your shoot.",
   heroSupport: "Pick a kit, choose dates in Riyadh, reserve a 10-minute hold.",
   heroCta: "Browse the gear",
+  heroMark: { label: "Logo style", original: "Original", sun: "Sun", arcade: "Arcade" },
   gearHeading: "The gear",
   gearSupport: "Open a piece, see the day rate, and hold it for your shoot.",
   gearEmpty: "No gear is listed yet.",
@@ -123,6 +125,7 @@ const ar: RentCopy = {
   heroHeadline: "معدات تصوير محجوزة لتصويرك.",
   heroSupport: "اختر عدة، حدد التواريخ بالرياض، واحجزها ١٠ دقائق.",
   heroCta: "تصفح المعدات",
+  heroMark: { label: "شكل الشعار", original: "الأصلي", sun: "الشمس", arcade: "أركيد" },
   gearHeading: "المعدات",
   gearSupport: "افتح القطعة، شوف سعر اليوم، واحجزها لتصويرك. أسماء المعدات بالإنجليزي.",
   gearEmpty: "ما فيه معدات مدرجة الحين.",

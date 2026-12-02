@@ -132,6 +132,12 @@
   --daylight-line: #b7d2f0;
   --paper-warm: #fbe3bd;
   --product-paper: #ffffff;
+  --sun-core: #fff6dc;
+  --sun-glow: #ffb547;
+  --arcade-night: #140a24;
+  --arcade-dusk: #3a0f52;
+  --arcade-glow: #ff4fa0;
+  --arcade-neon: #29e6ff;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), "Thmanyah Sans", sans-serif;
@@ -177,7 +183,7 @@
   color: var(--muted-foreground);
 }
 
-.rent-hero-stage::before {
+.hero-mark-stage:has(.logo-lit)::before {
   content: "";
   position: absolute;
   inset: -20% -10% -25%;
@@ -208,8 +214,222 @@
 
 .logo-lit:hover,
 .logo-lit:hover::after,
-.rent-hero-stage:hover::before {
+.hero-mark-stage:hover::before {
   animation-play-state: paused;
+}
+
+/* Logo switcher under the R: original, sun, arcade. */
+.hero-mark {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.hero-mark-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  min-height: clamp(300px, 46vw, 480px);
+}
+
+.hero-mark-modes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+}
+
+.hero-mark-modes button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.hero-mark-modes button:hover {
+  color: var(--foreground);
+}
+
+.hero-mark-modes button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.hero-mark-modes button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Sun: a warm sun circles the R like a day over a planet; faces relight and the shadow swings. */
+.sun-stage {
+  position: relative;
+  width: min(220px, 52vw);
+  display: grid;
+  place-items: center;
+}
+
+.sun-mark {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 calc(var(--rim, 0) * 22px) color-mix(in oklab, var(--sun-glow) 80%, transparent));
+}
+
+.sun-orb {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun-core) 0 28%, var(--sun-glow) 55%, transparent 72%);
+  box-shadow: 0 0 60px 26px color-mix(in oklab, var(--sun-glow) 45%, transparent);
+  pointer-events: none;
+  animation: sun-breathe 3.2s ease-in-out infinite;
+}
+
+.sun-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  width: 70%;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--foreground) 70%, transparent), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes sun-breathe {
+  50% {
+    filter: brightness(1.08);
+    scale: 1.06;
+  }
+}
+
+/* Arcade: the R floats over a neon grid that runs toward you. */
+.arcade-screen {
+  position: relative;
+  width: min(340px, 80vw);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--foreground);
+  background: linear-gradient(180deg, var(--arcade-night) 0%, var(--arcade-dusk) 52%, color-mix(in oklab, var(--arcade-glow) 55%, var(--arcade-dusk)) 60%, var(--arcade-night) 61%);
+  display: grid;
+  place-items: center;
+}
+
+.arcade-floor {
+  position: absolute;
+  inset: 60% 0 0;
+  perspective: 220px;
+  overflow: hidden;
+}
+
+.arcade-grid {
+  position: absolute;
+  inset: -100% -60% 0;
+  transform: rotateX(62deg);
+  transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(90deg, var(--arcade-glow) 2px, transparent 2px),
+    linear-gradient(var(--arcade-glow) 2px, transparent 2px);
+  background-size: 34px 34px;
+  animation: arcade-run 1.2s linear infinite;
+  opacity: 0.85;
+}
+
+.arcade-float {
+  position: relative;
+  width: 46%;
+  margin-top: -8%;
+  animation: arcade-bob 2.4s steps(6) infinite;
+}
+
+.arcade-mark {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 6px var(--arcade-neon)) drop-shadow(0 0 18px var(--arcade-glow));
+  animation: arcade-spin 4.8s steps(16) infinite;
+}
+
+@keyframes arcade-run {
+  to {
+    background-position: 0 34px;
+  }
+}
+
+@keyframes arcade-bob {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes arcade-spin {
+  0%,
+  40% {
+    transform: scaleX(1);
+  }
+  60% {
+    transform: scaleX(-1);
+  }
+  80%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Camera chapter: the camera itself, cut out, floating over its own shadow. */
+.rent-float {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 8% 12%;
+}
+
+.rent-float img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  animation: gear-float 5s ease-in-out infinite;
+}
+
+.rent-float::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 4%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--foreground) 45%, transparent), transparent);
+  filter: blur(4px);
+  animation: gear-shadow 5s ease-in-out infinite;
+}
+
+@keyframes gear-float {
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes gear-shadow {
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.6;
+  }
 }
 
 @keyframes logo-float {
@@ -314,7 +534,13 @@ html:has(.rent) {
 
   .logo-lit,
   .logo-lit::after,
-  .rent-hero-stage::before {
+  .hero-mark-stage::before,
+  .sun-orb,
+  .arcade-grid,
+  .arcade-float,
+  .arcade-mark,
+  .rent-float img,
+  .rent-float::after {
     animation: none;
   }
 
