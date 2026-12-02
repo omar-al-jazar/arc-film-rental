@@ -21,7 +21,7 @@ export default function RentHero({ copy }: { copy: RentCopy }) {
           </HeroScrollLink>
         </div>
         <div className="rent-hero-stage relative order-first min-w-0 lg:order-none">
-          <HeroMark copy={copy.heroMark} />
+          <HeroMark />
         </div>
       </div>
     </section>

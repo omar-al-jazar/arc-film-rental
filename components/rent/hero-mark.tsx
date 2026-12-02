@@ -1,12 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
 import { MARK_DEFS, MARK_POLYGONS, MARK_VIEWBOX, type MarkFace } from "@/lib/rent/mark-svg";
-import type { RentCopy } from "@/lib/rent/i18n";
-
-type Mode = "original" | "sun" | "arcade";
-const MODES: Mode[] = ["original", "sun", "arcade"];
 
 // Screen azimuth each face points to (0 = left, 90 = toward the viewer, 180 = right).
 const FACE_AZ: Record<Exclude<MarkFace, "top">, number> = { y: 45, x: 135 };
@@ -105,50 +100,10 @@ function SunMark() {
   );
 }
 
-function ArcadeMark() {
+export default function HeroMark() {
   return (
-    <div className="arcade-screen">
-      <div className="arcade-floor" aria-hidden="true">
-        <div className="arcade-grid" />
-      </div>
-      <div className="arcade-float">
-        <Image src="/lighting-mark.svg" unoptimized alt="Lighting Equipment" width={400} height={541} className="arcade-mark" />
-      </div>
-    </div>
-  );
-}
-
-export default function HeroMark({ copy }: { copy: RentCopy["heroMark"] }) {
-  const [mode, setMode] = useState<Mode>("original");
-
-  return (
-    <div className="hero-mark">
-      <div className="hero-mark-stage">
-        {mode === "original" ? (
-          <div className="logo-lit mx-auto w-[min(220px,52vw)] lg:w-[min(340px,100%)]">
-            <Image
-              src="/lighting-mark.svg"
-              unoptimized
-              alt="Lighting Equipment"
-              width={400}
-              height={541}
-              priority
-              className="relative h-auto w-full"
-            />
-          </div>
-        ) : mode === "sun" ? (
-          <SunMark />
-        ) : (
-          <ArcadeMark />
-        )}
-      </div>
-      <div className="hero-mark-modes" role="group" aria-label={copy.label}>
-        {MODES.map((m) => (
-          <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
-            {copy[m]}
-          </button>
-        ))}
-      </div>
+    <div className="hero-mark-stage">
+      <SunMark />
     </div>
   );
 }
