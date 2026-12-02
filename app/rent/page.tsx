@@ -35,33 +35,34 @@ export default async function RentIndexPage() {
           <section
             key={chapter.category}
             id={chapter.category}
-            className="rent-chapter relative flex min-h-[100svh] items-end overflow-hidden bg-black"
+            className="rent-chapter flex min-h-[100svh] items-center border-t border-border"
           >
-            {item.imageUrl ? (
-              // Warehouse photos are already hosted URLs. Contain keeps a wide fixture sharp.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={item.imageUrl} alt="" className="absolute inset-0 size-full object-contain" />
-            ) : (
-              <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,color-mix(in_oklab,var(--primary)_32%,transparent),transparent_60%),#0a0a0b]" />
-            )}
-            <span className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/45 to-black/10 ltr:bg-gradient-to-r" />
-            <div className="relative z-10 flex w-full max-w-3xl flex-col items-start gap-6 px-6 pb-16 md:px-10">
-              <h2 className="font-heading text-6xl leading-none font-bold sm:text-8xl">
-                {copy.category[chapter.category]}
-              </h2>
-              <p className="font-heading text-3xl leading-tight font-bold sm:text-4xl">{item.name}</p>
-              {item.dayRateSar != null ? (
-                <p className="flex items-baseline gap-2 text-lg text-primary">
-                  <span dir="ltr">{formatSar(item.dayRateSar, "")}</span>
-                  <span>{day}</span>
-                </p>
-              ) : null}
-              <Link
-                href={`/rent/${item.barcode}`}
-                className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground"
-              >
-                {copy.reserve}
-              </Link>
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+              <div className="flex min-w-0 flex-col items-start gap-6">
+                <h2 className="font-heading text-6xl leading-none font-bold sm:text-8xl">
+                  {copy.category[chapter.category]}
+                </h2>
+                <p className="font-heading text-3xl leading-tight font-bold sm:text-4xl">{item.name}</p>
+                {item.dayRateSar != null ? (
+                  <p className="flex items-baseline gap-2 text-lg text-primary">
+                    <span dir="ltr">{formatSar(item.dayRateSar, "")}</span>
+                    <span>{day}</span>
+                  </p>
+                ) : null}
+                <Link
+                  href={`/rent/${item.barcode}`}
+                  className="rent-hero-action inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground"
+                >
+                  {copy.reserve}
+                </Link>
+              </div>
+              <div className="rent-product order-first lg:order-none">
+                {item.imageUrl ? (
+                  // Vendor photos come in every shape; the white frame shows each one whole, no crop, no bars.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.imageUrl} alt={item.name} className="size-full object-contain" />
+                ) : null}
+              </div>
             </div>
           </section>
         );

@@ -7,9 +7,12 @@ export default function RentNav({ locale }: { locale: RentLocale }) {
   const copy = rentCopy(locale);
 
   return (
-    <header className="border-b border-border">
+    <header className="rent-nav border-b border-border">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-6 px-6 py-4">
-        <Link href="/rent" className="mr-auto" aria-label="Lighting Equipment">
+        <Link
+          href="/rent"
+          className="me-auto flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        >
           <Image
             src="/lighting-mark.png"
             alt=""
@@ -17,6 +20,9 @@ export default function RentNav({ locale }: { locale: RentLocale }) {
             height={541}
             className="h-10 w-10 object-contain"
           />
+          <span className="font-heading text-2xl font-bold leading-none" dir="ltr">
+            {copy.heroBrand}
+          </span>
         </Link>
         <Link href="/login" className="text-[13px] text-muted-foreground hover:text-foreground">
           {copy.navAdmin}

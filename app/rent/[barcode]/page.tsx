@@ -50,7 +50,7 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
             <img
               src={gear.imageUrl}
               alt={gear.name}
-              className="aspect-video w-full rounded-xl border border-border object-cover"
+              className="rent-product w-full object-contain"
             />
           ) : (
             <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-border bg-secondary text-xs font-semibold text-muted-foreground">
