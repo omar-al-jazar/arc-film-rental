@@ -199,8 +199,8 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--paper-warm) 55%, transparent) 50%, transparent 60%) 0 0 / 300% 100% no-repeat;
-  -webkit-mask: url("/lighting-mark.png") center / contain no-repeat;
-  mask: url("/lighting-mark.png") center / contain no-repeat;
+  -webkit-mask: url("/lighting-mark.svg") center / contain no-repeat;
+  mask: url("/lighting-mark.svg") center / contain no-repeat;
   mix-blend-mode: screen;
   animation: logo-sheen 6s ease-in-out infinite;
   pointer-events: none;
