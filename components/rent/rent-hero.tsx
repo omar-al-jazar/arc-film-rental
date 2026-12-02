@@ -24,7 +24,8 @@ export default function RentHero({ copy }: { copy: RentCopy }) {
           {/* The original drawing, untouched; only the light and its shadow move. */}
           <div className="logo-lit mx-auto w-[min(220px,52vw)] lg:w-[min(340px,100%)]">
             <Image
-              src="/lighting-mark.png"
+              src="/lighting-mark.svg"
+              unoptimized
               alt="Lighting Equipment"
               width={400}
               height={541}
