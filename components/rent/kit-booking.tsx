@@ -31,16 +31,18 @@ type DeliveryZoneOption = {
 
 const initialState: ReserveState = {};
 
+export type BookingPiece = { barcode: string; dayRateSar: number | null };
+
 export default function KitBooking({
-  barcode,
-  dayRateSar,
+  pieces,
+  fromCart = false,
   zones,
   fallbackFeeSar,
   days,
   locale,
 }: {
-  barcode: string;
-  dayRateSar: number | null;
+  pieces: BookingPiece[];
+  fromCart?: boolean;
   zones: DeliveryZoneOption[];
   fallbackFeeSar: number | null;
   days: Day[];
@@ -48,6 +50,10 @@ export default function KitBooking({
 }) {
   // Resolve copy here — never pass RentCopy from a Server Component (it holds functions).
   const copy = rentCopy(locale);
+  // Pieces book on the same dates, so the cart prices as one combined day rate.
+  const dayRateSar = pieces.some((piece) => piece.dayRateSar == null)
+    ? null
+    : pieces.reduce((sum, piece) => sum + (piece.dayRateSar ?? 0), 0);
   const stay = defaultStay(days);
   const [start, setStart] = useState(stay?.start ?? days[0]?.date ?? "");
   const [end, setEnd] = useState(stay?.end ?? "");
@@ -78,7 +84,7 @@ export default function KitBooking({
     formatSarLocale(amount, placeholder, locale);
 
   return (
-    <Card className="h-fit w-full gap-4 p-5 lg:sticky lg:top-6 lg:w-[340px]">
+    <Card className="h-fit w-full gap-4 p-5">
       <p className="flex items-baseline gap-2">
         <span className="font-heading text-3xl font-bold text-primary">{money(dayRateSar, "[RATE]")}</span>
         <span className="text-sm text-muted-foreground">{copy.perDay}</span>
@@ -105,7 +111,10 @@ export default function KitBooking({
         </div>
       ) : (
         <form action={action} className="flex flex-col gap-4">
-          <input type="hidden" name="barcode" value={barcode} />
+          {pieces.map((piece) => (
+            <input key={piece.barcode} type="hidden" name="barcode" value={piece.barcode} />
+          ))}
+          {fromCart ? <input type="hidden" name="fromCart" value="1" /> : null}
           <input type="hidden" name="fulfilment" value={fulfilment} />
           <input type="hidden" name="locale" value={locale} />
           {fulfilment === "delivery" ? (

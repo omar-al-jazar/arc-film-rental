@@ -4,7 +4,15 @@ import LocaleSwitch from "@/components/rent/locale-switch";
 import { rentCopy, type RentLocale } from "@/lib/rent/i18n";
 import { whatsappLink } from "@/lib/rent/whatsapp";
 
-export default function RentNav({ locale, whatsapp }: { locale: RentLocale; whatsapp: string | null }) {
+export default function RentNav({
+  locale,
+  whatsapp,
+  cartCount,
+}: {
+  locale: RentLocale;
+  whatsapp: string | null;
+  cartCount: number;
+}) {
   const copy = rentCopy(locale);
 
   return (
@@ -25,6 +33,14 @@ export default function RentNav({ locale, whatsapp }: { locale: RentLocale; what
           <span className="font-heading text-2xl font-bold leading-none" dir="ltr">
             {copy.heroBrand}
           </span>
+        </Link>
+        <Link href="/rent/cart" className="text-[13px] font-semibold text-foreground hover:text-primary">
+          {copy.cart}
+          {cartCount > 0 ? (
+            <span className="ms-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] leading-5 text-primary-foreground">
+              {cartCount}
+            </span>
+          ) : null}
         </Link>
         <Link href="/login" className="text-[13px] text-muted-foreground hover:text-foreground">
           {copy.navAdmin}

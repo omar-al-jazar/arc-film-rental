@@ -42,6 +42,13 @@ export type RentCopy = {
   feeCollect: string;
   vat: string;
   vatNote: string;
+  cart: string;
+  addToCart: string;
+  inCart: string;
+  viewCart: string;
+  cartEmpty: string;
+  cartPieces: (n: number) => string;
+  remove: string;
   total: string;
   name: string;
   phone: string;
@@ -96,6 +103,13 @@ const en: RentCopy = {
   feeCollect: "Collect from the workshop",
   vat: "Includes VAT 15%",
   vatNote: "All prices on this site include 15% VAT.",
+  cart: "Cart",
+  addToCart: "Add to cart",
+  inCart: "In your cart",
+  viewCart: "Go to cart",
+  cartEmpty: "Your cart is empty. Add pieces from the gear list, then book them together.",
+  cartPieces: (n) => `${n} ${n === 1 ? "piece" : "pieces"}, same dates`,
+  remove: "Remove",
   total: "Total",
   name: "Name",
   phone: "WhatsApp",
@@ -150,6 +164,13 @@ const ar: RentCopy = {
   feeCollect: "استلام من الورشة",
   vat: "يشمل ضريبة القيمة المضافة 15%",
   vatNote: "جميع الأسعار في الموقع شاملة ضريبة القيمة المضافة 15%.",
+  cart: "السلة",
+  addToCart: "أضف للسلة",
+  inCart: "موجودة في سلتك",
+  viewCart: "روح للسلة",
+  cartEmpty: "سلتك فاضية. أضف معدات من القائمة واحجزها مع بعض.",
+  cartPieces: (n) => `${n} ${n === 1 ? "قطعة" : "قطع"}، نفس التواريخ`,
+  remove: "شيل",
   total: "الإجمالي",
   name: "الاسم",
   phone: "واتساب",

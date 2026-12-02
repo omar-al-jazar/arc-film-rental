@@ -2,7 +2,12 @@ import { z } from "zod";
 
 export const reserveSchema = z
   .object({
-    barcode: z.string().trim().min(1, "Choose a piece of gear."),
+    barcodes: z
+      .array(z.string().trim().min(1).max(64))
+      .min(1, "Choose a piece of gear.")
+      .max(10, "Choose a piece of gear.")
+      .transform((codes) => [...new Set(codes)]),
+    fromCart: z.string().optional(),
     start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a pickup date."),
     end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a return date."),
     fulfilment: z.enum(["delivery", "collect"], { error: "Choose delivery or collection." }),
