@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import RentHero from "@/components/rent/rent-hero";
@@ -6,8 +7,12 @@ import { formatSar } from "@/lib/rent/dates";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
 import type { EquipmentCategory } from "@/lib/supabase/types";
+import alexaCutout from "@/public/gear/CAM-0005.png";
 
 const ORDER: EquipmentCategory[] = ["camera", "lighting", "grip"];
+
+// Gear cut out of its photo, shown floating with no frame. shortcut: one hand-made cutout; add more as they are made.
+const CUTOUTS: Record<string, StaticImageData> = { "CAM-0005": alexaCutout };
 
 export async function generateMetadata() {
   const locale = await getRentLocale();
@@ -56,13 +61,19 @@ export default async function RentIndexPage() {
                   {copy.reserve}
                 </Link>
               </div>
-              <div className="rent-product order-first lg:order-none">
-                {item.imageUrl ? (
-                  // Vendor photos come in every shape; the white frame shows each one whole, no crop, no bars.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.imageUrl} alt={item.name} className="size-full object-contain" />
-                ) : null}
-              </div>
+              {CUTOUTS[item.barcode] ? (
+                <div className="rent-float order-first lg:order-none">
+                  <Image src={CUTOUTS[item.barcode]} alt={item.name} sizes="(min-width: 1024px) 600px, 92vw" />
+                </div>
+              ) : (
+                <div className="rent-product order-first lg:order-none">
+                  {item.imageUrl ? (
+                    // Vendor photos come in every shape; the white frame shows each one whole, no crop, no bars.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={item.imageUrl} alt={item.name} className="size-full object-contain" />
+                  ) : null}
+                </div>
+              )}
             </div>
           </section>
         );
