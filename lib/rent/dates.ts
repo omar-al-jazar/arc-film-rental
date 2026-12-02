@@ -68,8 +68,9 @@ export function quote(
 ): Quote {
   const subtotal = dayRate == null || days < 1 ? null : roundMoney(dayRate * days);
   const fee = fulfilment === "collect" ? 0 : deliveryFee;
-  const vat = subtotal != null && fee != null ? roundMoney((subtotal + fee) * VAT_RATE) : null;
-  const total = subtotal != null && fee != null && vat != null ? roundMoney(subtotal + fee + vat) : null;
+  // Shop prices include VAT: the total is what the customer pays, and VAT is the 15% already inside it.
+  const total = subtotal != null && fee != null ? roundMoney(subtotal + fee) : null;
+  const vat = total != null ? roundMoney((total * VAT_RATE) / (1 + VAT_RATE)) : null;
   return { days, subtotal, fee, vat, total };
 }
 
