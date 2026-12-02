@@ -2,9 +2,9 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 2 Dec 2026, 2:43 PM Riyadh time, by Claude.
+Last updated 2 Dec 2026, 3:38 PM Riyadh time, by Claude.
 
-## Now: bright shop live; Omar choosing a next style (pixel demo + style explorer)
+## Now: bright shop live with the original R; Omar choosing a next style
 
 `https://arcfilmrental.com` serves `/rent` through the Cloudflare tunnel (`arc-rent` → Barakat `127.0.0.1:3001`). Porkbun NS → Cloudflare (`ace` / `haley`).
 
@@ -16,7 +16,7 @@ Last updated 2 Dec 2026, 2:43 PM Riyadh time, by Claude.
 |---|---|
 | Phase 1–2 + security + Arabic/Thmanyah | Live |
 | Shop hero + chapters + logo lockup | Merged (#32, `d2f640c`); live |
-| Bright shop (Hallmark redesign, #49) | Whole `/rent` on daylight paper (nav stays dark); 3D CSS R turning in the hero; gear photos whole in a white 4:3 frame on chapters and kit page. Merged (#49, `7ed8292`); live since 2 Dec, 2:43 PM |
+| Bright shop (Hallmark redesign, #49) | Whole `/rent` on daylight paper (nav stays dark); hero R is the original drawing (3D block model dropped on 2 Dec) with a moving light; gear photos whole in a white 4:3 frame on chapters and kit page. Live (#49 `7ed8292`, #51 `d3edc36`) |
 | Junk photo filter | Merged (#33); live |
 | Chapter leads with a photo | Merged (#34); live |
 | CI (lint, tsc, tests, build) | Merged (#35, `8ce8f32`); runs on every PR and push to `main` |
@@ -39,8 +39,8 @@ Last updated 2 Dec 2026, 2:43 PM Riyadh time, by Claude.
 ## Next up, in order
 
 1. Omar picks a style direction (pixel, light table, call sheet, film strip, or keep the live bright shop).
-2. Stock photos for the pieces in #40.
-3. PCA and hosting hardening.
+2. Sun-and-shadow spin for the R: needs the designer's 3D or vector source of the mark.
+3. Stock photos for the pieces in #40; then PCA and hosting hardening.
 
 ## Waiting on the user
 
@@ -81,4 +81,6 @@ Last updated 2 Dec 2026, 2:43 PM Riyadh time, by Claude.
 - 30 Nov: Public brand is `ARC` (#41); replaced `[YOUR BRAND]` in `lib/rent/i18n.ts`. #40 triaged `ready-for-human`; #46 (photo upload) filed and triaged `ready-for-agent`.
 - 1 Dec: Hero redesigned with Hallmark at Omar's request: bright daylight paper, the R mark alone (no wordmark), tungsten pool under it, support sentence now shown. Nav shows the `ARC` wordmark and its logo link uses `me-auto` (was `mr-auto`, which pushed it the wrong way in Arabic). Chapters below unchanged. Local dev DB needed migrations 0011–0013 to render `/rent`.
 - 1 Dec: Omar asked for the whole shop bright: `.rent` tokens are now light, `.rent-nav` keeps the dark slate. `text-primary` on paper uses `--primary-ink` (#9a5200). Chapters and the kit page show gear as product on paper (white 4:3 frame, `object-contain`), which fixes the black bars on the square Apple Box. Hero R is now a 3D CSS model (`components/rent/logo-3d.tsx`, hand-built from the flat logo) turning every 18s; hover pauses, reduced motion keeps it still.
-- 2 Dec, 2:43 PM Riyadh: #49 merged (`7ed8292`), rsynced to Barakat and rebuilt. `/`, `/rent`, `/rent/gear`, `/rent/CAM-0005`, `/login` return 200; live CSS has the paper palette and the 3D R. Style explorer published as a private artifact; pixel demo packed into one shareable HTML file (`demos/arc-pixel-demo.html`, not committed).
+- 2 Dec: Omar: the 3D block R lost the logo's geometry. Hero now shows `public/lighting-mark.png` untouched; a masked light sweep, a slow float and the amber pool's breathing make it feel lit. `components/rent/logo-3d.tsx` removed. A true spin needs the designer's 3D or vector source.
+- 2 Dec, 2:43 PM Riyadh: #49 merged (`7ed8292`) and deployed. Style explorer published as a private artifact; pixel demo packed into one shareable HTML file (`demos/arc-pixel-demo.html`, not committed).
+- 2 Dec, 3:38 PM Riyadh: #51 merged (`d3edc36`) and deployed: hero shows the original R with a moving light; its dark 1px rim removed from `public/lighting-mark.png`. `logo-3d.tsx` deleted on Barakat too (rsync does not delete). All main pages 200; live `lighting-mark.png` matches the repo.
