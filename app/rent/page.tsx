@@ -8,11 +8,17 @@ import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
 import type { EquipmentCategory } from "@/lib/supabase/types";
 import alexaCutout from "@/public/gear/CAM-0005.png";
+import appleBoxCutout from "@/public/gear/GRP-0006.png";
+import skyPanelCutout from "@/public/gear/LGT-0069.png";
 
 const ORDER: EquipmentCategory[] = ["camera", "lighting", "grip"];
 
-// Gear cut out of its photo, shown floating with no frame. shortcut: one hand-made cutout; add more as they are made.
-const CUTOUTS: Record<string, StaticImageData> = { "CAM-0005": alexaCutout };
+// Chapter leads cut out of their photos, shown floating with no frame. shortcut: keyed by barcode; a new chapter lead needs its own cutout or falls back to the white frame.
+const CUTOUTS: Record<string, StaticImageData> = {
+  "CAM-0005": alexaCutout,
+  "LGT-0069": skyPanelCutout,
+  "GRP-0006": appleBoxCutout,
+};
 
 export async function generateMetadata() {
   const locale = await getRentLocale();
@@ -42,12 +48,12 @@ export default async function RentIndexPage() {
             id={chapter.category}
             className="rent-chapter flex min-h-[100svh] items-center border-t border-border"
           >
-            <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-              <div className="flex min-w-0 flex-col items-start gap-6">
-                <h2 className="font-heading text-6xl leading-none font-bold sm:text-8xl">
+            <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-center gap-8 px-6 py-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12 lg:px-10">
+              <div className="flex min-w-0 flex-col items-start gap-5">
+                <h2 className="font-heading text-5xl leading-none font-bold sm:text-7xl">
                   {copy.category[chapter.category]}
                 </h2>
-                <p className="font-heading text-3xl leading-tight font-bold sm:text-4xl">{item.name}</p>
+                <p className="font-heading text-2xl leading-tight font-bold sm:text-3xl">{item.name}</p>
                 {item.dayRateSar != null ? (
                   <p className="flex items-baseline gap-2 text-lg text-primary">
                     <span dir="ltr">{formatSar(item.dayRateSar, "")}</span>
@@ -63,7 +69,7 @@ export default async function RentIndexPage() {
               </div>
               {CUTOUTS[item.barcode] ? (
                 <div className="rent-float order-first lg:order-none">
-                  <Image src={CUTOUTS[item.barcode]} alt={item.name} sizes="(min-width: 1024px) 600px, 92vw" />
+                  <Image src={CUTOUTS[item.barcode]} alt={item.name} sizes="(min-width: 1440px) 940px, (min-width: 1024px) 66vw, 100vw" />
                 </div>
               ) : (
                 <div className="rent-product order-first lg:order-none">

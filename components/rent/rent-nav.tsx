@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import LocaleSwitch from "@/components/rent/locale-switch";
 import { rentCopy, type RentLocale } from "@/lib/rent/i18n";
+import { whatsappLink } from "@/lib/rent/whatsapp";
 
-export default function RentNav({ locale }: { locale: RentLocale }) {
+export default function RentNav({ locale, whatsapp }: { locale: RentLocale; whatsapp: string | null }) {
   const copy = rentCopy(locale);
 
   return (
@@ -29,9 +30,16 @@ export default function RentNav({ locale }: { locale: RentLocale }) {
           {copy.navAdmin}
         </Link>
         <LocaleSwitch locale={locale} label={copy.localeSwitchTo} />
-        <p className="text-[13px] text-muted-foreground">
-          {copy.navHelp} <span className="font-semibold text-primary">{copy.navWhatsapp}</span>
-        </p>
+        {whatsapp ? (
+          <a
+            href={whatsappLink(whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[13px] text-muted-foreground hover:text-foreground"
+          >
+            {copy.navHelp} <span className="font-semibold text-primary">{copy.navWhatsapp}</span>
+          </a>
+        ) : null}
       </div>
     </header>
   );

@@ -73,7 +73,7 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
             <ul className="flex flex-wrap gap-2">
               {availability.days.map((day) => {
                 const date = new Date(`${day.date}T12:00:00Z`);
-                const dow = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA" : "en-GB", {
+                const dow = new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB", {
                   weekday: "short",
                   timeZone: "UTC",
                 }).format(date);
@@ -88,12 +88,7 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
                   >
                     <span className="text-[10px] font-semibold">{dow}</span>
                     <span className="text-[15px] font-bold">
-                      {locale === "ar"
-                        ? String(Number(day.date.slice(8))).replace(
-                            /[0-9]/g,
-                            (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)] ?? d
-                          )
-                        : Number(day.date.slice(8))}
+                      {Number(day.date.slice(8))}
                     </span>
                     <span className="text-[9px] font-semibold">
                       {day.booked ? copy.booked : copy.free}

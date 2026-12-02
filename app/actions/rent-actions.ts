@@ -18,7 +18,7 @@ import {
   type RentLocale,
 } from "@/lib/rent/i18n";
 import { allowIp, allowPhone, clientIp } from "@/lib/rent/rate-limit";
-import { confirmationText, whatsappLink } from "@/lib/rent/whatsapp";
+import { holdRequestText, whatsappLink } from "@/lib/rent/whatsapp";
 
 export type ReserveState = {
   error?: string;
@@ -104,7 +104,7 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
 
   revalidatePath(`/rent/${gear.barcode}`);
   revalidatePath("/owner/bookings");
-  const text = confirmationText(
+  const text = holdRequestText(
     {
       customerName: parsed.data.name,
       gearName: gear.name,

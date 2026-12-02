@@ -44,3 +44,14 @@ export function confirmationText(
   }
   return `Hello ${details.customerName}, please confirm your hold on ${details.gearName} (${details.barcode}), pickup ${details.start}, return ${details.end}.`;
 }
+
+/** Prefilled text the customer sends the house right after a hold. */
+export function holdRequestText(
+  details: Parameters<typeof confirmationText>[0],
+  locale: "en" | "ar" = "ar"
+) {
+  if (locale === "ar") {
+    return `هلا، حجزت ${details.gearName} (${details.barcode})، استلام ${details.start}، إرجاع ${details.end}. الاسم: ${details.customerName}. أبغى أأكد الحجز.`;
+  }
+  return `Hi, I placed a hold on ${details.gearName} (${details.barcode}), pickup ${details.start}, return ${details.end}. Name: ${details.customerName}. I'd like to confirm.`;
+}
