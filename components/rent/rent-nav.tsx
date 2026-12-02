@@ -14,7 +14,8 @@ export default function RentNav({ locale }: { locale: RentLocale }) {
           className="me-auto flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           <Image
-            src="/lighting-mark.png"
+            src="/lighting-mark.svg"
+            unoptimized
             alt=""
             width={400}
             height={541}
