@@ -131,11 +131,6 @@
   --daylight-bg: #e2eefb;
   --daylight-line: #b7d2f0;
   --paper-warm: #fbe3bd;
-  --steel-top: #f4f4f2;
-  --steel-front: #d6d6d3;
-  --steel-side: #8f8f8c;
-  --steel-back: #b9b9b6;
-  --steel-under: #6a6a67;
   --product-paper: #ffffff;
   background: var(--background);
   color: var(--foreground);
@@ -190,92 +185,54 @@
   background:
     radial-gradient(ellipse 34% 14% at 50% 90%, color-mix(in oklab, var(--primary) 55%, transparent), transparent);
   pointer-events: none;
+  animation: logo-shadow 6s ease-in-out infinite;
 }
 
-/* The R mark as a 3D object, turning slowly like gear on a turntable. Hover or focus pauses it. */
-.logo3d {
-  font-size: clamp(30px, 7vw, 58px);
-  width: 5em;
-  height: 7em;
-  margin-inline: auto;
-  perspective: 38em;
-}
-
-.logo3d-spin {
+/* The R exactly as drawn. A lamp sweeps across it and its shadow answers, so it reads as a lit object. */
+.logo-lit {
   position: relative;
-  width: 5em;
-  height: 7em;
-  transform-style: preserve-3d;
-  transform: rotateX(-14deg) rotateY(-32deg);
-  animation: logo3d-turn 18s linear infinite;
+  animation: logo-float 6s ease-in-out infinite;
 }
 
-.logo3d:hover .logo3d-spin {
+.logo-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--paper-warm) 55%, transparent) 50%, transparent 60%) 0 0 / 300% 100% no-repeat;
+  -webkit-mask: url("/lighting-mark.png") center / contain no-repeat;
+  mask: url("/lighting-mark.png") center / contain no-repeat;
+  mix-blend-mode: screen;
+  animation: logo-sheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.logo-lit:hover,
+.logo-lit:hover::after,
+.rent-hero-stage:hover::before {
   animation-play-state: paused;
 }
 
-.logo3d-block {
-  position: absolute;
-  width: var(--w);
-  height: var(--h);
-  transform-style: preserve-3d;
-}
-
-.logo3d-face {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: var(--w);
-  height: var(--h);
-}
-
-.logo3d-front {
-  background: var(--steel-front);
-  transform: translateZ(calc(var(--d) / 2));
-}
-
-.logo3d-back {
-  background: var(--steel-back);
-  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
-}
-
-.logo3d-right,
-.logo3d-left {
-  width: var(--d);
-  left: calc((var(--w) - var(--d)) / 2);
-  background: var(--steel-side);
-}
-
-.logo3d-right {
-  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
-}
-
-.logo3d-left {
-  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
-}
-
-.logo3d-top,
-.logo3d-bottom {
-  height: var(--d);
-  top: calc((var(--h) - var(--d)) / 2);
-}
-
-.logo3d-top {
-  background: var(--steel-top);
-  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
-}
-
-.logo3d-bottom {
-  background: var(--steel-under);
-  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
-}
-
-@keyframes logo3d-turn {
-  from {
-    transform: rotateX(-14deg) rotateY(0deg);
+@keyframes logo-float {
+  50% {
+    transform: translateY(-10px);
   }
-  to {
-    transform: rotateX(-14deg) rotateY(360deg);
+}
+
+@keyframes logo-sheen {
+  0%,
+  20% {
+    background-position: 100% 0;
+  }
+  70%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes logo-shadow {
+  50% {
+    transform: scaleX(0.86);
+    opacity: 0.75;
   }
 }
 
@@ -355,7 +312,9 @@ html:has(.rent) {
     transition: none;
   }
 
-  .logo3d-spin {
+  .logo-lit,
+  .logo-lit::after,
+  .rent-hero-stage::before {
     animation: none;
   }
 
