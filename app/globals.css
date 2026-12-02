@@ -258,6 +258,9 @@
   z-index: 1;
   width: 100%;
   height: auto;
+  /* The gear is the chapter: as wide as its column allows, never taller than the screen. */
+  max-height: 68svh;
+  object-fit: contain;
   animation: gear-float 5s ease-in-out infinite;
 }
 
@@ -321,7 +324,9 @@
 
 /* Product on paper: every gear photo whole, in one white frame, whatever its shape. */
 .rent-product {
+  width: 100%;
   aspect-ratio: 4 / 3;
+  max-height: 68svh;
   padding: clamp(16px, 4%, 40px);
   border: 1px solid var(--border);
   border-radius: 12px;

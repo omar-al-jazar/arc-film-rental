@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import RentNav from "@/components/rent/rent-nav";
+import { getPublicBusinessWhatsapp } from "@/lib/rent/catalog";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
 
@@ -29,6 +30,8 @@ const thmanyahDisplay = localFont({
 export default async function RentLayout({ children }: LayoutProps<"/rent">) {
   const locale = await getRentLocale();
   const copy = rentCopy(locale);
+  // The header link is a convenience; a settings read failure must not take the shop down.
+  const whatsapp = await getPublicBusinessWhatsapp().catch(() => null);
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
@@ -38,7 +41,7 @@ export default async function RentLayout({ children }: LayoutProps<"/rent">) {
       dir={dir}
       data-locale={locale}
     >
-      <RentNav locale={locale} />
+      <RentNav locale={locale} whatsapp={whatsapp} />
       {children}
       <span className="sr-only">{copy.brandPlaceholder}</span>
     </div>

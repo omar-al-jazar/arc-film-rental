@@ -2,7 +2,7 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 1 Dec 2026, by Claude.
+Last updated 3 Dec 2026, by Claude.
 
 ## Now: bright shop in review (#49, `claude/hallmark-hero`); pixel-art prototype next
 
@@ -85,3 +85,4 @@ Last updated 1 Dec 2026, by Claude.
 - 2 Dec: Omar saw soft, stepped edges on the R at hero size: `lighting-mark.png` is only 400x541. Traced it into `public/lighting-mark.svg` (12 face polygons with gradient stops sampled from the PNG; difference against the PNG is near zero apart from edge hairlines). Hero, nav and the light-sweep mask now use the SVG.
 - 2 Dec: Hero R gets a switcher (Original / Sun / Arcade, `components/rent/hero-mark.tsx`). Sun relights each traced face (`lib/rent/mark-svg.ts`, face = top/x/y) as a sun orbits; Arcade floats the R over a neon grid. The camera chapter shows the Alexa cut out of its photo (`public/gear/CAM-0005.png`), floating with its own shadow; other chapters keep the white frame until they get cutouts.
 - 3 Dec: Omar picked the Sun: the hero R is now only the sun view (`components/rent/hero-mark.tsx`). Switcher, Original light-sweep and Arcade removed, with their styles and copy.
+- 3 Dec: SkyPanel (LGT-0069) and Apple Box (GRP-0006) cut out with macOS Vision and float like the Alexa (`public/gear/<barcode>.png`). Chapters give the gear two-thirds of a wider stage (up to 68% of screen height). All shop numbers are English digits (0-9) in Arabic too. Header "WhatsApp us" is now a real wa.me link to the business number; the customer's post-hold WhatsApp message is now written in the customer's voice (`holdRequestText`).

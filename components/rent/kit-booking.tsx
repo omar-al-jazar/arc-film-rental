@@ -65,7 +65,7 @@ export default function KitBooking({
   );
   const taken = days.some((day) => day.booked && day.date >= start && day.date < end);
   const heldLabel = state.heldUntil
-    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-SA" : "en-GB", {
+    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB", {
         timeZone: RIYADH,
         hour: "2-digit",
         minute: "2-digit",

@@ -55,11 +55,6 @@ export type RentCopy = {
   metaKitTitle: (name: string) => string;
 };
 
-const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-function toArDigits(n: number | string) {
-  return String(n).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)] ?? d);
-}
-
 const en: RentCopy = {
   brandPlaceholder: "ARC",
   navHelp: "Need help?",
@@ -121,7 +116,7 @@ const ar: RentCopy = {
   localeSwitchTo: "English",
   heroBrand: "ARC",
   heroHeadline: "معدات تصوير محجوزة لتصويرك.",
-  heroSupport: "اختر عدة، حدد التواريخ بالرياض، واحجزها ١٠ دقائق.",
+  heroSupport: "اختر عدة، حدد التواريخ بالرياض، واحجزها 10 دقائق.",
   heroCta: "تصفح المعدات",
   gearHeading: "المعدات",
   gearSupport: "افتح القطعة، شوف سعر اليوم، واحجزها لتصويرك. أسماء المعدات بالإنجليزي.",
@@ -131,9 +126,9 @@ const ar: RentCopy = {
   statusOut: "خارج",
   statusMaintenance: "صيانة",
   breadcrumbHome: "الرئيسية",
-  freeDays: (free, total) => `${toArDigits(free)} من ${toArDigits(total)} أيام متاحة`,
+  freeDays: (free, total) => `${free} من ${total} أيام متاحة`,
   kitFallbackDescription: "توصيل لموقعك بالرياض، أو استلام من الورشة.",
-  next14: "الـ ١٤ يوم الجاية",
+  next14: "الـ 14 يوم الجاية",
   next14Hint: "من المستودع. اليوم المحجوز ما ينحجز مرتين.",
   booked: "محجوز",
   free: "متاح",
@@ -151,16 +146,16 @@ const ar: RentCopy = {
   chooseZone: "اختر المنطقة",
   feeDelivery: "توصيل واستلام بالرياض",
   feeCollect: "استلام من الورشة",
-  vat: "ضريبة ١٥٪",
+  vat: "ضريبة 15%",
   total: "الإجمالي",
   name: "الاسم",
   phone: "واتساب",
   phonePlaceholder: "05xxxxxxxx",
   reserve: "احجز هالتواريخ",
   reserving: "جارٍ الحجز…",
-  holdHint: "يحجز المعدات ١٠ دقائق. ما في خصم من البطاقة بعد. نأكد على واتساب بعدين تدفع.",
+  holdHint: "يحجز المعدات 10 دقائق. ما في خصم من البطاقة بعد. نأكد على واتساب بعدين تدفع.",
   rangeTaken: "هالمدى فيه يوم محجوز.",
-  daysUnit: (n) => `${toArDigits(n)} ${n === 1 ? "يوم" : "أيام"}`,
+  daysUnit: (n) => `${n} ${n === 1 ? "يوم" : "أيام"}`,
   kitPhotoPlaceholder: "[ صورة العدة ]",
   metaTitle: "المعدات — ARC",
   metaKitTitle: (name) => `${name} — احجز`,
@@ -226,7 +221,7 @@ export function rentCopy(locale: RentLocale): RentCopy {
 
 export function formatSarLocale(amount: number | null, placeholder: string, locale: RentLocale) {
   if (amount == null) return locale === "ar" ? `ر.س ${placeholder}` : `SAR ${placeholder}`;
-  const formatted = amount.toLocaleString(locale === "ar" ? "ar-SA" : "en-SA", {
+  const formatted = amount.toLocaleString(locale === "ar" ? "ar-SA-u-nu-latn" : "en-SA", {
     maximumFractionDigits: 2,
   });
   return locale === "ar" ? `ر.س ${formatted}` : `SAR ${formatted}`;
