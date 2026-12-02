@@ -2,9 +2,9 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 1 Dec 2026, by Claude.
+Last updated 2 Dec 2026, 3:56 PM Riyadh time, by Claude.
 
-## Now: bright shop in review (#49, `claude/hallmark-hero`); pixel-art prototype next
+## Now: bright shop live with a sharp vector R; Omar choosing a next style
 
 `https://arcfilmrental.com` serves `/rent` through the Cloudflare tunnel (`arc-rent` → Barakat `127.0.0.1:3001`). Porkbun NS → Cloudflare (`ace` / `haley`).
 
@@ -16,7 +16,7 @@ Last updated 1 Dec 2026, by Claude.
 |---|---|
 | Phase 1–2 + security + Arabic/Thmanyah | Live |
 | Shop hero + chapters + logo lockup | Merged (#32, `d2f640c`); live |
-| Bright shop (Hallmark redesign, #49) | Whole `/rent` on daylight paper (nav stays dark); hero R is the original drawing (3D block model dropped on 2 Dec) with a moving light; gear photos whole in a white 4:3 frame on chapters and kit page. In review, not deployed |
+| Bright shop (Hallmark redesign, #49) | Whole `/rent` on daylight paper (nav stays dark); hero R is the original drawing (3D block model dropped on 2 Dec) with a moving light (vector `lighting-mark.svg`); gear photos whole in a white 4:3 frame on chapters and kit page. Live (#49, #51, #52) |
 | Junk photo filter | Merged (#33); live |
 | Chapter leads with a photo | Merged (#34); live |
 | CI (lint, tsc, tests, build) | Merged (#35, `8ce8f32`); runs on every PR and push to `main` |
@@ -24,23 +24,23 @@ Last updated 1 Dec 2026, by Claude.
 | Photos for LGT-0080, GRP-0018, GRP-0031, CAM-0019 | Live in Barakat Postgres (hotlinked vendor images) |
 | Brag video | `brag-output/brag.mp4` on `main` |
 | Official domain / HTTPS | `arcfilmrental.com` live via Cloudflare tunnel |
-| Public brand string | `ARC` in hero, screen-reader logo label, and page titles, both locales (#41). Needs a Barakat redeploy to go live |
+| Public brand string | `ARC` in hero, screen-reader logo label, and page titles, both locales (#41). Live |
 | Business WhatsApp | Set in live `rental_settings` (`9665…68`); reserve shows the wa.me button |
 | Owner alert on hold | Customer's WhatsApp button only. Omar chose WhatsApp over email/Telegram; no automatic alert |
 
 ## Open work
 
 1. (#40) Real photos for the last 3 pieces: GRP-0005 Grip package (own bundle), LGT-0079 Barkan (`/equipment/barkan.jpg` does not exist), LGT-0081 "Pipelight Pank 88" (real product name unclear). CAM-0019 uses a DZOFilm family shot; swap for a photo of the actual kit. Then chapter polish.
-2. (#46) Owner photo upload from Edit: private bucket, served at `/rent/photo/<name>` through the app. `ready-for-agent`; unblocks #40.
+2. Photo upload (#46) closed, not planned: stock photos only.
 3. (#42) Optional: automatic WhatsApp alert to Omar on every hold (Meta WhatsApp Cloud API: business verification, approved template, per-message fee). Not started; only if Omar asks.
 4. (#43) PCA gaps: durable rate limits (both limiters are in-process `Map`s), reserve idempotency, decimal money, audit trail.
 5. (#44) Hosting gaps (see `docs/HOSTING-BACKEND-PLAN.md`): HSTS, nightly offsite backup, uptime check, fix `scripts/barakat-redeploy-app.sh`.
 
 ## Next up, in order
 
-1. Build #46 (photo upload), then Omar's own photos for #40; chapter polish.
-2. Redeploy Barakat so `ARC` goes live.
-3. PCA and hosting hardening.
+1. Omar picks a style direction (pixel, light table, call sheet, film strip, or keep the live bright shop).
+2. Sun-and-shadow spin for the R: needs the designer's 3D or vector source of the mark.
+3. Stock photos for the pieces in #40; then PCA and hosting hardening.
 
 ## Waiting on the user
 
@@ -83,3 +83,6 @@ Last updated 1 Dec 2026, by Claude.
 - 1 Dec: Omar asked for the whole shop bright: `.rent` tokens are now light, `.rent-nav` keeps the dark slate. `text-primary` on paper uses `--primary-ink` (#9a5200). Chapters and the kit page show gear as product on paper (white 4:3 frame, `object-contain`), which fixes the black bars on the square Apple Box. Hero R is now a 3D CSS model (`components/rent/logo-3d.tsx`, hand-built from the flat logo) turning every 18s; hover pauses, reduced motion keeps it still.
 - 2 Dec: Omar: the 3D block R lost the logo's geometry. Hero now shows `public/lighting-mark.png` untouched; a masked light sweep, a slow float and the amber pool's breathing make it feel lit. `components/rent/logo-3d.tsx` removed. A true spin needs the designer's 3D or vector source.
 - 2 Dec: Omar saw soft, stepped edges on the R at hero size: `lighting-mark.png` is only 400x541. Traced it into `public/lighting-mark.svg` (12 face polygons with gradient stops sampled from the PNG; difference against the PNG is near zero apart from edge hairlines). Hero, nav and the light-sweep mask now use the SVG.
+- 2 Dec, 2:43 PM Riyadh: #49 merged (`7ed8292`) and deployed. Style explorer (Arabic) published as a private artifact; pixel demo packed into one shareable HTML file (`demos/arc-pixel-demo.html`, not committed).
+- 2 Dec, 3:38 PM Riyadh: #51 merged (`d3edc36`) and deployed; `logo-3d.tsx` deleted on Barakat too (rsync does not delete).
+- 2 Dec, 3:56 PM Riyadh: #52 merged (`4a94e7b`) and deployed: vector R live; `/lighting-mark.svg` serves `image/svg+xml`; main pages 200.
