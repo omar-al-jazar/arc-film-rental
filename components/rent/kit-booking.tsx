@@ -147,6 +147,15 @@ export default function KitBooking({
             </Field>
           </div>
 
+          {start && end && end > start ? (
+            // The native picker's format depends on the browser and reads backwards in Arabic; spell the dates out.
+            <p className="-mt-2 text-sm text-muted-foreground">
+              {copy.pickup}: <span className="font-semibold text-foreground">{longDate(start, locale)}</span>
+              <br />
+              {copy.return}: <span className="font-semibold text-foreground">{longDate(end, locale)}</span>
+            </p>
+          ) : null}
+
           <FieldSet className="gap-2">
             <FieldLegend variant="label">{copy.howYouGetIt}</FieldLegend>
             <ToggleGroup
@@ -253,4 +262,13 @@ function PriceRow({ label, value, strong = false }: { label: string; value: stri
       <span className={strong ? "font-heading text-xl font-bold text-primary" : "font-semibold"}>{value}</span>
     </p>
   );
+}
+
+function longDate(date: string, locale: RentLocale) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T12:00:00Z`));
 }

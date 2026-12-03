@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { removeFromCart } from "@/app/actions/rent-cart-actions";
+import GearPhoto from "@/components/rent/gear-photo";
 import KitBooking from "@/components/rent/kit-booking";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import {
   getPublicGear,
   listPublicDeliveryZones,
 } from "@/lib/rent/catalog";
+import { shopPhoto } from "@/lib/rent/cutouts";
 import { RIYADH } from "@/lib/rent/dates";
 import { formatSarLocale, rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
@@ -94,11 +96,8 @@ export default async function CartPage() {
         <ul className="flex w-full min-w-0 flex-1 flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
           {pieces.map((gear) => (
             <li key={gear.barcode} className="flex items-center gap-4 p-4">
-              <div className="size-20 shrink-0 overflow-hidden rounded-lg bg-[var(--product-paper)]">
-                {gear.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={gear.imageUrl} alt="" className="size-full object-contain p-1" />
-                ) : null}
+              <div className="flex size-20 shrink-0 items-center overflow-hidden rounded-lg border border-border bg-[var(--product-paper)]">
+                <GearPhoto src={shopPhoto(gear.barcode, gear.imageUrl)} className="size-full object-contain p-1" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <Link href={`/rent/${gear.barcode}`} className="truncate font-heading text-lg font-bold hover:underline">
@@ -109,7 +108,10 @@ export default async function CartPage() {
                 </p>
               </div>
               <form action={removeFromCart.bind(null, gear.barcode)}>
-                <button type="submit" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                <button
+                  type="submit"
+                  className="h-9 rounded-md border border-border px-3 text-sm font-semibold text-muted-foreground hover:border-foreground hover:text-foreground"
+                >
                   {copy.remove}
                 </button>
               </form>
