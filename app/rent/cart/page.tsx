@@ -1,3 +1,4 @@
+import { Trash2 } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { removeFromCart } from "@/app/actions/rent-cart-actions";
@@ -110,9 +111,11 @@ export default async function CartPage() {
               <form action={removeFromCart.bind(null, gear.barcode)}>
                 <button
                   type="submit"
-                  className="h-9 rounded-md border border-border px-3 text-sm font-semibold text-muted-foreground hover:border-foreground hover:text-foreground"
+                  aria-label={`${copy.remove}: ${gear.name}`}
+                  title={copy.remove}
+                  className="inline-flex size-10 items-center justify-center rounded-full text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-red-600"
                 >
-                  {copy.remove}
+                  <Trash2 className="size-5" aria-hidden />
                 </button>
               </form>
             </li>

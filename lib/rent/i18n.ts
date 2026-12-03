@@ -24,6 +24,9 @@ export type RentCopy = {
   kitFallbackDescription: string;
   next14: string;
   next14Hint: string;
+  chooseDates: string;
+  pickPickup: string;
+  pickReturn: string;
   booked: string;
   free: string;
   whatArrives: string;
@@ -88,6 +91,9 @@ const en: RentCopy = {
   kitFallbackDescription: "Delivered to your location in Riyadh, or collected from the workshop.",
   next14: "Next 14 days",
   next14Hint: "Pulled from the warehouse. A booked day cannot be reserved twice.",
+  chooseDates: "Your dates",
+  pickPickup: "Tap your pickup day.",
+  pickReturn: "Now tap your return day.",
   booked: "BOOKED",
   free: "FREE",
   whatArrives: "What arrives",
@@ -152,6 +158,9 @@ const ar: RentCopy = {
   kitFallbackDescription: "توصيل لموقعك بالرياض، أو استلام من الورشة.",
   next14: "الـ 14 يوم الجاية",
   next14Hint: "من المستودع. اليوم المحجوز ما ينحجز مرتين.",
+  chooseDates: "تواريخك",
+  pickPickup: "اختر يوم الاستلام.",
+  pickReturn: "الحين اختر يوم الإرجاع.",
   booked: "محجوز",
   free: "متاح",
   whatArrives: "وش يوصل",
