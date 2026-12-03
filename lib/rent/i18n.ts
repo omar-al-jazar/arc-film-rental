@@ -44,7 +44,8 @@ export type RentCopy = {
   vatNote: string;
   cart: string;
   navGear: string;
-  seeAll: (n: number) => string;
+  seeAll: (category: "camera" | "lighting" | "grip", n: number) => string;
+  pieces: (n: number) => string;
   addToCart: string;
   inCart: string;
   viewCart: string;
@@ -107,7 +108,8 @@ const en: RentCopy = {
   vatNote: "All prices on this site include 15% VAT.",
   cart: "Cart",
   navGear: "All gear",
-  seeAll: (n) => `See all ${n}`,
+  seeAll: (category, n) => `${{ camera: "All cameras", lighting: "All lighting", grip: "All grip" }[category]} (${n})`,
+  pieces: (n) => `${n} ${n === 1 ? "piece" : "pieces"}`,
   addToCart: "Add to cart",
   inCart: "In your cart",
   viewCart: "Go to cart",
@@ -170,7 +172,9 @@ const ar: RentCopy = {
   vatNote: "جميع الأسعار في الموقع شاملة ضريبة القيمة المضافة 15%.",
   cart: "السلة",
   navGear: "كل المعدات",
-  seeAll: (n) => `شوف الكل (${n})`,
+  seeAll: (category, n) =>
+    `${{ camera: "كل الكاميرات", lighting: "كل معدات الإضاءة", grip: "كل معدات القبضة والمساند" }[category]} (${n})`,
+  pieces: (n) => `${n} ${n === 2 ? "قطعتين" : n >= 3 && n <= 10 ? "قطع" : "قطعة"}`,
   addToCart: "أضف للسلة",
   inCart: "موجودة في سلتك",
   viewCart: "روح للسلة",
