@@ -43,6 +43,8 @@ export type RentCopy = {
   vat: string;
   vatNote: string;
   cart: string;
+  navGear: string;
+  seeAll: (n: number) => string;
   addToCart: string;
   inCart: string;
   viewCart: string;
@@ -104,6 +106,8 @@ const en: RentCopy = {
   vat: "Includes VAT 15%",
   vatNote: "All prices on this site include 15% VAT.",
   cart: "Cart",
+  navGear: "All gear",
+  seeAll: (n) => `See all ${n}`,
   addToCart: "Add to cart",
   inCart: "In your cart",
   viewCart: "Go to cart",
@@ -165,6 +169,8 @@ const ar: RentCopy = {
   vat: "يشمل ضريبة القيمة المضافة 15%",
   vatNote: "جميع الأسعار في الموقع شاملة ضريبة القيمة المضافة 15%.",
   cart: "السلة",
+  navGear: "كل المعدات",
+  seeAll: (n) => `شوف الكل (${n})`,
   addToCart: "أضف للسلة",
   inCart: "موجودة في سلتك",
   viewCart: "روح للسلة",

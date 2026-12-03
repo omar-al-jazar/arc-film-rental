@@ -31,7 +31,7 @@ export default async function GearListPage() {
         <p className="text-muted-foreground">{copy.gearEmpty}</p>
       ) : (
         groups.map((group) => (
-          <section key={group.category} className="flex flex-col gap-2">
+          <section key={group.category} id={group.category} className="flex scroll-mt-6 flex-col gap-2">
             <h2 className="font-heading text-2xl font-bold">{copy.category[group.category]}</h2>
             <ul>
               {group.pieces.map(({ item, count }) => (
