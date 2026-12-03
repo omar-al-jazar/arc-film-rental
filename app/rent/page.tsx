@@ -33,7 +33,7 @@ export default async function RentIndexPage() {
   const chapters = ORDER.map((category) => {
     const pieces = presentPublicGear(gear.filter((item) => item.category === category));
     // A full-screen chapter needs a picture; fall back to the top piece only if none has one.
-    return { category, lead: pieces.find((piece) => piece.item.imageUrl) ?? pieces[0] };
+    return { category, count: pieces.length, lead: pieces.find((piece) => piece.item.imageUrl) ?? pieces[0] };
   }).filter((chapter) => chapter.lead);
 
   return (
@@ -65,6 +65,12 @@ export default async function RentIndexPage() {
                   className="rent-hero-action inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground"
                 >
                   {copy.reserve}
+                </Link>
+                <Link
+                  href={`/rent/gear#${chapter.category}`}
+                  className="text-base font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  {copy.seeAll(chapter.count)}
                 </Link>
               </div>
               {CUTOUTS[item.barcode] ? (

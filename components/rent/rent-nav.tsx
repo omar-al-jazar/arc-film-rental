@@ -34,6 +34,9 @@ export default function RentNav({
             {copy.heroBrand}
           </span>
         </Link>
+        <Link href="/rent/gear" className="text-[13px] font-semibold text-foreground hover:text-primary">
+          {copy.navGear}
+        </Link>
         <Link href="/rent/cart" className="text-[13px] font-semibold text-foreground hover:text-primary">
           {copy.cart}
           {cartCount > 0 ? (
