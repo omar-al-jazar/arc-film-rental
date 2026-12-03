@@ -5,7 +5,6 @@ import { addToCart } from "@/app/actions/rent-cart-actions";
 import GearPhoto from "@/components/rent/gear-photo";
 import { getCart } from "@/lib/rent/cart";
 import { listPublicGear, presentPublicGear } from "@/lib/rent/catalog";
-import { shopPhoto } from "@/lib/rent/cutouts";
 import { formatSar } from "@/lib/rent/dates";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
@@ -71,7 +70,7 @@ export default async function CategoryPage({ params }: PageProps<"/rent/gear/[ca
             <li key={item.barcode} className="flex flex-col gap-3">
               <Link href={`/rent/${item.barcode}`} className="group flex flex-col gap-3">
                 <div className="rent-product flex items-center overflow-hidden transition-colors group-hover:border-foreground/40">
-                  <GearPhoto src={shopPhoto(item.barcode, item.imageUrl)} />
+                  <GearPhoto src={item.imageUrl} />
                 </div>
                 <span className="font-medium leading-snug group-hover:underline">{item.name}</span>
               </Link>
