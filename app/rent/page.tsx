@@ -60,18 +60,20 @@ export default async function RentIndexPage() {
                     <span>{day}</span>
                   </p>
                 ) : null}
-                <Link
-                  href={`/rent/${item.barcode}`}
-                  className="rent-hero-action inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground"
-                >
-                  {copy.reserve}
-                </Link>
-                <Link
-                  href={`/rent/gear#${chapter.category}`}
-                  className="text-base font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  {copy.seeAll(chapter.count)}
-                </Link>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={`/rent/${item.barcode}`}
+                    className="rent-hero-action inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground"
+                  >
+                    {copy.reserve}
+                  </Link>
+                  <Link
+                    href={`/rent/gear/${chapter.category}`}
+                    className="inline-flex h-12 items-center justify-center rounded-md border border-foreground/25 px-6 text-base font-semibold text-foreground transition-colors hover:border-foreground hover:bg-foreground/5"
+                  >
+                    {copy.seeAll(chapter.category, chapter.count)}
+                  </Link>
+                </div>
               </div>
               {CUTOUTS[item.barcode] ? (
                 <div className="rent-float order-first lg:order-none">

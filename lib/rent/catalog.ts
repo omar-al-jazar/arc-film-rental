@@ -167,7 +167,8 @@ function toPublicGear(row: {
     category: row.category,
     description: row.description,
     // Hide old junk stock URLs so the card shows its no-photo state instead.
-    imageUrl: isProductPhoto(row.image_url) ? row.image_url : null,
+    // The CSP allows https images only; vendor CDNs serve the same file over https.
+    imageUrl: isProductPhoto(row.image_url) ? row.image_url.replace(/^http:\/\//, "https://") : null,
     status: row.status,
     dayRateSar: toSar(row.day_rate_sar),
     kitContents: toKitContents(row.kit_contents),

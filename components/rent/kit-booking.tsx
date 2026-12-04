@@ -4,13 +4,14 @@ import { useActionState, useMemo, useState } from "react";
 import { reserveGear, type ReserveState } from "@/app/actions/rent-actions";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { arSA, enGB } from "react-day-picker/locale";
+import { Calendar } from "@/components/ui/calendar";
 import { Card } from "@/components/ui/card";
 import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
-  addDays,
   defaultStay,
   rentalDays,
   RIYADH,
@@ -73,6 +74,8 @@ export default function KitBooking({
     [start, end, pieces, fulfilment, deliveryFeeSar],
   );
   const { dayRateSar } = priced;
+  const firstDay = toDate(days[0]?.date ?? toIso(new Date()));
+  const bookedDays = days.filter((day) => day.booked).map((day) => toDate(day.date));
   const taken = days.some((day) => day.booked && day.date >= start && day.date < end);
   const heldLabel = state.heldUntil
     ? new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-nu-latn" : "en-GB", {
@@ -124,32 +127,50 @@ export default function KitBooking({
           {fulfilment === "delivery" ? (
             <input type="hidden" name="deliveryZone" value={zoneSlug} />
           ) : null}
-          <div className="flex flex-wrap gap-2">
-            <Field className="min-w-[130px] flex-1">
-              <FieldLabel htmlFor="pickup">{copy.pickup}</FieldLabel>
-              <Input
-                id="pickup"
-                name="start"
-                type="date"
-                value={start}
-                min={days[0]?.date}
-                onChange={(event) => setStart(event.target.value)}
-                required
-              />
-            </Field>
-            <Field className="min-w-[130px] flex-1">
-              <FieldLabel htmlFor="return">{copy.return}</FieldLabel>
-              <Input
-                id="return"
-                name="end"
-                type="date"
-                value={end}
-                min={start ? addDays(start, 1) : undefined}
-                onChange={(event) => setEnd(event.target.value)}
-                required
-              />
-            </Field>
-          </div>
+          <input type="hidden" name="start" value={start} />
+          <input type="hidden" name="end" value={end} />
+          <FieldSet className="gap-2">
+            <FieldLegend variant="label">{copy.chooseDates}</FieldLegend>
+            <Calendar
+              mode="range"
+              dir={locale === "ar" ? "rtl" : "ltr"}
+              locale={locale === "ar" ? arSA : enGB}
+              numerals="latn"
+              weekStartsOn={0}
+              showOutsideDays={false}
+              startMonth={firstDay}
+              selected={{ from: start ? toDate(start) : undefined, to: end ? toDate(end) : undefined }}
+              // First tap is pickup, second is return; a tap after a full range starts over.
+              onSelect={(_range, tapped) => {
+                const day = toIso(tapped);
+                const spansBooked = days.some((d) => d.booked && d.date >= start && d.date < day);
+                if (!start || end || day <= start || spansBooked) {
+                  setStart(day);
+                  setEnd("");
+                } else {
+                  setEnd(day);
+                }
+              }}
+              disabled={[{ before: firstDay }, ...bookedDays]}
+              modifiers={{ booked: bookedDays }}
+              modifiersClassNames={{ booked: "line-through decoration-2" }}
+              className="w-full bg-transparent p-0 [--cell-size:--spacing(10)]"
+              classNames={{ root: "w-full" }}
+            />
+            <p id="date-summary" className="text-sm text-muted-foreground" aria-live="polite">
+              {start && end ? (
+                <>
+                  {copy.pickup}: <span className="font-semibold text-foreground">{longDate(start, locale)}</span>
+                  <br />
+                  {copy.return}: <span className="font-semibold text-foreground">{longDate(end, locale)}</span>
+                </>
+              ) : start ? (
+                copy.pickReturn
+              ) : (
+                copy.pickPickup
+              )}
+            </p>
+          </FieldSet>
 
           <FieldSet className="gap-2">
             <FieldLegend variant="label">{copy.howYouGetIt}</FieldLegend>
@@ -257,4 +278,24 @@ function PriceRow({ label, value, strong = false }: { label: string; value: stri
       <span className={strong ? "font-heading text-xl font-bold text-primary" : "font-semibold"}>{value}</span>
     </p>
   );
+}
+
+function longDate(date: string, locale: RentLocale) {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T12:00:00Z`));
+}
+
+// Rental dates are plain YYYY-MM-DD Riyadh dates; the calendar works in local Date objects at midnight.
+function toDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function toIso(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }

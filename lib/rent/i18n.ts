@@ -24,6 +24,9 @@ export type RentCopy = {
   kitFallbackDescription: string;
   next14: string;
   next14Hint: string;
+  chooseDates: string;
+  pickPickup: string;
+  pickReturn: string;
   booked: string;
   free: string;
   whatArrives: string;
@@ -44,7 +47,8 @@ export type RentCopy = {
   vatNote: string;
   cart: string;
   navGear: string;
-  seeAll: (n: number) => string;
+  seeAll: (category: "camera" | "lighting" | "grip", n: number) => string;
+  pieces: (n: number) => string;
   addToCart: string;
   inCart: string;
   viewCart: string;
@@ -87,6 +91,9 @@ const en: RentCopy = {
   kitFallbackDescription: "Delivered to your location in Riyadh, or collected from the workshop.",
   next14: "Next 14 days",
   next14Hint: "Pulled from the warehouse. A booked day cannot be reserved twice.",
+  chooseDates: "Your dates",
+  pickPickup: "Tap your pickup day.",
+  pickReturn: "Now tap your return day.",
   booked: "BOOKED",
   free: "FREE",
   whatArrives: "What arrives",
@@ -107,7 +114,8 @@ const en: RentCopy = {
   vatNote: "All prices on this site include 15% VAT.",
   cart: "Cart",
   navGear: "All gear",
-  seeAll: (n) => `See all ${n}`,
+  seeAll: (category, n) => `${{ camera: "All cameras", lighting: "All lighting", grip: "All grip" }[category]} (${n})`,
+  pieces: (n) => `${n} ${n === 1 ? "piece" : "pieces"}`,
   addToCart: "Add to cart",
   inCart: "In your cart",
   viewCart: "Go to cart",
@@ -120,7 +128,7 @@ const en: RentCopy = {
   phonePlaceholder: "05xxxxxxxx",
   reserve: "Reserve these dates",
   reserving: "Reserving…",
-  holdHint: "Holds the gear for 10 minutes. No card charged yet. We confirm on WhatsApp, then you pay.",
+  holdHint: "We hold the gear for 10 minutes. Nothing to pay now: we confirm with you on WhatsApp, then you pay.",
   rangeTaken: "That range includes a booked day.",
   daysUnit: (n) => (n === 1 ? "1 day" : `${n} days`),
   kitPhotoPlaceholder: "[ KIT PHOTO ]",
@@ -150,6 +158,9 @@ const ar: RentCopy = {
   kitFallbackDescription: "توصيل لموقعك بالرياض، أو استلام من الورشة.",
   next14: "الـ 14 يوم الجاية",
   next14Hint: "من المستودع. اليوم المحجوز ما ينحجز مرتين.",
+  chooseDates: "تواريخك",
+  pickPickup: "اختر يوم الاستلام.",
+  pickReturn: "الحين اختر يوم الإرجاع.",
   booked: "محجوز",
   free: "متاح",
   whatArrives: "وش يوصل",
@@ -170,20 +181,22 @@ const ar: RentCopy = {
   vatNote: "جميع الأسعار في الموقع شاملة ضريبة القيمة المضافة 15%.",
   cart: "السلة",
   navGear: "كل المعدات",
-  seeAll: (n) => `شوف الكل (${n})`,
+  seeAll: (category, n) =>
+    `${{ camera: "كل الكاميرات", lighting: "كل معدات الإضاءة", grip: "كل معدات القبضة والمساند" }[category]} (${n})`,
+  pieces: (n) => `${n} ${n === 2 ? "قطعتين" : n >= 3 && n <= 10 ? "قطع" : "قطعة"}`,
   addToCart: "أضف للسلة",
   inCart: "موجودة في سلتك",
   viewCart: "روح للسلة",
   cartEmpty: "سلتك فاضية. أضف معدات من القائمة واحجزها مع بعض.",
   cartPieces: (n) => `${n} ${n === 1 ? "قطعة" : "قطع"}، نفس التواريخ`,
-  remove: "شيل",
+  remove: "احذف",
   total: "الإجمالي",
   name: "الاسم",
   phone: "واتساب",
   phonePlaceholder: "05xxxxxxxx",
   reserve: "احجز هالتواريخ",
   reserving: "جارٍ الحجز…",
-  holdHint: "يحجز المعدات 10 دقائق. ما في خصم من البطاقة بعد. نأكد على واتساب بعدين تدفع.",
+  holdHint: "نحجز لك المعدات 10 دقائق. ما فيه دفع الحين، نأكد معك على واتساب وبعدها تدفع.",
   rangeTaken: "هالمدى فيه يوم محجوز.",
   daysUnit: (n) => `${n} ${n === 1 ? "يوم" : "أيام"}`,
   kitPhotoPlaceholder: "[ صورة العدة ]",
