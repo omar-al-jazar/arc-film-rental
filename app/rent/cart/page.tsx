@@ -13,7 +13,6 @@ import {
   getPublicGear,
   listPublicDeliveryZones,
 } from "@/lib/rent/catalog";
-import { shopPhoto } from "@/lib/rent/cutouts";
 import { RIYADH } from "@/lib/rent/dates";
 import { formatSarLocale, rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
@@ -98,7 +97,7 @@ export default async function CartPage() {
           {pieces.map((gear) => (
             <li key={gear.barcode} className="flex items-center gap-4 p-4">
               <div className="flex size-20 shrink-0 items-center overflow-hidden rounded-lg border border-border bg-[var(--product-paper)]">
-                <GearPhoto src={shopPhoto(gear.barcode, gear.imageUrl)} className="size-full object-contain p-1" />
+                <GearPhoto src={gear.imageUrl} className="size-full object-contain p-1" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <Link href={`/rent/${gear.barcode}`} className="truncate font-heading text-lg font-bold hover:underline">

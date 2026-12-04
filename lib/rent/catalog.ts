@@ -1,4 +1,5 @@
 import "server-only";
+import { HIDDEN_PHOTOS, HOSTED_PHOTOS } from "./hosted-photos";
 
 import { isProductPhoto } from "@/lib/photo-url";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -167,8 +168,11 @@ function toPublicGear(row: {
     category: row.category,
     description: row.description,
     // Hide old junk stock URLs so the card shows its no-photo state instead.
-    // The CSP allows https images only; vendor CDNs serve the same file over https.
-    imageUrl: isProductPhoto(row.image_url) ? row.image_url.replace(/^http:\/\//, "https://") : null,
+    // Our hosted copy first (never breaks); else the stored vendor URL over https, the only scheme the CSP allows.
+    imageUrl: HIDDEN_PHOTOS.has(row.barcode)
+      ? null
+      : (HOSTED_PHOTOS[row.barcode] ??
+        (isProductPhoto(row.image_url) ? row.image_url.replace(/^http:\/\//, "https://") : null)),
     status: row.status,
     dayRateSar: toSar(row.day_rate_sar),
     kitContents: toKitContents(row.kit_contents),
