@@ -1,15 +1,13 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { CART_MAX, parseCart, parseLastHold, type LastHold } from "./cart-rules";
 
 export const CART_COOKIE = "rent_cart";
-export const CART_MAX = 10;
-const BARCODE = /^[A-Za-z0-9-]{1,64}$/;
 
-/** Barcodes in the visitor's cart. The cookie is untrusted: drop anything that isn't a barcode. */
+/** Barcodes in the visitor's cart. */
 export async function getCart(): Promise<string[]> {
-  const raw = (await cookies()).get(CART_COOKIE)?.value ?? "";
-  return [...new Set(raw.split(",").filter((code) => BARCODE.test(code)))].slice(0, CART_MAX);
+  return parseCart((await cookies()).get(CART_COOKIE)?.value ?? "");
 }
 
 export async function saveCart(barcodes: string[]) {
@@ -28,7 +26,6 @@ export async function saveCart(barcodes: string[]) {
 }
 
 const LAST_HOLD_COOKIE = "rent_last_hold";
-export type LastHold = { heldUntil: string; whatsappUrl?: string };
 
 /** The cart empties when its hold is placed; keep the hold's result so the cart page can still show the WhatsApp button. */
 export async function saveLastHold(hold: LastHold) {
@@ -42,13 +39,5 @@ export async function saveLastHold(hold: LastHold) {
 }
 
 export async function getLastHold(): Promise<LastHold | null> {
-  try {
-    const raw = (await cookies()).get(LAST_HOLD_COOKIE)?.value;
-    const hold = raw ? (JSON.parse(raw) as Partial<LastHold>) : null;
-    if (typeof hold?.heldUntil !== "string") return null;
-    const url = typeof hold.whatsappUrl === "string" && hold.whatsappUrl.startsWith("https://wa.me/") ? hold.whatsappUrl : undefined;
-    return { heldUntil: hold.heldUntil, whatsappUrl: url };
-  } catch {
-    return null;
-  }
+  return parseLastHold((await cookies()).get(LAST_HOLD_COOKIE)?.value);
 }
