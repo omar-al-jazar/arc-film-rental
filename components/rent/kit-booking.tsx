@@ -13,11 +13,11 @@ import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   defaultStay,
-  quote,
   rentalDays,
   RIYADH,
   type Fulfilment,
 } from "@/lib/rent/dates";
+import { quoteCart } from "@/lib/rent/cart-rules";
 import { formatSarLocale, rentCopy, type RentLocale } from "@/lib/rent/i18n";
 
 type Day = { date: string; booked: boolean };
@@ -51,10 +51,6 @@ export default function KitBooking({
 }) {
   // Resolve copy here — never pass RentCopy from a Server Component (it holds functions).
   const copy = rentCopy(locale);
-  // Pieces book on the same dates, so the cart prices as one combined day rate.
-  const dayRateSar = pieces.some((piece) => piece.dayRateSar == null)
-    ? null
-    : pieces.reduce((sum, piece) => sum + (piece.dayRateSar ?? 0), 0);
   const stay = defaultStay(days);
   const [start, setStart] = useState(stay?.start ?? days[0]?.date ?? "");
   const [end, setEnd] = useState(stay?.end ?? "");
@@ -66,10 +62,18 @@ export default function KitBooking({
   const deliveryFeeSar =
     fulfilment === "collect" ? 0 : (selectedZone?.feeSar ?? fallbackFeeSar);
 
+  // The same cart price the server stores: rates added up, delivery fee once.
   const priced = useMemo(
-    () => quote(start && end ? rentalDays(start, end) : 0, dayRateSar, fulfilment, deliveryFeeSar),
-    [start, end, dayRateSar, fulfilment, deliveryFeeSar],
+    () =>
+      quoteCart(
+        start && end ? rentalDays(start, end) : 0,
+        pieces.map((piece) => piece.dayRateSar),
+        fulfilment,
+        deliveryFeeSar,
+      ),
+    [start, end, pieces, fulfilment, deliveryFeeSar],
   );
+  const { dayRateSar } = priced;
   const firstDay = toDate(days[0]?.date ?? toIso(new Date()));
   const bookedDays = days.filter((day) => day.booked).map((day) => toDate(day.date));
   const taken = days.some((day) => day.booked && day.date >= start && day.date < end);

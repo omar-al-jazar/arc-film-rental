@@ -10,7 +10,7 @@ import {
   getPublicGear,
   resolveDeliveryFee,
 } from "@/lib/rent/catalog";
-import { addDays, HOLD_MINUTES, quote, rentalDays, riyadhToday } from "@/lib/rent/dates";
+import { addDays, HOLD_MINUTES, rentalDays, riyadhToday } from "@/lib/rent/dates";
 import {
   isRentLocale,
   localizeReserveFormError,
@@ -18,6 +18,7 @@ import {
   type RentLocale,
 } from "@/lib/rent/i18n";
 import { saveCart, saveLastHold } from "@/lib/rent/cart";
+import { quoteCart } from "@/lib/rent/cart-rules";
 import { allowIp, allowPhone, clientIp } from "@/lib/rent/rate-limit";
 import { holdRequestText, whatsappLink } from "@/lib/rent/whatsapp";
 
@@ -91,9 +92,10 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   // Price from stored day rates and the zone fee only; the delivery fee is charged once, on the first piece.
   // shortcut: rows of one cart share customer, dates and hold time but no cart id; add one if Owner needs to act on a cart as a unit.
   const heldUntil = new Date(now.getTime() + HOLD_MINUTES * 60 * 1000);
+  const { rows } = quoteCart(days, pieces.map((gear) => gear.dayRateSar), parsed.data.fulfilment, delivery.feeSar);
   const { error } = await admin.from("bookings").insert(
     pieces.map((gear, index) => {
-      const priced = quote(days, gear.dayRateSar, parsed.data.fulfilment, index === 0 ? delivery.feeSar : 0);
+      const priced = rows[index];
       return {
         equipment_id: gear.id,
         start_date: parsed.data.start,
