@@ -32,6 +32,24 @@ export const kitContentsSchema = z.preprocess((value) => {
   }
 }, z.array(kitContentItemSchema, "Kit contents must be a list.").max(MAX_KIT_ITEMS, `At most ${MAX_KIT_ITEMS} kit items.`));
 
+export const MAX_SPECS = 12;
+
+const specSchema = z.object({
+  label: requiredText("Each spec needs a name.", 40),
+  value: requiredText("Each spec needs a value.", 120),
+});
+
+/** Form field is a JSON string of [{label, value}]; empty / missing → []. */
+export const specsSchema = z.preprocess((value) => {
+  if (value == null || value === "") return [];
+  if (typeof value !== "string") return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+}, z.array(specSchema, "Specs must be a list.").max(MAX_SPECS, `At most ${MAX_SPECS} specs.`));
+
 export const addEquipmentSchema = z.object({
   name: requiredText("Name is required.", 120),
   category: categorySchema,
@@ -53,6 +71,9 @@ export const updateEquipmentSchema = z.object({
   imageUrl: optionalText(2048),
   dayRate: optionalSar("Day rate"),
   kitContents: kitContentsSchema,
+  description: optionalText(500),
+  publicDescription: optionalText(500),
+  specs: specsSchema,
 });
 
 export const equipmentStatusSchema = z.object({

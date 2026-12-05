@@ -2,9 +2,9 @@
 
 import { useActionState, useState } from "react";
 import { updateEquipment, type EquipmentFormState } from "@/app/actions/equipment-actions";
-import type { EquipmentCategory, KitContentItem } from "@/lib/supabase/types";
+import type { EquipmentCategory, GearSpec, KitContentItem } from "@/lib/supabase/types";
 import { EQUIPMENT_CATEGORIES } from "@/lib/constants";
-import { MAX_KIT_ITEMS, MAX_KIT_QTY, MIN_KIT_QTY } from "@/lib/schemas/equipment";
+import { MAX_KIT_ITEMS, MAX_KIT_QTY, MAX_SPECS, MIN_KIT_QTY } from "@/lib/schemas/equipment";
 import {
   Dialog,
   DialogContent,
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Field, FieldDescription, FieldLabel, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 
@@ -37,6 +38,20 @@ function rowsToJson(rows: KitRow[]): string {
   return JSON.stringify(items);
 }
 
+type SpecRow = { key: string; label: string; value: string };
+
+function toSpecRows(specs: GearSpec[]): SpecRow[] {
+  return specs.map((spec, index) => ({ key: `spec-${index}-${spec.label}`, label: spec.label, value: spec.value }));
+}
+
+function specRowsToJson(rows: SpecRow[]): string {
+  // Fully blank rows are dropped; a half-filled row reaches the server and gets a clear error.
+  const specs = rows
+    .map((row) => ({ label: row.label.trim(), value: row.value.trim() }))
+    .filter((spec) => spec.label || spec.value);
+  return JSON.stringify(specs);
+}
+
 export default function EditEquipmentButton({
   equipmentId,
   name,
@@ -45,6 +60,9 @@ export default function EditEquipmentButton({
   imageUrl,
   dayRateSar,
   kitContents,
+  description,
+  publicDescription,
+  specs,
 }: {
   equipmentId: number;
   name: string;
@@ -53,9 +71,13 @@ export default function EditEquipmentButton({
   imageUrl: string | null;
   dayRateSar: number | null;
   kitContents: KitContentItem[];
+  description: string | null;
+  publicDescription: string | null;
+  specs: GearSpec[];
 }) {
   const [open, setOpen] = useState(false);
   const [kitRows, setKitRows] = useState<KitRow[]>(() => toRows(kitContents));
+  const [specRows, setSpecRows] = useState<SpecRow[]>(() => toSpecRows(specs));
   const [state, formAction, pending] = useActionState(async (prev: EquipmentFormState, formData: FormData) => {
     const result = await updateEquipment(prev, formData);
     if (result.success) setOpen(false);
@@ -64,7 +86,10 @@ export default function EditEquipmentButton({
 
   function handleOpenChange(next: boolean) {
     setOpen(next);
-    if (next) setKitRows(toRows(kitContents));
+    if (next) {
+      setKitRows(toRows(kitContents));
+      setSpecRows(toSpecRows(specs));
+    }
   }
 
   function updateRow(key: string, patch: Partial<Pick<KitRow, "label" | "qty">>) {
@@ -80,19 +105,24 @@ export default function EditEquipmentButton({
     setKitRows((rows) => [...rows, { key: `kit-new-${Date.now()}`, label: "", qty: "1" }]);
   }
 
+  function updateSpec(key: string, patch: Partial<Pick<SpecRow, "label" | "value">>) {
+    setSpecRows((rows) => rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
+  }
+
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <button type="button" onClick={() => setOpen(true)} className="text-xs text-muted-foreground underline">
         Edit
       </button>
 
-      <DialogContent>
+      <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit equipment</DialogTitle>
         </DialogHeader>
         <form action={formAction} className="flex flex-col gap-4">
           <input type="hidden" name="equipmentId" value={equipmentId} />
           <input type="hidden" name="kitContents" value={rowsToJson(kitRows)} />
+          <input type="hidden" name="specs" value={specRowsToJson(specRows)} />
           <FieldGroup className="gap-3">
             <Field>
               <FieldLabel htmlFor="edit-name">Name</FieldLabel>
@@ -128,6 +158,71 @@ export default function EditEquipmentButton({
                 defaultValue={dayRateSar ?? ""}
               />
               <FieldDescription>Shown on the public rental page. Leave blank until you have a price.</FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="edit-public-description">Shop description (Arabic)</FieldLabel>
+              <Textarea
+                id="edit-public-description"
+                name="publicDescription"
+                dir="rtl"
+                rows={2}
+                maxLength={500}
+                defaultValue={publicDescription ?? ""}
+              />
+              <FieldDescription>One or two simple lines under the name on the Arabic kit page.</FieldDescription>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="edit-description">Shop description (English)</FieldLabel>
+              <Textarea id="edit-description" name="description" rows={2} maxLength={500} defaultValue={description ?? ""} />
+            </Field>
+            <Field>
+              <FieldLabel>Specs</FieldLabel>
+              <FieldDescription>
+                Shown under المواصفات. Name in Arabic (e.g. الحساس, القوة, الماونت), value as on the spec sheet.
+              </FieldDescription>
+              <div className="mt-2 flex flex-col gap-2">
+                {specRows.map((row, index) => (
+                  <div key={row.key} className="flex items-end gap-2">
+                    <Input
+                      className="w-32 shrink-0"
+                      dir="rtl"
+                      value={row.label}
+                      onChange={(event) => updateSpec(row.key, { label: event.target.value })}
+                      placeholder="القوة"
+                      maxLength={40}
+                      aria-label={`Spec ${index + 1} name`}
+                    />
+                    <Input
+                      className="min-w-0 flex-1"
+                      value={row.value}
+                      onChange={(event) => updateSpec(row.key, { value: event.target.value })}
+                      placeholder="600W"
+                      maxLength={120}
+                      aria-label={`Spec ${index + 1} value`}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSpecRows((rows) => rows.filter((r) => r.key !== row.key))}
+                    >
+                      Remove
+                    </Button>
+                  </div>
+                ))}
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="self-start"
+                  onClick={() =>
+                    setSpecRows((rows) => [...rows, { key: `spec-new-${Date.now()}`, label: "", value: "" }])
+                  }
+                  disabled={specRows.length >= MAX_SPECS}
+                >
+                  Add spec
+                </Button>
+              </div>
             </Field>
             <Field>
               <FieldLabel>What arrives</FieldLabel>

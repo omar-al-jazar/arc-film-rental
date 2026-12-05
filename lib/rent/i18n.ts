@@ -30,6 +30,7 @@ export type RentCopy = {
   booked: string;
   free: string;
   whatArrives: string;
+  specs: string;
   perDay: string;
   heldUntil: (label: string) => string;
   openWhatsapp: string;
@@ -97,6 +98,7 @@ const en: RentCopy = {
   booked: "BOOKED",
   free: "FREE",
   whatArrives: "What arrives",
+  specs: "Specs",
   perDay: "/ day",
   heldUntil: (label) => `Held until ${label}. We will confirm on WhatsApp. No card charged yet.`,
   openWhatsapp: "Open the WhatsApp confirmation",
@@ -164,6 +166,7 @@ const ar: RentCopy = {
   booked: "محجوز",
   free: "متاح",
   whatArrives: "وش يوصل",
+  specs: "المواصفات",
   perDay: "/ يوم",
   heldUntil: (label) => `محجوز إلى ${label}. نأكد على واتساب. ما في خصم من البطاقة بعد.`,
   openWhatsapp: "افتح تأكيد واتساب",
@@ -268,4 +271,23 @@ export function formatSarLocale(amount: number | null, placeholder: string, loca
     maximumFractionDigits: 2,
   });
   return locale === "ar" ? `ر.س ${formatted}` : `SAR ${formatted}`;
+}
+
+const SPEC_LABEL_EN: Record<string, string> = {
+  "الحساس": "Sensor",
+  "التصوير": "Recording",
+  "الماونت": "Mount",
+  "فتحة العدسة": "Aperture",
+  "الشاشة": "Screen",
+  "السطوع": "Brightness",
+  "المدى": "Range",
+  "القوة": "Power",
+  "اللون": "Colour",
+  "المقاس": "Size",
+  "التشغيل": "Runs on",
+};
+
+/** Spec labels are stored in Arabic; the English shop shows the standard ones translated. */
+export function specLabel(label: string, locale: RentLocale) {
+  return locale === "en" ? (SPEC_LABEL_EN[label] ?? label) : label;
 }

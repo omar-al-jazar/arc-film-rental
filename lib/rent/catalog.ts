@@ -3,7 +3,7 @@ import { HIDDEN_PHOTOS, HOSTED_PHOTOS } from "./hosted-photos";
 
 import { isProductPhoto } from "@/lib/photo-url";
 import { createAdminClient } from "@/lib/supabase/server";
-import type { EquipmentCategory, EquipmentStatus, KitContentItem } from "@/lib/supabase/types";
+import type { EquipmentCategory, EquipmentStatus, GearSpec, KitContentItem } from "@/lib/supabase/types";
 import { eachDay, riyadhToday, STRIP_DAYS } from "@/lib/rent/dates";
 import { stockBlocks, stockStateOn, type OpenCheckout, type StockBooking } from "@/lib/rent/stock";
 
@@ -17,9 +17,12 @@ export type PublicGear = {
   status: EquipmentStatus;
   dayRateSar: number | null;
   kitContents: KitContentItem[];
+  /** Arabic line for the kit page (`public_description`). */
+  descriptionAr: string | null;
+  specs: GearSpec[];
 };
 
-const GEAR_COLUMNS = "id, barcode, name, category, description, image_url, status, day_rate_sar, kit_contents";
+const GEAR_COLUMNS = "id, barcode, name, category, description, image_url, status, day_rate_sar, kit_contents, public_description, specs";
 
 export async function listPublicGear(): Promise<PublicGear[]> {
   const admin = createAdminClient();
@@ -160,6 +163,8 @@ function toPublicGear(row: {
   status: EquipmentStatus;
   day_rate_sar: number | string | null;
   kit_contents: unknown;
+  public_description: string | null;
+  specs: unknown;
 }): PublicGear {
   return {
     id: row.id,
@@ -176,6 +181,8 @@ function toPublicGear(row: {
     status: row.status,
     dayRateSar: toSar(row.day_rate_sar),
     kitContents: toKitContents(row.kit_contents),
+    descriptionAr: row.public_description,
+    specs: toSpecs(row.specs),
   };
 }
 
@@ -223,4 +230,13 @@ function toKitContents(value: unknown): KitContentItem[] {
     items.push({ label: label.trim(), qty: Math.floor(qty) });
   }
   return items;
+}
+
+function toSpecs(value: unknown): GearSpec[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) =>
+    entry && typeof entry.label === "string" && typeof entry.value === "string" && entry.label.trim() && entry.value.trim()
+      ? [{ label: entry.label.trim(), value: entry.value.trim() }]
+      : [],
+  );
 }
