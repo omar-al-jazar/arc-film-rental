@@ -15,7 +15,7 @@ The words ARC uses in code, copy and issues. One database serves two sides: the 
 - **Lead**: the piece a chapter shows; the top-ranked piece of that category with a photo (`kitRank`).
 - **Cutout**: a lead photo with its background removed (`public/gear/<barcode>.png`), shown floating, no frame.
 - **Cart**: the barcodes a visitor picked, kept in the `rent_cart` cookie, at most 10. Every piece in a cart books on the same dates.
-- **Hold**: a booking with status `held`. It blocks the dates for 10 minutes until the house confirms it. A cart hold is one row per piece, written in one statement: all held or none.
+- **Hold**: a booking with status `held`. It blocks the dates for 2 hours until the house confirms it. A cart hold is one row per piece, written in one statement: all held or none.
 - **Last hold**: the `rent_last_hold` cookie that keeps the WhatsApp button on the cart page after the cart empties.
 - **Hold message**: the WhatsApp text the customer sends the house after a hold, listing every piece (`holdRequestText`).
 
@@ -30,7 +30,7 @@ The words ARC uses in code, copy and issues. One database serves two sides: the 
 
 ## Bookings
 
-Status moves `held` → `confirmed` → `out` → `returned`. The owner confirms a `held` booking, or cancels a `held` or `confirmed` one. A hold nobody confirms lapses after 10 minutes and frees its dates.
+Status moves `held` → `confirmed` → `out` → `returned`. The owner confirms a `held` booking, or cancels a `held` or `confirmed` one. A hold nobody confirms lapses after 2 hours and frees its dates.
 
 ## Warehouse
 
