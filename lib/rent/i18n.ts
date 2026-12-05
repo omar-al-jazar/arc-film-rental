@@ -30,6 +30,7 @@ export type RentCopy = {
   booked: string;
   free: string;
   whatArrives: string;
+  specs: string;
   perDay: string;
   heldUntil: (label: string) => string;
   openWhatsapp: string;
@@ -97,6 +98,7 @@ const en: RentCopy = {
   booked: "BOOKED",
   free: "FREE",
   whatArrives: "What arrives",
+  specs: "Specs",
   perDay: "/ day",
   heldUntil: (label) => `Held until ${label}. We will confirm on WhatsApp. No card charged yet.`,
   openWhatsapp: "Open the WhatsApp confirmation",
@@ -164,6 +166,7 @@ const ar: RentCopy = {
   booked: "محجوز",
   free: "متاح",
   whatArrives: "وش يوصل",
+  specs: "المواصفات",
   perDay: "/ يوم",
   heldUntil: (label) => `محجوز إلى ${label}. نأكد على واتساب. ما في خصم من البطاقة بعد.`,
   openWhatsapp: "افتح تأكيد واتساب",
