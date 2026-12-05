@@ -4,14 +4,13 @@ import { addToCart } from "@/app/actions/rent-cart-actions";
 import KitBooking from "@/components/rent/kit-booking";
 import { buttonVariants } from "@/components/ui/button";
 import { getCart } from "@/lib/rent/cart";
-import { GEAR_DETAILS, SPEC_LABELS } from "@/lib/rent/gear-details";
 import {
   availabilityFor,
   getPublicDeliveryFee,
   getPublicGear,
   listPublicDeliveryZones,
 } from "@/lib/rent/catalog";
-import { rentCopy } from "@/lib/rent/i18n";
+import { rentCopy, specLabel } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
 
 export async function generateMetadata({ params }: PageProps<"/rent/[barcode]">) {
@@ -36,7 +35,6 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
     getCart(),
   ]);
   const inCart = cart.includes(gear.barcode);
-  const detail = GEAR_DETAILS[gear.barcode];
   const freeOnStrip = availability.free;
 
   return (
@@ -71,18 +69,18 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
             </p>
             <h1 className="font-heading text-3xl font-bold">{gear.name}</h1>
             <p className="max-w-[62ch] text-base text-muted-foreground">
-              {(locale === "ar" ? detail?.ar : null) || gear.description || copy.kitFallbackDescription}
+              {(locale === "ar" ? gear.descriptionAr : null) || gear.description || copy.kitFallbackDescription}
             </p>
           </div>
 
-          {detail?.specs ? (
+          {gear.specs.length > 0 ? (
             <section className="flex flex-col gap-3">
               <h2 className="font-heading text-lg">{copy.specs}</h2>
               <dl className="divide-y divide-border overflow-hidden rounded-xl border border-border">
-                {detail.specs.map(([key, value]) => (
-                  <div key={key} className="flex items-center justify-between gap-3 bg-card px-4 py-3">
-                    <dt className="text-muted-foreground">{SPEC_LABELS[key][locale]}</dt>
-                    <dd className="font-semibold" dir="ltr">{value}</dd>
+                {gear.specs.map((spec, index) => (
+                  <div key={`${spec.label}-${index}`} className="flex items-center justify-between gap-3 bg-card px-4 py-3">
+                    <dt className="text-muted-foreground">{specLabel(spec.label, locale)}</dt>
+                    <dd className="font-semibold" dir="auto">{spec.value}</dd>
                   </div>
                 ))}
               </dl>

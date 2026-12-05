@@ -272,3 +272,22 @@ export function formatSarLocale(amount: number | null, placeholder: string, loca
   });
   return locale === "ar" ? `ر.س ${formatted}` : `SAR ${formatted}`;
 }
+
+const SPEC_LABEL_EN: Record<string, string> = {
+  "الحساس": "Sensor",
+  "التصوير": "Recording",
+  "الماونت": "Mount",
+  "فتحة العدسة": "Aperture",
+  "الشاشة": "Screen",
+  "السطوع": "Brightness",
+  "المدى": "Range",
+  "القوة": "Power",
+  "اللون": "Colour",
+  "المقاس": "Size",
+  "التشغيل": "Runs on",
+};
+
+/** Spec labels are stored in Arabic; the English shop shows the standard ones translated. */
+export function specLabel(label: string, locale: RentLocale) {
+  return locale === "en" ? (SPEC_LABEL_EN[label] ?? label) : label;
+}

@@ -144,7 +144,8 @@ export async function updateEquipment(
 
   const parsed = parseForm(updateEquipmentSchema, formData);
   if (!parsed.ok) return { error: parsed.error };
-  const { equipmentId, name, category, serialNumber, imageUrl, dayRate, kitContents } = parsed.data;
+  const { equipmentId, name, category, serialNumber, imageUrl, dayRate, kitContents, description, publicDescription, specs } =
+    parsed.data;
 
   const supabase = await createClient();
   const { error } = await supabase
@@ -156,6 +157,9 @@ export async function updateEquipment(
       image_url: imageUrl,
       day_rate_sar: dayRate,
       kit_contents: kitContents,
+      description,
+      public_description: publicDescription,
+      specs,
     })
     .eq("id", equipmentId);
 
@@ -164,6 +168,7 @@ export async function updateEquipment(
   }
 
   revalidatePath("/owner/inventory");
+  revalidatePath("/rent", "layout");
   return { success: true };
 }
 

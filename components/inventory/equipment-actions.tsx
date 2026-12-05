@@ -13,6 +13,9 @@ export default function EquipmentActions({ item }: { item: Equipment }) {
         imageUrl={item.image_url}
         dayRateSar={item.day_rate_sar}
         kitContents={item.kit_contents ?? []}
+        description={item.description}
+        publicDescription={item.public_description}
+        specs={item.specs ?? []}
       />
       <EquipmentRowActions equipmentId={item.id} status={item.status} />
     </div>

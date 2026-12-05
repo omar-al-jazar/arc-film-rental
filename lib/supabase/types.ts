@@ -11,6 +11,7 @@ export type BookingFulfilment = "delivery" | "collect";
 
 /** One line in an equipment kit's "What arrives" list. */
 export type KitContentItem = { label: string; qty: number };
+export type GearSpec = { label: string; value: string };
 
 export type Database = {
   public: {
@@ -35,6 +36,7 @@ export type Database = {
           day_rate_sar: number | null;
           public_description: string | null;
           kit_contents: KitContentItem[];
+          specs: GearSpec[];
           created_at: string;
         };
         Insert: {
@@ -50,6 +52,7 @@ export type Database = {
           day_rate_sar?: number | null;
           public_description?: string | null;
           kit_contents?: KitContentItem[];
+          specs?: GearSpec[];
           created_at?: string;
         };
         Update: Partial<{
@@ -65,6 +68,7 @@ export type Database = {
           day_rate_sar: number | null;
           public_description: string | null;
           kit_contents: KitContentItem[];
+          specs: GearSpec[];
           created_at: string;
         }>;
         Relationships: [];
