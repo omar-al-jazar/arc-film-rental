@@ -30,7 +30,11 @@ The words ARC uses in code, copy and issues. One database serves two sides: the 
 
 ## Bookings
 
-Status moves `held` → `confirmed` → `out` → `returned`. The owner confirms a `held` booking, or cancels a `held` or `confirmed` one. A hold nobody confirms lapses after 2 hours and frees its dates.
+Status moves `held` → `confirmed` → `out` → `returned`. Staff (owner or manager) confirm a `held` order, or cancel a `held` or `confirmed` one, on the Today board. **Hand over** puts every confirmed piece of the order out on one desk checkout; scanning a piece back on Return marks its booking `returned`. A hold nobody confirms lapses after 2 hours and frees its dates.
+
+- **Order**: all booking rows sharing one `order_ref`: a web cart, or one staff booking. Confirm, cancel and hand over act on the whole order.
+- **Staff booking**: an order staff add for a phone, WhatsApp or walk-in customer (`source = staff`). Confirmed on save; may carry an agreed total instead of the stored-rate price.
+- **Desk checkout**: gear handed out at the warehouse desk (`checkout_orders`). It may not take a piece a live booking needs before the checkout's due date.
 
 ## Warehouse
 
