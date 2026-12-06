@@ -25,7 +25,7 @@ export async function createStaff(
   formData: FormData
 ): Promise<StaffFormState> {
   if (!(await authorize(OWNER_ONLY))) {
-    return { error: "Only the owner can add staff." };
+    return { error: "إضافة الموظفين للمالك بس." };
   }
 
   const parsed = parseForm(createStaffSchema, formData);
@@ -53,7 +53,7 @@ export async function createStaff(
 
   if (createError || !created.user) {
     console.error("[staff] createUser failed:", createError);
-    return { error: "Couldn't create the account. Try again." };
+    return { error: "ما انفتح الحساب، جرّب مرة ثانية." };
   }
 
   const { error: profileError } = await admin
@@ -63,7 +63,7 @@ export async function createStaff(
   if (profileError) {
     // Clean up the orphaned auth user rather than leaving an account with no profile.
     await admin.auth.admin.deleteUser(created.user.id);
-    return { error: dbErrorMessage(profileError, "Couldn't create the account. Try again.") };
+    return { error: dbErrorMessage(profileError, "ما انفتح الحساب، جرّب مرة ثانية.") };
   }
 
   revalidatePath("/owner/staff");

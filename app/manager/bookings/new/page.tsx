@@ -15,9 +15,9 @@ export default async function NewBookingPage({ searchParams }: PageProps<"/manag
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="font-heading text-xl font-semibold">Add booking</h1>
+        <h1 className="font-heading text-xl font-semibold">إضافة حجز</h1>
         <p className="text-sm text-muted-foreground">
-          For bookings by phone, WhatsApp or walk-in. It is confirmed on save and blocks these dates on the website.
+          للحجوزات بالجوال أو الواتساب أو اللي يجون للمستودع. ينأكد أول ما تحفظه ويقفل هالتواريخ بالموقع.
         </p>
       </div>
       <StaffBookingForm

@@ -21,7 +21,7 @@ export async function createCheckout(input: CreateCheckoutInput) {
   });
 
   if (error) {
-    return { error: dbErrorMessage(error, "Couldn't create the checkout. Try again.") };
+    return { error: dbErrorMessage(error, "ما انسجّل التسليم، جرّب مرة ثانية.") };
   }
 
   revalidatePath("/manager");
@@ -35,13 +35,13 @@ export async function createCheckout(input: CreateCheckoutInput) {
 
 export async function returnByBarcode(barcode: string) {
   const parsed = parseInput(barcodeSchema, barcode);
-  if (!parsed.ok) return { error: "Scan or type a barcode to return." };
+  if (!parsed.ok) return { error: "امسح الباركود أو اكتبه عشان ترجّع القطعة." };
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("return_by_barcode", { p_barcode: parsed.data }).single();
 
   if (error) {
-    return { error: dbErrorMessage(error, "Couldn't process that return. Try again.") };
+    return { error: dbErrorMessage(error, "ما انسجّل الإرجاع، جرّب مرة ثانية.") };
   }
 
   revalidatePath("/manager");

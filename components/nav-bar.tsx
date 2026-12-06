@@ -56,7 +56,7 @@ export default function NavBar({
           <span className="text-sm text-muted-foreground">{name}</span>
           <form action={logout}>
             <Button type="submit" variant="outline" size="sm">
-              Log out
+              تسجيل خروج
             </Button>
           </form>
         </div>

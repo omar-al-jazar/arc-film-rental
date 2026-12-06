@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { safeRedirectPath } from "@/lib/security/safe-redirect";
 
-const LOGIN_MESSAGE = "Enter your 6-digit PIN to continue.";
-const PIN_STEP_MESSAGE = "Enter a 6-digit PIN at each step.";
+const LOGIN_MESSAGE = "اكتب رمزك من 6 أرقام عشان تكمل.";
+const PIN_STEP_MESSAGE = "اكتب رمز من 6 أرقام بكل خطوة.";
 const pin = z.string(PIN_STEP_MESSAGE).regex(/^\d{6}$/, PIN_STEP_MESSAGE);
 
 export const loginSchema = z.object({
@@ -21,8 +21,8 @@ export const loginSchema = z.object({
 });
 export const changePinSchema = z
   .object({ currentPin: pin, newPin: pin, confirmPin: pin })
-  .refine((v) => v.newPin === v.confirmPin, { message: "New PINs didn't match. Try again.", path: ["confirmPin"] })
+  .refine((v) => v.newPin === v.confirmPin, { message: "الرمزين الجديدين مو نفس بعض. جرّب مرة ثانية.", path: ["confirmPin"] })
   .refine((v) => v.newPin !== v.currentPin, {
-    message: "New PIN must be different from your current one.",
+    message: "الرمز الجديد لازم يختلف عن الحالي.",
     path: ["newPin"],
   });

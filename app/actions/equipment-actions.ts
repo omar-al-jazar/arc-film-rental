@@ -35,7 +35,7 @@ export async function addEquipment(
   formData: FormData
 ): Promise<EquipmentFormState> {
   if (!(await authorize(STAFF))) {
-    return { error: "Only staff can add equipment." };
+    return { error: "إضافة المعدات للموظفين بس." };
   }
 
   const parsed = parseForm(addEquipmentSchema, formData);
@@ -51,7 +51,7 @@ export async function addEquipment(
     const { data: generated, error: barcodeError } = await supabase.rpc("next_equipment_barcode", {
       p_category: category,
     });
-    if (barcodeError) return { error: dbErrorMessage(barcodeError, "Couldn't generate a barcode. Try again.") };
+    if (barcodeError) return { error: dbErrorMessage(barcodeError, "ما انولّد باركود، جرّب مرة ثانية.") };
 
     const { error } = await supabase.from("equipment").insert({
       barcode: generated as string,
@@ -59,7 +59,7 @@ export async function addEquipment(
       category,
       ...extraFields,
     });
-    if (error) return { error: dbErrorMessage(error, "Couldn't add the item. Try again.") };
+    if (error) return { error: dbErrorMessage(error, "ما انضافت القطعة، جرّب مرة ثانية.") };
 
     revalidatePath("/owner/inventory");
     return { success: true };
@@ -70,7 +70,7 @@ export async function addEquipment(
   if (quantity === 1) {
     const existing = await getEquipmentByBarcode(barcode);
     if (existing) {
-      return { error: `Barcode ${barcode} is already assigned to "${existing.name}".` };
+      return { error: `الباركود ${barcode} مستخدم لـ "${existing.name}".` };
     }
 
     const { error } = await supabase.from("equipment").insert({
@@ -81,7 +81,7 @@ export async function addEquipment(
     });
 
     if (error) {
-      return { error: dbErrorMessage(error, "Couldn't add the item. Try again.") };
+      return { error: dbErrorMessage(error, "ما انضافت القطعة، جرّب مرة ثانية.") };
     }
 
     revalidatePath("/owner/inventory");
@@ -98,7 +98,7 @@ export async function addEquipment(
     .ilike("barcode", `${prefix}-%`);
 
   if (lookupError) {
-    return { error: dbErrorMessage(lookupError, "Couldn't check existing barcodes. Try again.") };
+    return { error: dbErrorMessage(lookupError, "ما قدرنا نتأكد من الباركودات، جرّب مرة ثانية.") };
   }
 
   const suffixPattern = new RegExp(`^${escapeRegExp(prefix)}-(\\d+)$`, "i");
@@ -124,13 +124,13 @@ export async function addEquipment(
   const { error: insertError } = await supabase.from("equipment").insert(rows);
 
   if (insertError) {
-    return { error: dbErrorMessage(insertError, "Couldn't add the items. Try again.") };
+    return { error: dbErrorMessage(insertError, "ما انضافت القطع، جرّب مرة ثانية.") };
   }
 
   revalidatePath("/owner/inventory");
   return {
     success: true,
-    message: `Added ${quantity} items: ${newBarcodes[0]} through ${newBarcodes[newBarcodes.length - 1]}.`,
+    message: `انضافت ${quantity} قطع: من ${newBarcodes[0]} إلى ${newBarcodes[newBarcodes.length - 1]}.`,
   };
 }
 
@@ -139,7 +139,7 @@ export async function updateEquipment(
   formData: FormData
 ): Promise<EquipmentFormState> {
   if (!(await authorize(OWNER_ONLY))) {
-    return { error: "Only the owner can edit equipment." };
+    return { error: "تعديل المعدات للمالك بس." };
   }
 
   const parsed = parseForm(updateEquipmentSchema, formData);
@@ -164,7 +164,7 @@ export async function updateEquipment(
     .eq("id", equipmentId);
 
   if (error) {
-    return { error: dbErrorMessage(error, "Couldn't save your changes. Try again.") };
+    return { error: dbErrorMessage(error, "ما انحفظت التعديلات، جرّب مرة ثانية.") };
   }
 
   revalidatePath("/owner/inventory");
@@ -174,20 +174,20 @@ export async function updateEquipment(
 
 export async function setEquipmentStatus(equipmentId: number, status: "available" | "maintenance") {
   if (!(await authorize(OWNER_ONLY))) {
-    throw new Error("Only the owner can update equipment status.");
+    throw new Error("تغيير حالة المعدات للمالك بس.");
   }
 
   // The TypeScript union above isn't enforced at runtime: a client can send
   // any value, including "checked_out", which only a checkout may set.
   const parsed = parseInput(equipmentStatusSchema, { equipmentId, status });
-  if (!parsed.ok) throw new Error("Invalid request.");
+  if (!parsed.ok) throw new Error("الطلب غير صالح.");
 
   const supabase = await createClient();
   const { error } = await supabase
     .from("equipment")
     .update({ status: parsed.data.status })
     .eq("id", parsed.data.equipmentId);
-  if (error) throw new Error(dbErrorMessage(error, "Couldn't update the status."));
+  if (error) throw new Error(dbErrorMessage(error, "ما تغيّرت الحالة."));
 
   revalidatePath("/owner/inventory");
   revalidatePath("/owner");
@@ -211,7 +211,7 @@ export type PhotoIdentifyResult =
 
 export async function identifyPhoto(formData: FormData): Promise<PhotoIdentifyResult> {
   if (!(await authorize(STAFF))) {
-    return { error: "Only staff can add equipment." };
+    return { error: "إضافة المعدات للموظفين بس." };
   }
 
   const parsed = parseForm(identifyPhotoSchema, formData);
@@ -224,7 +224,7 @@ export async function identifyPhoto(formData: FormData): Promise<PhotoIdentifyRe
   try {
     suggestion = await identifyEquipmentPhoto(base64, photo.type);
   } catch (error) {
-    return { error: userMessage(error, "Couldn't identify the photo. Try again, or add the item manually.") };
+    return { error: userMessage(error, "ما عرفنا وش اللي بالصورة. جرّب مرة ثانية أو أضف القطعة يدوي.") };
   }
 
   const stockImageUrl = await findStockImage(suggestion.name).catch(() => null);
@@ -234,7 +234,7 @@ export async function identifyPhoto(formData: FormData): Promise<PhotoIdentifyRe
 
 export async function searchStockImage(name: string): Promise<{ imageUrl: string | null }> {
   if (!(await authorize(STAFF))) {
-    throw new Error("Only staff can add equipment.");
+    throw new Error("إضافة المعدات للموظفين بس.");
   }
   const parsed = parseInput(stockImageQuerySchema, name);
   if (!parsed.ok) return { imageUrl: null };
@@ -245,13 +245,13 @@ export async function searchStockImage(name: string): Promise<{ imageUrl: string
 
 export async function previewNextBarcode(category: EquipmentCategory): Promise<{ barcode: string }> {
   if (!(await authorize(STAFF))) {
-    throw new Error("Only staff can add equipment.");
+    throw new Error("إضافة المعدات للموظفين بس.");
   }
   const parsed = parseInput(categorySchema, category);
   if (!parsed.ok) throw new Error(parsed.error);
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("next_equipment_barcode", { p_category: parsed.data });
-  if (error) throw new Error(dbErrorMessage(error, "Couldn't reserve a barcode."));
+  if (error) throw new Error(dbErrorMessage(error, "ما قدرنا نحجز باركود."));
   return { barcode: data as string };
 }

@@ -10,19 +10,19 @@ export default async function OwnerDashboard() {
   return (
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <StatCard label="Total gear" value={stats.total} />
-        <StatCard label="Available" value={stats.available} tone="good" />
-        <StatCard label="Checked out" value={stats.checkedOut} tone="warn" />
-        <StatCard label="In maintenance" value={stats.maintenance} />
+        <StatCard label="كل المعدات" value={stats.total} />
+        <StatCard label="متاح" value={stats.available} tone="good" />
+        <StatCard label="طالع" value={stats.checkedOut} tone="warn" />
+        <StatCard label="بالصيانة" value={stats.maintenance} />
       </div>
 
       <OverdueBanner />
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Availability by category</CardTitle>
+          <CardTitle>التوفر حسب الفئة</CardTitle>
           <Link href="/owner/inventory" className="text-sm text-muted-foreground underline underline-offset-4">
-            View inventory
+            شوف المخزون
           </Link>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
@@ -40,7 +40,7 @@ export default async function OwnerDashboard() {
                     </>
                   ) : null}
                 </div>
-                <span className="w-28 shrink-0 text-right font-mono text-xs text-muted-foreground tabular-nums">
+                <span className="w-28 shrink-0 text-end font-mono text-xs text-muted-foreground tabular-nums">
                   {counts.available}/{counts.total} available
                 </span>
               </div>

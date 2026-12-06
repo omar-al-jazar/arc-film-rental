@@ -14,10 +14,10 @@ export default function BusinessWhatsappForm({ businessWhatsapp }: { businessWha
 
   return (
     <Card className="gap-3 p-5">
-      <h2 className="text-sm font-semibold text-muted-foreground">Business WhatsApp</h2>
+      <h2 className="text-sm font-semibold text-muted-foreground">واتساب المحل</h2>
       <form action={formAction} className="flex flex-col gap-3">
         <Field>
-          <FieldLabel htmlFor="business-whatsapp">Number for customer messages</FieldLabel>
+          <FieldLabel htmlFor="business-whatsapp">الرقم اللي توصله رسايل العملاء</FieldLabel>
           <Input
             id="business-whatsapp"
             name="businessWhatsapp"
@@ -28,18 +28,18 @@ export default function BusinessWhatsappForm({ businessWhatsapp }: { businessWha
             defaultValue={businessWhatsapp ?? ""}
           />
           <FieldDescription>
-            Saved as wa.me digits (9665…). Leave blank to clear. After a public reserve, the confirmation
-            button opens a chat to this number.
+            ينحفظ بصيغة wa.me (9665…). خلّه فاضي عشان تمسحه. بعد ما العميل يحجز من الموقع، زر التأكيد
+            يفتح محادثة مع هالرقم.
           </FieldDescription>
         </Field>
         <Button type="submit" disabled={pending}>
-          {pending ? "Saving…" : "Save WhatsApp number"}
+          {pending ? "يحفظ…" : "احفظ رقم الواتساب"}
         </Button>
         <p role="status" className="min-h-4 text-xs">
           {state.error ? (
             <span className="text-destructive">{state.error}</span>
           ) : state.success ? (
-            <span className="text-good">Saved.</span>
+            <span className="text-good">انحفظ.</span>
           ) : null}
         </p>
       </form>

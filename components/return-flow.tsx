@@ -22,7 +22,7 @@ export default function ReturnFlow() {
       : {
           id: Date.now(),
           type: "success",
-          text: `Returned "${result.itemName}" (${result.projectName}).`,
+          text: `رجعت "${result.itemName}" (${result.projectName}).`,
         };
     setLog((current) => [entry, ...current].slice(0, 20));
   }
@@ -30,13 +30,13 @@ export default function ReturnFlow() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-6">
       <Card className="p-5">
-        <h2 className="mb-3 text-sm font-semibold text-muted-foreground">Scan returning items</h2>
-        <BarcodeScannerInput onScan={handleScan} placeholder="Scan a barcode being returned" />
+        <h2 className="mb-3 text-sm font-semibold text-muted-foreground">امسح القطع الراجعة</h2>
+        <BarcodeScannerInput onScan={handleScan} placeholder="امسح باركود القطعة الراجعة" />
       </Card>
 
       <div className="flex flex-col gap-2">
         {log.length === 0 ? (
-          <p className="text-center text-sm text-muted-foreground">Scanned returns will show up here.</p>
+          <p className="text-center text-sm text-muted-foreground">القطع اللي ترجعها بتطلع هنا.</p>
         ) : (
           log.map((entry) => (
             <Card

@@ -23,18 +23,18 @@ export default function AddStaffForm() {
     <form ref={formRef} action={formAction} className="flex flex-col gap-4">
       <FieldGroup className="gap-3 md:flex-row md:flex-wrap md:items-end">
         <Field className="md:w-auto md:min-w-[180px]">
-          <FieldLabel htmlFor="staff-name">Name</FieldLabel>
-          <Input id="staff-name" name="name" required placeholder="e.g. Jordan Lee" />
+          <FieldLabel htmlFor="staff-name">الاسم</FieldLabel>
+          <Input id="staff-name" name="name" required placeholder="مثل عبدالله" />
         </Field>
         <Field className="md:w-auto">
-          <FieldLabel htmlFor="staff-role">Role</FieldLabel>
+          <FieldLabel htmlFor="staff-role">الدور</FieldLabel>
           <NativeSelect id="staff-role" name="role" defaultValue="manager" className="w-full">
-            <option value="manager">Manager</option>
-            <option value="owner">Owner</option>
+            <option value="manager">مدير المستودع</option>
+            <option value="owner">المالك</option>
           </NativeSelect>
         </Field>
         <Field className="md:w-auto">
-          <FieldLabel htmlFor="staff-pin">6-digit PIN</FieldLabel>
+          <FieldLabel htmlFor="staff-pin">رمز من 6 أرقام</FieldLabel>
           <Input
             id="staff-pin"
             name="pin"
@@ -46,7 +46,7 @@ export default function AddStaffForm() {
           />
         </Field>
         <Button type="submit" disabled={pending} className="md:self-end">
-          {pending ? "Adding..." : "Add staff member"}
+          {pending ? "يضيف…" : "أضف الموظف"}
         </Button>
       </FieldGroup>
       {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}

@@ -14,9 +14,9 @@ const PIN_LENGTH = 6;
 type Stage = "current" | "new" | "confirm" | "done";
 
 const STAGE_COPY: Record<Exclude<Stage, "done">, { heading: string; sub: string }> = {
-  current: { heading: "Enter current PIN", sub: "Confirm it's you before changing your PIN." },
-  new: { heading: "Choose new PIN", sub: "Pick a 6-digit PIN you haven't used before." },
-  confirm: { heading: "Confirm new PIN", sub: "Enter it once more to make sure." },
+  current: { heading: "اكتب الرمز الحالي", sub: "تأكد إنه أنت قبل ما تغيّر الرمز." },
+  new: { heading: "اختر رمز جديد", sub: "اختر رمز من 6 أرقام ما استخدمته قبل." },
+  confirm: { heading: "أكّد الرمز الجديد", sub: "اكتبه مرة ثانية للتأكيد." },
 };
 
 export default function ChangePinForm({ dashboardHref }: { dashboardHref: string }) {
@@ -69,10 +69,10 @@ export default function ChangePinForm({ dashboardHref }: { dashboardHref: string
         <div className="flex size-16 items-center justify-center rounded-full bg-good-bg">
           <CheckIcon className="size-8 text-good" />
         </div>
-        <p className="text-base font-semibold">PIN changed</p>
-        <p className="text-sm text-muted-foreground">Use your new PIN next time you log in.</p>
+        <p className="text-base font-semibold">تغيّر الرمز</p>
+        <p className="text-sm text-muted-foreground">استخدم الرمز الجديد المرة الجاية اللي تدخل فيها.</p>
         <Link href={dashboardHref} className={buttonVariants({ className: "mt-2" })}>
-          Back to dashboard
+          رجوع للرئيسية
         </Link>
       </Card>
     );
@@ -92,7 +92,7 @@ export default function ChangePinForm({ dashboardHref }: { dashboardHref: string
           <input type="hidden" name="newPin" value={storedNew} />
           <input type="hidden" name="confirmPin" value={stage === "confirm" ? pin : ""} />
 
-          <InputOTP maxLength={PIN_LENGTH} value={pin} onChange={handleChange} disabled={pending} inputMode="numeric">
+          <InputOTP containerClassName="[direction:ltr]" maxLength={PIN_LENGTH} value={pin} onChange={handleChange} disabled={pending} inputMode="numeric">
             <InputOTPGroup>
               {Array.from({ length: PIN_LENGTH }).map((_, i) => (
                 <InputOTPSlot key={i} index={i} aria-invalid={!!state.error} />
@@ -101,7 +101,7 @@ export default function ChangePinForm({ dashboardHref }: { dashboardHref: string
           </InputOTP>
 
           <button type="submit" className="sr-only" disabled={pending}>
-            Change PIN
+            غيّر الرمز
           </button>
         </form>
 

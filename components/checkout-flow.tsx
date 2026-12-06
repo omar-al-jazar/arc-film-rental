@@ -31,19 +31,19 @@ export default function CheckoutFlow() {
     setMessage(null);
     const item = await lookupBarcode(code);
     if (!item) {
-      setMessage({ type: "error", text: `No equipment found for barcode "${code}".` });
+      setMessage({ type: "error", text: `ما فيه معدات بالباركود "${code}".` });
       return;
     }
     if (item.status === "checked_out") {
-      setMessage({ type: "error", text: `"${item.name}" is already checked out.` });
+      setMessage({ type: "error", text: `"${item.name}" طالعة من قبل.` });
       return;
     }
     if (item.status === "maintenance") {
-      setMessage({ type: "error", text: `"${item.name}" is flagged for maintenance.` });
+      setMessage({ type: "error", text: `"${item.name}" عليها علامة صيانة.` });
       return;
     }
     if (cart.some((entry) => entry.id === item.id)) {
-      setMessage({ type: "error", text: `"${item.name}" is already in the cart.` });
+      setMessage({ type: "error", text: `"${item.name}" موجودة بالقائمة.` });
       return;
     }
     setCart((current) => [...current, { id: item.id, name: item.name, barcode: item.barcode, category: item.category }]);
@@ -61,7 +61,7 @@ export default function CheckoutFlow() {
         setMessage({ type: "error", text: result.error });
         return;
       }
-      setMessage({ type: "success", text: `Checked out ${cart.length} item(s) to ${renterName}.` });
+      setMessage({ type: "success", text: `طلعت ${cart.length} قطعة لـ ${renterName}.` });
       setCart([]);
       setProjectName("");
       setRenterName("");
@@ -73,31 +73,31 @@ export default function CheckoutFlow() {
     <div className="grid gap-6 md:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Order details</CardTitle>
+          <CardTitle>تفاصيل الطلب</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <FieldGroup>
             <Field>
-              <FieldLabel htmlFor="project">Project / production</FieldLabel>
+              <FieldLabel htmlFor="project">المشروع / الإنتاج</FieldLabel>
               <Input
                 id="project"
                 value={projectName}
                 onChange={(e) => setProjectName(e.target.value)}
-                placeholder="e.g. Riverside commercial shoot"
+                placeholder="مثل: تصوير إعلان"
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="renter">Renter / crew contact</FieldLabel>
-              <Input id="renter" value={renterName} onChange={(e) => setRenterName(e.target.value)} placeholder="e.g. Jordan Lee" />
+              <FieldLabel htmlFor="renter">المستأجر / جهة التواصل</FieldLabel>
+              <Input id="renter" value={renterName} onChange={(e) => setRenterName(e.target.value)} placeholder="مثل عبدالله" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="due">Due back</FieldLabel>
+              <FieldLabel htmlFor="due">موعد الإرجاع</FieldLabel>
               <Input id="due" type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
             </Field>
           </FieldGroup>
 
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium">Scan items</p>
+            <p className="text-sm font-medium">امسح القطع</p>
             <BarcodeScannerInput onScan={handleScan} />
           </div>
 
@@ -113,7 +113,7 @@ export default function CheckoutFlow() {
         </CardHeader>
         <CardContent className="flex flex-1 flex-col gap-4">
           {cart.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No items scanned yet.</p>
+            <p className="text-sm text-muted-foreground">ما انمسحت قطع للحين.</p>
           ) : (
             <div className="flex flex-col gap-4">
               {EQUIPMENT_CATEGORIES.map(({ value, shortLabel }) => {
@@ -131,7 +131,7 @@ export default function CheckoutFlow() {
                             <p className="font-medium">{item.name}</p>
                             <p className="font-mono text-xs text-muted-foreground">{item.barcode}</p>
                           </div>
-                          <Button variant="ghost" size="icon-sm" onClick={() => removeItem(item.id)} aria-label={`Remove ${item.name}`}>
+                          <Button variant="ghost" size="icon-sm" onClick={() => removeItem(item.id)} aria-label={`شيل ${item.name}`}>
                             <XIcon />
                           </Button>
                         </li>
@@ -144,7 +144,7 @@ export default function CheckoutFlow() {
           )}
 
           <Button className="mt-auto" disabled={isPending || cart.length === 0} onClick={submit}>
-            {isPending ? "Checking out..." : `Check out ${cart.length} item(s)`}
+            {isPending ? "يسجّل…" : `سلّم ${cart.length} قطعة`}
           </Button>
         </CardContent>
       </Card>

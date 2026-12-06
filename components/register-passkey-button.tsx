@@ -9,7 +9,7 @@ type Status = "checking" | "unavailable" | "ready" | "registering" | "done" | "e
 
 export default function RegisterPasskeyButton() {
   const [status, setStatus] = useState<Status>("checking");
-  const [label, setLabel] = useState("biometric sign-in");
+  const [label, setLabel] = useState("الدخول بالبصمة");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -42,19 +42,19 @@ export default function RegisterPasskeyButton() {
   if (status === "unavailable") {
     return (
       <p className="text-xs text-muted-foreground">
-        This device doesn&apos;t support Face ID / Touch ID sign-in.
+        هالجهاز ما يدعم الدخول بـ Face ID / Touch ID.
       </p>
     );
   }
 
   if (status === "done") {
-    return <p className="text-sm text-good">{label} is set up on this device.</p>;
+    return <p className="text-sm text-good">{label} جاهز على هالجهاز.</p>;
   }
 
   return (
     <div className="flex flex-col items-center gap-2">
       <Button type="button" variant="outline" onClick={register} disabled={status === "registering"}>
-        {status === "registering" ? "Setting up..." : `Set up ${label}`}
+        {status === "registering" ? "يجهّز…" : `جهّز ${label}`}
       </Button>
       {error ? <p className="text-xs text-destructive">{error}</p> : null}
     </div>

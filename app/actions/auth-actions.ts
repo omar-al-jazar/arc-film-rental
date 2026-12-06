@@ -30,7 +30,7 @@ export async function login(
 
   const ip = await clientIp();
   if (!allowLoginAttempt(ip)) {
-    return { error: "Too many failed sign-ins. Wait a few minutes and try again." };
+    return { error: "محاولات دخول غلط كثير. انتظر كم دقيقة وجرّب مرة ثانية." };
   }
 
   // The lock screen only shows one "Manager" / "Owner" tile, but multiple
@@ -55,7 +55,7 @@ export async function login(
 
   if (!loggedIn) {
     recordLoginFailure(ip);
-    return { error: "That PIN wasn't recognized." };
+    return { error: "الرمز غلط." };
   }
 
   clearLoginFailures(ip);
@@ -100,7 +100,7 @@ export async function changePin(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user?.email) {
-    return { error: "Your session expired. Log in again." };
+    return { error: "انتهت الجلسة. سجّل دخول مرة ثانية." };
   }
 
   // Re-authenticating with the current PIN is the verification step —
@@ -111,13 +111,13 @@ export async function changePin(
     password: currentPin,
   });
   if (verifyError) {
-    return { error: "Current PIN wasn't correct." };
+    return { error: "الرمز الحالي غلط." };
   }
 
   const { error: updateError } = await supabase.auth.updateUser({ password: newPin });
   if (updateError) {
     console.error("[auth] updateUser failed:", updateError);
-    return { error: "Couldn't change your PIN. Try again." };
+    return { error: "ما تغيّر الرمز، جرّب مرة ثانية." };
   }
 
   return { success: true };

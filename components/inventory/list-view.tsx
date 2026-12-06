@@ -14,18 +14,18 @@ export default function ListView({ groups }: { groups: CategoryGroup[] }) {
             <TableHeader>
               <TableRow>
                 <TableHead></TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Barcode</TableHead>
-                <TableHead>Serial #</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Action</TableHead>
+                <TableHead>الاسم</TableHead>
+                <TableHead>الباركود</TableHead>
+                <TableHead>الرقم التسلسلي</TableHead>
+                <TableHead>الحالة</TableHead>
+                <TableHead>إجراء</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {group.items.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="py-6 text-center text-muted-foreground">
-                    No {group.label.toLowerCase()} equipment matches these filters.
+                    ما فيه {group.label} تطابق الفلتر.
                   </TableCell>
                 </TableRow>
               ) : (

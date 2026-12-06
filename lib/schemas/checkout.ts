@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { requiredText } from "./common";
 
-const REQUIRED = "Project, renter, and due date are required.";
-const NO_ITEMS = "Scan at least one item before checking out.";
+const REQUIRED = "المشروع والمستأجر وموعد الإرجاع لازمة.";
+const NO_ITEMS = "امسح قطعة وحدة على الأقل قبل التسليم.";
 
 export const createCheckoutSchema = z.object({
   projectName: requiredText(REQUIRED, 120),
@@ -10,11 +10,11 @@ export const createCheckoutSchema = z.object({
   dueDate: z
     .string(REQUIRED)
     .min(1, REQUIRED)
-    .refine((value) => !Number.isNaN(new Date(value).getTime()), "Due date is invalid."),
+    .refine((value) => !Number.isNaN(new Date(value).getTime()), "موعد الإرجاع غلط."),
   equipmentIds: z
     .array(z.number().int().positive(), NO_ITEMS)
     .min(1, NO_ITEMS)
-    .max(200, "That's too many items for one checkout."),
+    .max(200, "القطع كثيرة على تسليم واحد."),
 });
 
 export type CreateCheckoutInput = z.input<typeof createCheckoutSchema>;

@@ -15,13 +15,13 @@ export default function DeliveryZonesForm({ zones }: { zones: OwnerDeliveryZone[
 
   return (
     <Card className="gap-3 p-5">
-      <h2 className="text-sm font-semibold text-muted-foreground">Riyadh delivery zones</h2>
+      <h2 className="text-sm font-semibold text-muted-foreground">مناطق التوصيل بالرياض</h2>
       <form action={formAction} className="flex flex-col gap-3">
         <input type="hidden" name="zones" value={zones.map((zone) => zone.slug).join(",")} />
         {zones.map((zone) => (
           <Field key={zone.slug}>
             <FieldLabel htmlFor={`fee-${zone.slug}`}>
-              {zone.nameEn} / {zone.nameAr} (SAR)
+              {zone.nameAr} (ريال)
             </FieldLabel>
             <Input
               id={`fee-${zone.slug}`}
@@ -35,16 +35,16 @@ export default function DeliveryZonesForm({ zones }: { zones: OwnerDeliveryZone[
           </Field>
         ))}
         <FieldDescription>
-          Added to delivery bookings before VAT. Leave a zone blank to fall back to the house-wide fee below.
+          تنضاف على حجوزات التوصيل. خلّ المنطقة فاضية عشان تاخذ الرسوم العامة اللي تحت.
         </FieldDescription>
         <Button type="submit" disabled={pending || zones.length === 0}>
-          {pending ? "Saving…" : "Save zone fees"}
+          {pending ? "يحفظ…" : "احفظ رسوم المناطق"}
         </Button>
         <p role="status" className="min-h-4 text-xs">
           {state.error ? (
             <span className="text-destructive">{state.error}</span>
           ) : state.success ? (
-            <span className="text-good">Saved.</span>
+            <span className="text-good">انحفظ.</span>
           ) : null}
         </p>
       </form>

@@ -13,11 +13,11 @@ export const MAX_KIT_ITEMS = 40;
 export const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
 
-const quantityMessage = `Quantity must be a whole number between ${MIN_QUANTITY} and ${MAX_QUANTITY}.`;
-const kitQtyMessage = `Qty must be a whole number between ${MIN_KIT_QTY} and ${MAX_KIT_QTY}.`;
+const quantityMessage = `العدد لازم يكون رقم صحيح بين ${MIN_QUANTITY} و ${MAX_QUANTITY}.`;
+const kitQtyMessage = `العدد لازم يكون رقم صحيح بين ${MIN_KIT_QTY} و ${MAX_KIT_QTY}.`;
 
 const kitContentItemSchema = z.object({
-  label: requiredText("Each kit item needs a name.", 120),
+  label: requiredText("كل قطعة بالطقم تحتاج اسم.", 120),
   qty: z.coerce.number(kitQtyMessage).int(kitQtyMessage).min(MIN_KIT_QTY, kitQtyMessage).max(MAX_KIT_QTY, kitQtyMessage),
 });
 
@@ -30,13 +30,13 @@ export const kitContentsSchema = z.preprocess((value) => {
   } catch {
     return value;
   }
-}, z.array(kitContentItemSchema, "Kit contents must be a list.").max(MAX_KIT_ITEMS, `At most ${MAX_KIT_ITEMS} kit items.`));
+}, z.array(kitContentItemSchema, "محتويات الطقم لازم تكون قائمة.").max(MAX_KIT_ITEMS, `الحد ${MAX_KIT_ITEMS} قطع بالطقم.`));
 
 export const MAX_SPECS = 12;
 
 const specSchema = z.object({
-  label: requiredText("Each spec needs a name.", 40),
-  value: requiredText("Each spec needs a value.", 120),
+  label: requiredText("كل مواصفة تحتاج اسم.", 40),
+  value: requiredText("كل مواصفة تحتاج قيمة.", 120),
 });
 
 /** Form field is a JSON string of [{label, value}]; empty / missing → []. */
@@ -48,10 +48,10 @@ export const specsSchema = z.preprocess((value) => {
   } catch {
     return value;
   }
-}, z.array(specSchema, "Specs must be a list.").max(MAX_SPECS, `At most ${MAX_SPECS} specs.`));
+}, z.array(specSchema, "المواصفات لازم تكون قائمة.").max(MAX_SPECS, `الحد ${MAX_SPECS} مواصفات.`));
 
 export const addEquipmentSchema = z.object({
-  name: requiredText("Name is required.", 120),
+  name: requiredText("الاسم مطلوب.", 120),
   category: categorySchema,
   description: optionalText(500),
   serialNumber: optionalText(120),
@@ -64,12 +64,12 @@ export const addEquipmentSchema = z.object({
 });
 
 export const updateEquipmentSchema = z.object({
-  equipmentId: z.coerce.number("Invalid equipment.").int("Invalid equipment.").positive("Invalid equipment."),
-  name: requiredText("Name is required.", 120),
+  equipmentId: z.coerce.number("قطعة غير صالحة.").int("قطعة غير صالحة.").positive("قطعة غير صالحة."),
+  name: requiredText("الاسم مطلوب.", 120),
   category: categorySchema,
   serialNumber: optionalText(120),
   imageUrl: optionalText(2048),
-  dayRate: optionalSar("Day rate"),
+  dayRate: optionalSar("سعر اليوم"),
   kitContents: kitContentsSchema,
   description: optionalText(500),
   publicDescription: optionalText(500),
@@ -81,12 +81,12 @@ export const equipmentStatusSchema = z.object({
   status: z.enum(["available", "maintenance"]),
 });
 
-export const stockImageQuerySchema = requiredText("Enter a name to search for.", 120);
+export const stockImageQuerySchema = requiredText("اكتب اسم عشان تدوّر عليه.", 120);
 
 export const identifyPhotoSchema = z.object({
   photo: z
-    .instanceof(File, { error: "No photo was uploaded." })
-    .refine((file) => file.size > 0, "No photo was uploaded.")
-    .refine((file) => PHOTO_TYPES.includes(file.type), "Use a JPEG, PNG, WebP or HEIC photo.")
-    .refine((file) => file.size <= MAX_PHOTO_BYTES, "That photo is too large (8 MB max)."),
+    .instanceof(File, { error: "ما انرفعت صورة." })
+    .refine((file) => file.size > 0, "ما انرفعت صورة.")
+    .refine((file) => PHOTO_TYPES.includes(file.type), "استخدم صورة JPEG أو PNG أو WebP أو HEIC.")
+    .refine((file) => file.size <= MAX_PHOTO_BYTES, "الصورة كبيرة مرّة (الحد 8 ميقا)."),
 });

@@ -14,10 +14,10 @@ export default function DeliveryFeeForm({ deliveryFeeSar }: { deliveryFeeSar: nu
 
   return (
     <Card className="gap-3 p-5">
-      <h2 className="text-sm font-semibold text-muted-foreground">Public rental</h2>
+      <h2 className="text-sm font-semibold text-muted-foreground">الإيجار من الموقع</h2>
       <form action={formAction} className="flex flex-col gap-3">
         <Field>
-          <FieldLabel htmlFor="delivery-fee">Riyadh delivery fee (SAR)</FieldLabel>
+          <FieldLabel htmlFor="delivery-fee">رسوم التوصيل داخل الرياض (ريال)</FieldLabel>
           <Input
             id="delivery-fee"
             name="deliveryFee"
@@ -28,17 +28,17 @@ export default function DeliveryFeeForm({ deliveryFeeSar }: { deliveryFeeSar: nu
             defaultValue={deliveryFeeSar ?? ""}
           />
           <FieldDescription>
-            Fallback fee when a zone has no price. Prefer the zone fees above for Riyadh deliveries.
+            الرسوم الاحتياطية إذا المنطقة ما لها سعر. الأفضل تستخدم رسوم المناطق اللي فوق.
           </FieldDescription>
         </Field>
         <Button type="submit" disabled={pending}>
-          {pending ? "Saving…" : "Save delivery fee"}
+          {pending ? "يحفظ…" : "احفظ رسوم التوصيل"}
         </Button>
         <p role="status" className="min-h-4 text-xs">
           {state.error ? (
             <span className="text-destructive">{state.error}</span>
           ) : state.success ? (
-            <span className="text-good">Saved.</span>
+            <span className="text-good">انحفظ.</span>
           ) : null}
         </p>
       </form>

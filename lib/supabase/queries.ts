@@ -127,7 +127,7 @@ export async function getBookings() {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("bookings")
-    .select("*, equipment(name, barcode), delivery_zones(name_en)")
+    .select("*, equipment(name, barcode), delivery_zones(name_ar)")
     .order("created_at", { ascending: false });
   if (error) throw error;
 
@@ -146,7 +146,7 @@ export async function getOpenOrders(): Promise<Order[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("bookings")
-    .select("*, equipment(name, barcode), delivery_zones(name_en)")
+    .select("*, equipment(name, barcode), delivery_zones(name_ar)")
     .in("status", ["held", "confirmed", "out"])
     .order("id");
   if (error) throw error;
@@ -158,9 +158,9 @@ export async function getOpenOrders(): Promise<Order[]> {
       return {
         ...booking,
         total_sar: booking.total_sar == null ? null : Number(booking.total_sar),
-        pieceName: gear?.name ?? "Removed piece",
+        pieceName: gear?.name ?? "قطعة محذوفة",
         barcode: gear?.barcode ?? "—",
-        zoneName: zone?.name_en ?? null,
+        zoneName: zone?.name_ar ?? null,
       };
     })
   );

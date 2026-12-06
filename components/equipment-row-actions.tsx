@@ -13,7 +13,7 @@ export default function EquipmentRowActions({
   const [isPending, startTransition] = useTransition();
 
   if (status === "checked_out") {
-    return <span className="text-xs text-muted-foreground">Out on order</span>;
+    return <span className="text-xs text-muted-foreground">طالعة بطلب</span>;
   }
 
   function toggle() {
@@ -29,7 +29,7 @@ export default function EquipmentRowActions({
       disabled={isPending}
       className="text-xs text-muted-foreground underline disabled:opacity-40"
     >
-      {status === "maintenance" ? "Mark available" : "Send to maintenance"}
+      {status === "maintenance" ? "خلّها متاحة" : "حوّلها للصيانة"}
     </button>
   );
 }

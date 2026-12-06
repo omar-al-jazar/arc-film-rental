@@ -12,21 +12,21 @@ export default async function BarcodeLabelsPage() {
     <div className="flex flex-col gap-6">
       <Card className="no-print flex-row flex-wrap items-center justify-between gap-3 p-5">
         <div>
-          <h1 className="font-heading text-lg font-semibold">Print barcode labels</h1>
+          <h1 className="font-heading text-lg font-semibold">اطبع ملصقات الباركود</h1>
           <p className="text-sm text-muted-foreground">
-            {items.length} label{items.length === 1 ? "" : "s"} — one per equipment item.
+            {items.length === 1 ? "ملصق واحد" : `${items.length} ملصق`} — ملصق لكل قطعة.
           </p>
         </div>
         <div className="flex gap-2">
           <Link href="/owner/inventory" className={buttonVariants({ variant: "outline" })}>
-            Back to inventory
+            رجوع للمخزون
           </Link>
           <PrintButton />
         </div>
       </Card>
 
       {items.length === 0 ? (
-        <p className="no-print text-sm text-muted-foreground">No equipment to print labels for.</p>
+        <p className="no-print text-sm text-muted-foreground">ما فيه معدات تنطبع لها ملصقات.</p>
       ) : (
         <BarcodeLabelSheet
           items={items.map((item) => ({

@@ -7,7 +7,7 @@ function isOverdue(dueDate: string) {
 }
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString(undefined, {
+  return new Date(date).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -19,9 +19,9 @@ export default async function ManagerOrdersPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="font-heading text-lg font-semibold">Active checkouts ({orders.length})</h1>
+      <h1 className="font-heading text-lg font-semibold">الطالع الحين ({orders.length})</h1>
       {orders.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nothing checked out right now.</p>
+        <p className="text-sm text-muted-foreground">ما فيه شي مطلوع الحين.</p>
       ) : (
         orders.map((order) => {
           const overdue = isOverdue(order.due_date);
@@ -37,7 +37,7 @@ export default async function ManagerOrdersPage() {
                   </p>
                 </div>
                 <Badge variant={overdue ? "destructive" : "secondary"}>
-                  {overdue ? "Overdue" : "Due"} {formatDate(order.due_date)}
+                  {overdue ? "متأخر" : "موعد الإرجاع"} {formatDate(order.due_date)}
                 </Badge>
               </div>
               <ul className="mt-3 flex flex-wrap gap-2">
