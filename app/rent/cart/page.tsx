@@ -19,7 +19,7 @@ import { getRentLocale } from "@/lib/rent/locale";
 
 export async function generateMetadata() {
   const locale = await getRentLocale();
-  return { title: `${rentCopy(locale).cart} — ARC` };
+  return { title: `${rentCopy(locale).cart} — ARC`, robots: { index: false } };
 }
 
 export default async function CartPage() {

@@ -10,5 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/owner", "/owner/", "/manager", "/manager/", "/login"],
       },
     ],
+    sitemap: "https://arcfilmrental.com/sitemap.xml",
   };
 }
