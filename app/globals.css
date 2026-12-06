@@ -191,8 +191,9 @@
 /* Hero R: a warm sun circles it like a day over a planet; faces relight and the shadow swings. */
 .sun-stage {
   position: relative;
-  width: min(220px, 52vw);
-  margin-inline: auto;
+  width: min(150px, 40vw);
+  /* Room for the sun's path around the logo (see hero-mark.tsx). */
+  margin: 84px auto;
   display: grid;
   place-items: center;
 }
@@ -208,10 +209,11 @@
 .sun-orb {
   position: absolute;
   left: 50%;
-  top: 42%;
-  width: 72px;
-  height: 72px;
-  margin: -36px 0 0 -36px;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  z-index: 3;
   border-radius: 50%;
   background: radial-gradient(circle, var(--sun-core) 0 28%, var(--sun-glow) 55%, transparent 72%);
   box-shadow: 0 0 60px 26px color-mix(in oklab, var(--sun-glow) 45%, transparent);
@@ -234,7 +236,14 @@
 
 @media (min-width: 1024px) {
   .sun-stage {
-    width: min(320px, 100%);
+    width: min(280px, 100%);
+    margin-block: 112px;
+  }
+
+  .sun-orb {
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
   }
 }
 
@@ -245,42 +254,59 @@
   }
 }
 
-/* Camera chapter: the camera itself, cut out, floating over its own shadow. */
-.rent-float {
+/* Home category tiles: the cover piece cut out and floating over its shadow, one stage size for all three. */
+.rent-tile {
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.rent-tile:hover {
+  border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+.rent-tile:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.rent-tile-stage {
   position: relative;
   display: grid;
   place-items: center;
-  padding-block: 8% 12%;
+  aspect-ratio: 4 / 3;
+  padding: 10% 8% 14%;
 }
 
-.rent-float img {
-  position: relative;
-  z-index: 1;
-  /* One stage for every chapter, so the Alexa, SkyPanel and Apple Box read the same size. */
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  max-height: 68svh;
-  object-fit: contain;
-  animation: gear-float 5s ease-in-out infinite;
-}
-
-.rent-float::after {
+.rent-tile-stage::after {
   content: "";
   position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 4%;
-  height: 26px;
+  left: 22%;
+  right: 22%;
+  bottom: 7%;
+  height: 18px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--foreground) 45%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--foreground) 40%, transparent), transparent);
   filter: blur(4px);
   animation: gear-shadow 5s ease-in-out infinite;
 }
 
+.rent-tile-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: gear-float 5s ease-in-out infinite;
+}
+
+.rent-tile:hover .rent-tile-image {
+  scale: 1.04;
+  transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @keyframes gear-float {
   50% {
-    transform: translateY(-18px);
+    transform: translateY(-10px);
   }
 }
 
@@ -370,8 +396,8 @@ html:has(.rent) {
   }
 
   .sun-orb,
-  .rent-float img,
-  .rent-float::after {
+  .rent-tile-image,
+  .rent-tile-stage::after {
     animation: none;
   }
 
