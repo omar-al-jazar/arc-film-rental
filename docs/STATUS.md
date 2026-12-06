@@ -2,7 +2,7 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 3 Dec 2026, by Claude.
+Last updated 6 Dec 2026, by Claude.
 
 ## Now: bright shop in review (#49, `claude/hallmark-hero`); pixel-art prototype next
 
@@ -95,3 +95,4 @@ Last updated 3 Dec 2026, by Claude.
 - 5 Dec: #62, #63, #64 merged and deployed. Live DB: CAM-0024/25 renamed `Sumo Monitor 19"`. Kit page: free days in the 14-day strip are solid green; each piece has a short Riyadh-Arabic blurb and a specs table. Specs list only what the product name settles; Barkan, Pipelight, Hollyland, Dedolight, T1 and generator have a blurb only.
 - 5 Dec: Omar asked to edit these from the owner page. Migration `0014_shop_text.sql`: Arabic line lives in `public_description` (added in 0007, unused until now), specs in a new `specs` jsonb list of `{label, value}`; the migration fills all 140 live pieces by barcode. Inventory Edit dialog has Arabic and English description fields and spec rows; saving refreshes `/rent`. Spec labels are stored in Arabic; the English shop translates the 11 standard ones (`specLabel`). Migration not yet applied on Barakat. Edit dialog not clicked through locally (no local owner PIN).
 - 5 Dec: Omar found no active order after his test holds: both lapsed after 10 minutes unconfirmed, and web holds only showed on `/owner/bookings`. Booking flow rebuilt (#66): web holds last 2 hours; reserve button reads احجزها. Migration `0015_staff_bookings.sql`: `order_ref` groups a cart into one order, `source` (web/staff), `note`, `checkout_order_id`; staff (owner and manager) may update and add bookings; `hand_over_booking` RPC puts a confirmed order out on one desk checkout; `return_by_barcode` marks the booking returned; `create_checkout` refuses a piece a live booking needs before the due date. Manager home is now **Today** (to confirm, pickups, out, coming up), plus **Calendar** (free days link to Add booking) and **Add booking** (gear, dates, customer, optional agreed total, note). Owner Bookings shows the same board above the history. Checked locally end to end: add → hand over → return → Returned. Local owner PIN is now `DEV_OWNER_PIN` in `.env`.
+- 6 Dec: #66 merged and deployed; migration 0015 applied on Barakat. GitHub repo renamed `arcks-warehouse` → `arc-film-rental` (old URLs redirect). Omar is giving it to LifeOS as its work tracker.
