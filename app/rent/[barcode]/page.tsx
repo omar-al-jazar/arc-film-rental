@@ -12,12 +12,20 @@ import {
 } from "@/lib/rent/catalog";
 import { rentCopy, specLabel } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
+import { shopMetadata } from "@/lib/rent/seo";
 
 export async function generateMetadata({ params }: PageProps<"/rent/[barcode]">) {
   const { barcode } = await params;
   const [gear, locale] = await Promise.all([getPublicGear(barcode), getRentLocale()]);
   const copy = rentCopy(locale);
-  return { title: gear ? copy.metaKitTitle(gear.name) : copy.metaTitle };
+  if (!gear) return { title: copy.metaTitle };
+  return shopMetadata({
+    title: copy.metaKitTitle(gear.name),
+    description: copy.metaKitDescription(gear.name),
+    path: `/rent/${gear.barcode}`,
+    locale,
+    image: gear.imageUrl,
+  });
 }
 
 export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) {

@@ -67,7 +67,9 @@ export type RentCopy = {
   daysUnit: (n: number) => string;
   kitPhotoPlaceholder: string;
   metaTitle: string;
+  metaDescription: string;
   metaKitTitle: (name: string) => string;
+  metaKitDescription: (name: string) => string;
 };
 
 const en: RentCopy = {
@@ -134,8 +136,10 @@ const en: RentCopy = {
   rangeTaken: "That range includes a booked day.",
   daysUnit: (n) => (n === 1 ? "1 day" : `${n} days`),
   kitPhotoPlaceholder: "[ KIT PHOTO ]",
-  metaTitle: "Gear — ARC",
-  metaKitTitle: (name) => `${name} — reserve`,
+  metaTitle: "ARC — Film equipment rental in Riyadh",
+  metaDescription: "Rent cameras, lighting and grip in Riyadh. Pick your dates and hold them online for 2 hours.",
+  metaKitTitle: (name) => `Rent ${name} in Riyadh — ARC`,
+  metaKitDescription: (name) => `Rent ${name} in Riyadh by the day. Pick your dates and hold them online for 2 hours.`,
 };
 
 const ar: RentCopy = {
@@ -203,8 +207,10 @@ const ar: RentCopy = {
   rangeTaken: "هالمدى فيه يوم محجوز.",
   daysUnit: (n) => `${n} ${n === 1 ? "يوم" : "أيام"}`,
   kitPhotoPlaceholder: "[ صورة العدة ]",
-  metaTitle: "المعدات — ARC",
-  metaKitTitle: (name) => `${name} — احجز`,
+  metaTitle: "ARC — تأجير معدات تصوير بالرياض",
+  metaDescription: "إيجار كاميرات وإضاءة وجريب بالرياض. اختر التواريخ واحجزها أونلاين لمدة ساعتين.",
+  metaKitTitle: (name) => `إيجار ${name} بالرياض — ARC`,
+  metaKitDescription: (name) => `إيجار ${name} بالرياض باليوم. اختر التواريخ واحجزها أونلاين لمدة ساعتين.`,
 };
 
 export const reserveErrors = {

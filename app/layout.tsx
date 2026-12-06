@@ -21,6 +21,8 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  // Link previews need absolute URLs; staff pages are not indexed (robots.ts).
+  metadataBase: new URL("https://arcfilmrental.com"),
   title: "ARC",
   description: "Film equipment checkout and inventory",
 };

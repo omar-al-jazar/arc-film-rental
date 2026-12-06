@@ -8,6 +8,7 @@ import { listPublicGear, presentPublicGear } from "@/lib/rent/catalog";
 import { formatSar } from "@/lib/rent/dates";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
+import { shopMetadata } from "@/lib/rent/seo";
 import type { EquipmentCategory } from "@/lib/supabase/types";
 
 const ORDER: EquipmentCategory[] = ["camera", "lighting", "grip"];
@@ -18,8 +19,15 @@ function asCategory(value: string): EquipmentCategory | null {
 
 export async function generateMetadata({ params }: PageProps<"/rent/gear/[category]">) {
   const category = asCategory((await params).category);
-  const copy = rentCopy(await getRentLocale());
-  return { title: category ? `${copy.category[category]} — ARC` : copy.metaTitle };
+  const locale = await getRentLocale();
+  const copy = rentCopy(locale);
+  if (!category) return { title: copy.metaTitle };
+  return shopMetadata({
+    title: `${copy.category[category]} — ARC`,
+    description: copy.metaDescription,
+    path: `/rent/gear/${category}`,
+    locale,
+  });
 }
 
 export default async function CategoryPage({ params }: PageProps<"/rent/gear/[category]">) {

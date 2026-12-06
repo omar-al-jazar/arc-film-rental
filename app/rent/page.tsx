@@ -6,6 +6,7 @@ import { listPublicGear, presentPublicGear } from "@/lib/rent/catalog";
 import { formatSar } from "@/lib/rent/dates";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
+import { shopMetadata } from "@/lib/rent/seo";
 import type { EquipmentCategory } from "@/lib/supabase/types";
 import alexaCutout from "@/public/gear/CAM-0005.png";
 import appleBoxCutout from "@/public/gear/GRP-0006.png";
@@ -22,7 +23,8 @@ const CUTOUTS: Record<string, StaticImageData> = {
 
 export async function generateMetadata() {
   const locale = await getRentLocale();
-  return { title: rentCopy(locale).metaTitle };
+  const copy = rentCopy(locale);
+  return shopMetadata({ title: copy.metaTitle, description: copy.metaDescription, path: "/rent", locale });
 }
 
 export default async function RentIndexPage() {
