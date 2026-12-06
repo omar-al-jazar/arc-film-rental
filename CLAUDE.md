@@ -33,7 +33,7 @@ The build uses the same placeholders as the `Dockerfile`, so it must pass withou
 
 ## Git
 
-- One branch and one pull request per task, from `main` of `omar-al-jazar/arcks-warehouse`. One commit per logical change.
+- One branch and one pull request per task, from `main` of `omar-al-jazar/arc-film-rental`. One commit per logical change.
 - Don't push to `main` or merge a pull request unless the user asks.
 
 ## Reporting to the user
@@ -44,7 +44,7 @@ Keep it short and plain. Lead with what happened, use at most 5 numbered points,
 
 ### Issue tracker
 
-Issues live in GitHub Issues for `omar-al-jazar/arcks-warehouse` (use `gh`). See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues for `omar-al-jazar/arc-film-rental` (use `gh`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
