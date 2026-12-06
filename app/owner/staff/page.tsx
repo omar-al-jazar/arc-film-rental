@@ -9,11 +9,11 @@ export default async function StaffPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <Card className="p-5">
-        <h2 className="mb-3 text-sm font-semibold text-muted-foreground">Add staff member</h2>
+        <h2 className="mb-3 text-sm font-semibold text-muted-foreground">إضافة موظف</h2>
         <AddStaffForm />
         <p className="mt-3 text-xs text-muted-foreground">
-          Everyone with the &quot;Manager&quot; role can log in from the same Manager tile on the
-          lock screen — each just enters their own PIN.
+          كل اللي دورهم &quot;مدير المستودع&quot; يدخلون من نفس الخانة بشاشة الدخول —
+          كل واحد يكتب رمزه.
         </p>
       </Card>
 
@@ -21,9 +21,9 @@ export default async function StaffPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Login email</TableHead>
+              <TableHead>الاسم</TableHead>
+              <TableHead>الدور</TableHead>
+              <TableHead>إيميل الدخول</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

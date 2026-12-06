@@ -21,14 +21,14 @@ export default async function InventoryPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <CollapsibleSection title="Add equipment">
+      <CollapsibleSection title="إضافة معدات">
         <div className="grid gap-6 md:grid-cols-2">
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Add from a photo</h3>
+            <h3 className="mb-3 text-sm font-semibold text-muted-foreground">إضافة من صورة</h3>
             <PhotoAddEquipment />
           </div>
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-muted-foreground">Add manually</h3>
+            <h3 className="mb-3 text-sm font-semibold text-muted-foreground">إضافة يدوي</h3>
             <AddEquipmentForm />
           </div>
         </div>
@@ -39,21 +39,21 @@ export default async function InventoryPage({
           <Input
             name="search"
             defaultValue={search}
-            placeholder="Search name or barcode"
+            placeholder="ابحث بالاسم أو الباركود"
             className="min-w-[180px] flex-1"
           />
           <NativeSelect name="status" defaultValue={status}>
-            <option value="">All statuses</option>
-            <option value="available">Available</option>
-            <option value="checked_out">Checked out</option>
-            <option value="maintenance">Maintenance</option>
+            <option value="">كل الحالات</option>
+            <option value="available">متاح</option>
+            <option value="checked_out">طالع</option>
+            <option value="maintenance">صيانة</option>
           </NativeSelect>
-          <Button type="submit">Filter</Button>
+          <Button type="submit">فلتر</Button>
         </form>
         <Link
           href="/owner/inventory/labels"
-          aria-label="Print barcode labels"
-          title="Print barcode labels"
+          aria-label="اطبع ملصقات الباركود"
+          title="اطبع ملصقات الباركود"
           className={buttonVariants({ variant: "outline", size: "icon" })}
         >
           <PrinterIcon />

@@ -40,11 +40,11 @@ function revalidateBookings() {
 /** Confirm or cancel every piece of one order (a web cart or a staff booking) together. */
 export async function decideOrder(orderRef: string, decision: "confirm" | "cancel"): Promise<BookingActionState> {
   if (!(await authorize(STAFF))) {
-    return { error: "Sign in as staff to change a booking." };
+    return { error: "سجّل دخول كموظف عشان تعدّل الحجز." };
   }
 
   const parsed = parseInput(orderDecisionSchema, { orderRef, decision });
-  if (!parsed.ok) return { error: "Invalid request." };
+  if (!parsed.ok) return { error: "الطلب غير صالح." };
 
   const supabase = await createClient();
 
@@ -55,9 +55,9 @@ export async function decideOrder(orderRef: string, decision: "confirm" | "cance
       .select("status, held_until")
       .eq("order_ref", parsed.data.orderRef)
       .eq("status", "held");
-    if (readError) return { error: dbErrorMessage(readError, "Couldn't update the booking. Try again.") };
+    if (readError) return { error: dbErrorMessage(readError, "ما تحدّث الحجز، جرّب مرة ثانية.") };
     if (rows.some((row) => row.held_until != null && new Date(row.held_until).getTime() <= Date.now())) {
-      return { error: "That hold expired. Cancel it, or add it again as a staff booking if the dates are still free." };
+      return { error: "انتهى وقت الحجز المؤقت. ألغه، أو أضفه من جديد كحجز من الموظفين إذا التواريخ للحين فاضية." };
     }
   }
 
@@ -70,9 +70,9 @@ export async function decideOrder(orderRef: string, decision: "confirm" | "cance
     .in("status", FROM[parsed.data.decision])
     .select("id");
 
-  if (error) return { error: dbErrorMessage(error, "Couldn't update the booking. Try again.") };
+  if (error) return { error: dbErrorMessage(error, "ما تحدّث الحجز، جرّب مرة ثانية.") };
   // Zero rows: it changed between the page loading and this click.
-  if (data.length === 0) return { error: "That booking has already changed. Refresh to see it." };
+  if (data.length === 0) return { error: "الحجز تغيّر قبل شوي. حدّث الصفحة عشان تشوفه." };
 
   revalidateBookings();
   return { success: true };
@@ -81,14 +81,14 @@ export async function decideOrder(orderRef: string, decision: "confirm" | "cance
 /** Pickup: every confirmed piece of the order goes out on one desk checkout. */
 export async function handOverOrder(orderRef: string): Promise<BookingActionState> {
   if (!(await authorize(STAFF))) {
-    return { error: "Sign in as staff to hand gear over." };
+    return { error: "سجّل دخول كموظف عشان تسلّم المعدات." };
   }
   const parsed = parseInput(orderRefSchema, orderRef);
-  if (!parsed.ok) return { error: "Invalid request." };
+  if (!parsed.ok) return { error: "الطلب غير صالح." };
 
   const supabase = await createClient();
   const { error } = await supabase.rpc("hand_over_booking", { p_order_ref: parsed.data });
-  if (error) return { error: dbErrorMessage(error, "Couldn't hand the gear over. Try again.") };
+  if (error) return { error: dbErrorMessage(error, "ما تم تسليم المعدات، جرّب مرة ثانية.") };
 
   revalidateBookings();
   return { success: true };
@@ -97,7 +97,7 @@ export async function handOverOrder(orderRef: string): Promise<BookingActionStat
 /** A booking taken by phone, WhatsApp or walk-in. It blocks the dates on the website straight away. */
 export async function addStaffBooking(_prev: BookingActionState, formData: FormData): Promise<BookingActionState> {
   if (!(await authorize(STAFF))) {
-    return { error: "Sign in as staff to add a booking." };
+    return { error: "سجّل دخول كموظف عشان تضيف حجز." };
   }
 
   const parsed = parseInput(staffBookingSchema, {
@@ -109,13 +109,13 @@ export async function addStaffBooking(_prev: BookingActionState, formData: FormD
 
   const gears = await Promise.all(input.barcodes.map((code) => getPublicGear(code)));
   const missing = input.barcodes.find((_, index) => !gears[index]);
-  if (missing) return { error: `No piece with barcode ${missing}.` };
+  if (missing) return { error: `ما فيه قطعة بالباركود ${missing}.` };
   const pieces = gears.filter((gear) => gear != null);
 
   const free = await Promise.all(pieces.map((gear) => isFreeBetween(gear, input.start, input.end)));
   const taken = pieces.filter((_, index) => !free[index]);
   if (taken.length > 0) {
-    return { error: `Already taken on some of these days: ${taken.map((gear) => `${gear.name} (${gear.barcode})`).join(", ")}.` };
+    return { error: `محجوزة ببعض هالأيام: ${taken.map((gear) => `${gear.name} (${gear.barcode})`).join("، ")}.` };
   }
 
   const delivery = await resolveDeliveryFee(input.fulfilment === "delivery" ? input.deliveryZone : undefined);
@@ -148,8 +148,8 @@ export async function addStaffBooking(_prev: BookingActionState, formData: FormD
 
   if (error) {
     // The overlap constraint caught a booking made a moment ago.
-    if (error.code === "23P01") return { error: "Someone just booked one of these pieces on those days. Refresh and try again." };
-    return { error: dbErrorMessage(error, "Couldn't save the booking. Try again.") };
+    if (error.code === "23P01") return { error: "أحد حجز وحدة من هالقطع بنفس الأيام قبل شوي. حدّث الصفحة وجرّب مرة ثانية." };
+    return { error: dbErrorMessage(error, "ما انحفظ الحجز، جرّب مرة ثانية.") };
   }
 
   revalidateBookings();
@@ -158,7 +158,7 @@ export async function addStaffBooking(_prev: BookingActionState, formData: FormD
 
 export async function setDeliveryFee(_prev: BookingActionState, formData: FormData): Promise<BookingActionState> {
   if (!(await authorize(OWNER_ONLY))) {
-    return { error: "Only the owner can set the delivery fee." };
+    return { error: "رسوم التوصيل يحددها المالك بس." };
   }
 
   const parsed = parseForm(deliveryFeeSchema, formData);
@@ -171,8 +171,8 @@ export async function setDeliveryFee(_prev: BookingActionState, formData: FormDa
     .eq("id", true)
     .select("id");
 
-  if (error) return { error: dbErrorMessage(error, "Couldn't save the delivery fee. Try again.") };
-  if (data.length === 0) return { error: "Couldn't save the delivery fee. Try again." };
+  if (error) return { error: dbErrorMessage(error, "ما انحفظت رسوم التوصيل، جرّب مرة ثانية.") };
+  if (data.length === 0) return { error: "ما انحفظت رسوم التوصيل، جرّب مرة ثانية." };
 
   revalidatePath("/owner/settings");
   return { success: true };
@@ -183,7 +183,7 @@ export async function setDeliveryZones(
   formData: FormData
 ): Promise<BookingActionState> {
   if (!(await authorize(OWNER_ONLY))) {
-    return { error: "Only the owner can set delivery zones." };
+    return { error: "مناطق التوصيل يحددها المالك بس." };
   }
 
   const slugsParsed = parseForm(deliveryZonesSchema, formData);
@@ -191,7 +191,7 @@ export async function setDeliveryZones(
 
   const updates: { slug: string; fee_sar: number | null }[] = [];
   for (const slug of slugsParsed.data.zones) {
-    const feeParsed = parseInput(optionalSar(`Fee for ${slug}`), formData.get(`fee_${slug}`));
+    const feeParsed = parseInput(optionalSar(`رسوم ${slug}`), formData.get(`fee_${slug}`));
     if (!feeParsed.ok) return { error: feeParsed.error };
     updates.push({ slug, fee_sar: feeParsed.data });
   }
@@ -203,8 +203,8 @@ export async function setDeliveryZones(
       .update({ fee_sar: row.fee_sar })
       .eq("slug", row.slug)
       .select("id");
-    if (error) return { error: dbErrorMessage(error, "Couldn't save zone fees. Try again.") };
-    if (data.length === 0) return { error: `Unknown zone: ${row.slug}.` };
+    if (error) return { error: dbErrorMessage(error, "ما انحفظت رسوم المناطق، جرّب مرة ثانية.") };
+    if (data.length === 0) return { error: `منطقة غير معروفة: ${row.slug}.` };
   }
 
   revalidatePath("/owner/settings");
@@ -217,7 +217,7 @@ export async function setBusinessWhatsapp(
   formData: FormData
 ): Promise<BookingActionState> {
   if (!(await authorize(OWNER_ONLY))) {
-    return { error: "Only the owner can set the business WhatsApp number." };
+    return { error: "رقم واتساب المحل يحدده المالك بس." };
   }
 
   const parsed = parseForm(businessWhatsappSchema, formData);
@@ -230,8 +230,8 @@ export async function setBusinessWhatsapp(
     .eq("id", true)
     .select("id");
 
-  if (error) return { error: dbErrorMessage(error, "Couldn't save the WhatsApp number. Try again.") };
-  if (data.length === 0) return { error: "Couldn't save the WhatsApp number. Try again." };
+  if (error) return { error: dbErrorMessage(error, "ما انحفظ رقم الواتساب، جرّب مرة ثانية.") };
+  if (data.length === 0) return { error: "ما انحفظ رقم الواتساب، جرّب مرة ثانية." };
 
   revalidatePath("/owner/settings");
   return { success: true };

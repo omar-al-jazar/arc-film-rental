@@ -26,7 +26,7 @@ export default function ZoomableImage({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Enlarge ${alt}`}
+        aria-label={`كبّر ${alt}`}
         className={cn(
           "relative block cursor-zoom-in overflow-hidden rounded bg-muted transition-opacity hover:opacity-80",
           className

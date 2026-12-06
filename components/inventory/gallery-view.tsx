@@ -16,7 +16,7 @@ export default function GalleryView({ items }: { items: Equipment[] }) {
 
   if (!selected) {
     return (
-      <Card className="p-6 text-center text-sm text-muted-foreground">No equipment matches these filters.</Card>
+      <Card className="p-6 text-center text-sm text-muted-foreground">ما فيه معدات تطابق الفلتر.</Card>
     );
   }
 
@@ -32,7 +32,7 @@ export default function GalleryView({ items }: { items: Equipment[] }) {
               onClick={() => setSelectedId(item.id)}
               aria-current={item.id === selected.id}
               className={cn(
-                "flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-muted",
+                "flex w-full items-center gap-3 px-3 py-2 text-start hover:bg-muted",
                 item.id === selected.id && "bg-muted"
               )}
             >
@@ -68,11 +68,11 @@ export default function GalleryView({ items }: { items: Equipment[] }) {
 
         <dl className="grid grid-cols-2 gap-3 text-sm">
           <div>
-            <dt className="text-xs text-muted-foreground">Serial #</dt>
+            <dt className="text-xs text-muted-foreground">الرقم التسلسلي</dt>
             <dd>{selected.serial_number ?? "—"}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Notes</dt>
+            <dt className="text-xs text-muted-foreground">ملاحظات</dt>
             <dd className="line-clamp-2">{selected.description ?? "—"}</dd>
           </div>
         </dl>

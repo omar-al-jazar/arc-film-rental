@@ -64,7 +64,7 @@ export default function PhotoAddEquipment() {
       const { barcode: nextBarcode } = await previewNextBarcode(result.suggestion.category);
       setBarcode(nextBarcode);
     } catch {
-      setError("Identified the item, but couldn't reserve a barcode. Try confirming again.");
+      setError("عرفنا القطعة بس ما قدرنا نحجز لها باركود. جرّب تأكد مرة ثانية.");
     }
 
     setStage("review");
@@ -115,11 +115,11 @@ export default function PhotoAddEquipment() {
   if (stage === "done") {
     return (
       <Card className="items-center gap-3 p-6 text-center">
-        <p className="text-sm text-muted-foreground">Added — print or write this on a label:</p>
+        <p className="text-sm text-muted-foreground">انضافت — اطبع هذا أو اكتبه على ملصق:</p>
         <p className="font-mono text-3xl font-bold tracking-wide">{barcode}</p>
         <p className="text-sm">{name}</p>
         <Button type="button" onClick={reset} className="mt-2">
-          Add another
+          أضف قطعة ثانية
         </Button>
       </Card>
     );
@@ -145,7 +145,7 @@ export default function PhotoAddEquipment() {
           onClick={() => fileInputRef.current?.click()}
         >
           <CameraIcon data-icon="inline-start" />
-          {stage === "identifying" ? "Identifying..." : "Take photo"}
+          {stage === "identifying" ? "يتعرّف عليها…" : "صوّر"}
         </Button>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
       </Card>
@@ -159,7 +159,7 @@ export default function PhotoAddEquipment() {
         <img src={imageUrl} alt={name} className="h-40 w-full rounded-lg bg-muted object-contain" />
       ) : (
         <div className="flex h-40 w-full items-center justify-center rounded-lg bg-muted text-xs text-muted-foreground">
-          No image found
+          ما لقينا صورة
         </div>
       )}
       <button
@@ -168,16 +168,16 @@ export default function PhotoAddEquipment() {
         disabled={isSearchingImage}
         className="self-start text-xs text-muted-foreground underline disabled:opacity-50"
       >
-        {isSearchingImage ? "Searching..." : "Search again for a photo"}
+        {isSearchingImage ? "يدوّر…" : "دوّر على صورة ثانية"}
       </button>
 
       <FieldGroup className="gap-3">
         <Field>
-          <FieldLabel htmlFor="photo-name">Name</FieldLabel>
+          <FieldLabel htmlFor="photo-name">الاسم</FieldLabel>
           <Input id="photo-name" value={name} onChange={(event) => setName(event.target.value)} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="photo-category">Category</FieldLabel>
+          <FieldLabel htmlFor="photo-category">الفئة</FieldLabel>
           <NativeSelect
             id="photo-category"
             value={category}
@@ -192,7 +192,7 @@ export default function PhotoAddEquipment() {
           </NativeSelect>
         </Field>
         <Field>
-          <FieldLabel htmlFor="photo-serial">Serial number (optional)</FieldLabel>
+          <FieldLabel htmlFor="photo-serial">الرقم التسلسلي (اختياري)</FieldLabel>
           <Input id="photo-serial" value={serialNumber} onChange={(event) => setSerialNumber(event.target.value)} />
         </Field>
       </FieldGroup>
@@ -213,7 +213,7 @@ export default function PhotoAddEquipment() {
           disabled={stage === "submitting" || !barcode || !name.trim()}
           className="flex-1"
         >
-          {stage === "submitting" ? "Adding..." : "Confirm & add"}
+          {stage === "submitting" ? "يضيف…" : "أكّد وأضف"}
         </Button>
       </div>
     </Card>

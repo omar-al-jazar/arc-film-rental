@@ -5,7 +5,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@
 
 function formatDate(date: string | null) {
   if (!date) return "—";
-  return new Date(date).toLocaleDateString(undefined, {
+  return new Date(date).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -17,25 +17,25 @@ export default async function OwnerOrdersPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="font-heading text-lg font-semibold">Order history ({orders.length})</h1>
+      <h1 className="font-heading text-lg font-semibold">سجل الطلبات ({orders.length})</h1>
       <Card className="overflow-hidden py-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Project</TableHead>
-              <TableHead>Renter</TableHead>
-              <TableHead>Items</TableHead>
-              <TableHead>Checked out</TableHead>
-              <TableHead>Due</TableHead>
-              <TableHead>Returned</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>المشروع</TableHead>
+              <TableHead>المستأجر</TableHead>
+              <TableHead>القطع</TableHead>
+              <TableHead>طلع</TableHead>
+              <TableHead>موعد الإرجاع</TableHead>
+              <TableHead>رجع</TableHead>
+              <TableHead>الحالة</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {orders.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="py-6 text-center text-muted-foreground">
-                  No orders yet.
+                  ما فيه طلبات للحين.
                 </TableCell>
               </TableRow>
             ) : (
@@ -48,7 +48,7 @@ export default async function OwnerOrdersPage() {
                   <TableCell className="text-muted-foreground">{formatDate(order.due_date)}</TableCell>
                   <TableCell className="text-muted-foreground">{formatDate(order.returned_at)}</TableCell>
                   <TableCell>
-                    <Badge variant={order.status === "active" ? "warn" : "good"}>{order.status}</Badge>
+                    <Badge variant={order.status === "active" ? "warn" : "good"}>{order.status === "active" ? "طالع" : "رجع"}</Badge>
                   </TableCell>
                 </TableRow>
               ))

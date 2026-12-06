@@ -10,7 +10,7 @@ type CategoryMeta = {
 
 /** Display order is the order of this array. */
 export const EQUIPMENT_CATEGORIES: readonly CategoryMeta[] = [
-  { value: "camera", label: "Camera", shortLabel: "Camera" },
-  { value: "lighting", label: "Lighting", shortLabel: "Light" },
-  { value: "grip", label: "Grip", shortLabel: "Grip" },
+  { value: "camera", label: "كاميرات وعدسات", shortLabel: "كاميرات" },
+  { value: "lighting", label: "إضاءة", shortLabel: "إضاءة" },
+  { value: "grip", label: "قبضة ومساند", shortLabel: "قبضة" },
 ];

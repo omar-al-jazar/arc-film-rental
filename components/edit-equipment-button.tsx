@@ -117,7 +117,7 @@ export default function EditEquipmentButton({
 
       <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Edit equipment</DialogTitle>
+          <DialogTitle>تعديل القطعة</DialogTitle>
         </DialogHeader>
         <form action={formAction} className="flex flex-col gap-4">
           <input type="hidden" name="equipmentId" value={equipmentId} />
@@ -125,11 +125,11 @@ export default function EditEquipmentButton({
           <input type="hidden" name="specs" value={specRowsToJson(specRows)} />
           <FieldGroup className="gap-3">
             <Field>
-              <FieldLabel htmlFor="edit-name">Name</FieldLabel>
+              <FieldLabel htmlFor="edit-name">الاسم</FieldLabel>
               <Input id="edit-name" name="name" defaultValue={name} required />
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-category">Category</FieldLabel>
+              <FieldLabel htmlFor="edit-category">الفئة</FieldLabel>
               <NativeSelect id="edit-category" name="category" defaultValue={category} className="w-full">
                 {EQUIPMENT_CATEGORIES.map((c) => (
                   <option key={c.value} value={c.value}>
@@ -139,15 +139,15 @@ export default function EditEquipmentButton({
               </NativeSelect>
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-serial">Serial number</FieldLabel>
+              <FieldLabel htmlFor="edit-serial">الرقم التسلسلي</FieldLabel>
               <Input id="edit-serial" name="serialNumber" defaultValue={serialNumber ?? ""} />
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-image">Image URL</FieldLabel>
-              <Input id="edit-image" name="imageUrl" defaultValue={imageUrl ?? ""} placeholder="/equipment/name.jpg or https://..." />
+              <FieldLabel htmlFor="edit-image">رابط الصورة</FieldLabel>
+              <Input id="edit-image" name="imageUrl" defaultValue={imageUrl ?? ""} placeholder="/equipment/name.jpg أو https://…" />
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-day-rate">Day rate (SAR)</FieldLabel>
+              <FieldLabel htmlFor="edit-day-rate">سعر اليوم (ريال)</FieldLabel>
               <Input
                 id="edit-day-rate"
                 name="dayRate"
@@ -157,10 +157,10 @@ export default function EditEquipmentButton({
                 step="0.01"
                 defaultValue={dayRateSar ?? ""}
               />
-              <FieldDescription>Shown on the public rental page. Leave blank until you have a price.</FieldDescription>
+              <FieldDescription>يطلع بصفحة الإيجار بالموقع. خلّه فاضي لين تحدد السعر.</FieldDescription>
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-public-description">Shop description (Arabic)</FieldLabel>
+              <FieldLabel htmlFor="edit-public-description">الوصف بالموقع (عربي)</FieldLabel>
               <Textarea
                 id="edit-public-description"
                 name="publicDescription"
@@ -169,14 +169,14 @@ export default function EditEquipmentButton({
                 maxLength={500}
                 defaultValue={publicDescription ?? ""}
               />
-              <FieldDescription>One or two simple lines under the name on the Arabic kit page.</FieldDescription>
+              <FieldDescription>سطر أو سطرين بسيطين تحت الاسم بصفحة القطعة.</FieldDescription>
             </Field>
             <Field>
-              <FieldLabel htmlFor="edit-description">Shop description (English)</FieldLabel>
+              <FieldLabel htmlFor="edit-description">الوصف بالموقع (إنجليزي)</FieldLabel>
               <Textarea id="edit-description" name="description" rows={2} maxLength={500} defaultValue={description ?? ""} />
             </Field>
             <Field>
-              <FieldLabel>Specs</FieldLabel>
+              <FieldLabel>المواصفات</FieldLabel>
               <FieldDescription>
                 Shown under المواصفات. Name in Arabic (e.g. الحساس, القوة, الماونت), value as on the spec sheet.
               </FieldDescription>
@@ -190,7 +190,7 @@ export default function EditEquipmentButton({
                       onChange={(event) => updateSpec(row.key, { label: event.target.value })}
                       placeholder="القوة"
                       maxLength={40}
-                      aria-label={`Spec ${index + 1} name`}
+                      aria-label={`اسم المواصفة ${index + 1}`}
                     />
                     <Input
                       className="min-w-0 flex-1"
@@ -198,7 +198,7 @@ export default function EditEquipmentButton({
                       onChange={(event) => updateSpec(row.key, { value: event.target.value })}
                       placeholder="600W"
                       maxLength={120}
-                      aria-label={`Spec ${index + 1} value`}
+                      aria-label={`قيمة المواصفة ${index + 1}`}
                     />
                     <Button
                       type="button"
@@ -220,14 +220,14 @@ export default function EditEquipmentButton({
                   }
                   disabled={specRows.length >= MAX_SPECS}
                 >
-                  Add spec
+                  أضف مواصفة
                 </Button>
               </div>
             </Field>
             <Field>
-              <FieldLabel>What arrives</FieldLabel>
+              <FieldLabel>وش يوصل معها</FieldLabel>
               <FieldDescription>
-                Kit contents shown with this piece. Leave empty if it rents alone.
+                محتويات الطقم اللي تطلع مع القطعة. خلّها فاضية إذا تنأجر لحالها.
               </FieldDescription>
               <div className="mt-2 flex flex-col gap-2">
                 {kitRows.map((row, index) => (
@@ -240,7 +240,7 @@ export default function EditEquipmentButton({
                         id={`kit-label-${row.key}`}
                         value={row.label}
                         onChange={(event) => updateRow(row.key, { label: event.target.value })}
-                        placeholder="e.g. Light stand"
+                        placeholder="مثل: ستاند إضاءة"
                         maxLength={120}
                       />
                     </div>
@@ -257,7 +257,7 @@ export default function EditEquipmentButton({
                         step="1"
                         value={row.qty}
                         onChange={(event) => updateRow(row.key, { qty: event.target.value })}
-                        aria-label={`Qty for item ${index + 1}`}
+                        aria-label={`عدد القطعة ${index + 1}`}
                       />
                     </div>
                     <Button type="button" variant="outline" size="sm" onClick={() => removeRow(row.key)}>
@@ -273,7 +273,7 @@ export default function EditEquipmentButton({
                   onClick={addRow}
                   disabled={kitRows.length >= MAX_KIT_ITEMS}
                 >
-                  Add item
+                  أضف قطعة
                 </Button>
               </div>
             </Field>
@@ -286,7 +286,7 @@ export default function EditEquipmentButton({
               Cancel
             </Button>
             <Button type="submit" disabled={pending} className="flex-1">
-              {pending ? "Saving..." : "Save"}
+              {pending ? "يحفظ…" : "احفظ"}
             </Button>
           </DialogFooter>
         </form>

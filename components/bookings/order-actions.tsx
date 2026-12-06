@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 type Action = "confirm" | "handover" | "cancel";
 
 const LABEL: Record<Action, string> = {
-  confirm: "Confirm",
-  handover: "Hand over",
-  cancel: "Cancel",
+  confirm: "أكّد",
+  handover: "سلّم",
+  cancel: "ألغِ",
 };
 
 export default function OrderActions({ orderRef, actions }: { orderRef: string; actions: Action[] }) {
@@ -17,7 +17,7 @@ export default function OrderActions({ orderRef, actions }: { orderRef: string; 
   const [error, setError] = useState<string>();
 
   function run(action: Action) {
-    if (action === "cancel" && !window.confirm("Cancel this booking? Its dates open up on the website.")) return;
+    if (action === "cancel" && !window.confirm("تلغي الحجز؟ تواريخه بتنفتح بالموقع.")) return;
     setError(undefined);
     startTransition(async () => {
       const result = action === "handover" ? await handOverOrder(orderRef) : await decideOrder(orderRef, action);

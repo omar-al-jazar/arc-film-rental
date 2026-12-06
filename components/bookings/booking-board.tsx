@@ -8,22 +8,22 @@ import { confirmationText, whatsappLink } from "@/lib/rent/whatsapp";
 import { getOpenOrders } from "@/lib/supabase/queries";
 
 function day(iso: string) {
-  return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(
+  return new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(
     new Date(`${iso}T12:00:00Z`)
   );
 }
 
 function clock(iso: string) {
-  return new Intl.DateTimeFormat("en-GB", { hour: "numeric", minute: "2-digit", timeZone: RIYADH }).format(new Date(iso));
+  return new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", { hour: "numeric", minute: "2-digit", timeZone: RIYADH }).format(new Date(iso));
 }
 
 type Kind = "toConfirm" | "pickups" | "out" | "comingUp";
 
 const SECTIONS: { kind: Kind; title: string; empty: string }[] = [
-  { kind: "toConfirm", title: "New web bookings to confirm", empty: "No web bookings waiting." },
-  { kind: "pickups", title: "Pickups today", empty: "Nothing to hand over today." },
-  { kind: "out", title: "Out with customers", empty: "No booked gear is out." },
-  { kind: "comingUp", title: "Coming up", empty: "No confirmed bookings ahead." },
+  { kind: "toConfirm", title: "حجوزات الموقع تنتظر التأكيد", empty: "ما فيه حجوزات تنتظر." },
+  { kind: "pickups", title: "استلام اليوم", empty: "ما فيه تسليم اليوم." },
+  { kind: "out", title: "عند العملاء", empty: "ما فيه معدات محجوزة طالعة." },
+  { kind: "comingUp", title: "الجاية", empty: "ما فيه حجوزات مؤكدة جاية." },
 ];
 
 /** The staff board: every live order, in the order the desk deals with them. */
@@ -71,17 +71,17 @@ function OrderCard({ order, kind, today }: { order: Order; kind: Kind; today: st
           <a href={message} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline-offset-4 hover:underline">
             {order.customerPhone}
           </a>
-          <Badge variant="outline">{order.source === "web" ? "Website" : "Staff"}</Badge>
-          {kind === "toConfirm" && order.heldUntil ? <Badge variant="warn">Hold ends {clock(order.heldUntil)}</Badge> : null}
-          {kind === "pickups" && order.start < today ? <Badge variant="destructive">Pickup was {day(order.start)}</Badge> : null}
-          {kind === "out" && order.end < today ? <Badge variant="destructive">Overdue</Badge> : null}
-          {kind === "out" && order.end === today ? <Badge variant="warn">Due back today</Badge> : null}
+          <Badge variant="outline">{order.source === "web" ? "الموقع" : "الموظفين"}</Badge>
+          {kind === "toConfirm" && order.heldUntil ? <Badge variant="warn">الحجز ينتهي {clock(order.heldUntil)}</Badge> : null}
+          {kind === "pickups" && order.start < today ? <Badge variant="destructive">الاستلام كان {day(order.start)}</Badge> : null}
+          {kind === "out" && order.end < today ? <Badge variant="destructive">متأخر</Badge> : null}
+          {kind === "out" && order.end === today ? <Badge variant="warn">يرجع اليوم</Badge> : null}
         </div>
         <p className="text-sm">
-          {day(order.start)} → {day(order.end)} <span className="text-muted-foreground">({days} {days === 1 ? "day" : "days"})</span>
+          {day(order.start)} ← {day(order.end)} <span className="text-muted-foreground">({days === 1 ? "يوم واحد" : days === 2 ? "يومين" : `${days} أيام`})</span>
           <span className="text-muted-foreground">
             {" "}
-            · {order.fulfilment === "collect" ? "Collects" : `Delivery${order.zoneName ? `, ${order.zoneName}` : ""}`}
+            · {order.fulfilment === "collect" ? "يستلم من المستودع" : `توصيل${order.zoneName ? `، ${order.zoneName}` : ""}`}
             {order.total != null ? ` · ${formatSar(order.total, "")}` : ""}
           </span>
         </p>
@@ -100,7 +100,7 @@ function OrderCard({ order, kind, today }: { order: Order; kind: Kind; today: st
         {kind === "comingUp" ? <OrderActions orderRef={order.ref} actions={["cancel"]} /> : null}
         {kind === "out" ? (
           <Link href="/manager/return" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-            Scan returns
+            امسح المرتجعات
           </Link>
         ) : null}
       </div>

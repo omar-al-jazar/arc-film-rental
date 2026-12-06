@@ -11,10 +11,10 @@ export default async function OwnerSettingsPage() {
 
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-6">
-      <h1 className="text-center font-heading text-lg font-semibold">Settings</h1>
+      <h1 className="text-center font-heading text-lg font-semibold">الإعدادات</h1>
       <ChangePinForm dashboardHref="/owner" />
       <Card className="items-center gap-2 p-5 text-center">
-        <h2 className="text-sm font-semibold text-muted-foreground">Biometric sign-in</h2>
+        <h2 className="text-sm font-semibold text-muted-foreground">الدخول بالبصمة</h2>
         <RegisterPasskeyButton />
       </Card>
       <DeliveryZonesForm zones={zones} />

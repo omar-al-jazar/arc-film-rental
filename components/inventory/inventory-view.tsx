@@ -11,9 +11,9 @@ import GridView from "./grid-view";
 import GalleryView from "./gallery-view";
 
 const VIEWS = [
-  { value: "list", label: "List", Icon: ListIcon },
-  { value: "grid", label: "Grid", Icon: LayoutGridIcon },
-  { value: "gallery", label: "Gallery", Icon: GalleryHorizontalIcon },
+  { value: "list", label: "قائمة", Icon: ListIcon },
+  { value: "grid", label: "شبكة", Icon: LayoutGridIcon },
+  { value: "gallery", label: "معرض", Icon: GalleryHorizontalIcon },
 ] as const;
 
 type View = (typeof VIEWS)[number]["value"];
@@ -38,7 +38,7 @@ export default function InventoryView({ items }: { items: Equipment[] }) {
         }}
       >
         {VIEWS.map(({ value, label, Icon }) => (
-          <ToggleGroupItem key={value} value={value} aria-label={`${label} view`}>
+          <ToggleGroupItem key={value} value={value} aria-label={`عرض ${label}`}>
             <Icon data-icon="inline-start" />
             {label}
           </ToggleGroupItem>

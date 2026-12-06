@@ -11,7 +11,7 @@ export default function GridView({ groups }: { groups: CategoryGroup[] }) {
         <CategorySection key={group.value} label={group.label} count={group.items.length}>
           {group.items.length === 0 ? (
             <p className="px-4 py-6 text-center text-sm text-muted-foreground">
-              No {group.label.toLowerCase()} equipment matches these filters.
+              ما فيه {group.label} تطابق الفلتر.
             </p>
           ) : (
             <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 md:grid-cols-4">

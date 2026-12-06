@@ -16,22 +16,22 @@ export const staffBookingSchema = z
   .object({
     barcodes: z
       .array(z.string().trim().min(1).max(64))
-      .min(1, "Pick at least one piece.")
-      .max(30, "At most 30 pieces in one booking.")
+      .min(1, "اختر قطعة وحدة على الأقل.")
+      .max(30, "الحد 30 قطعة بالحجز الواحد.")
       .transform((codes) => [...new Set(codes)]),
-    start: isoDate("Pick a pickup date."),
-    end: isoDate("Pick a return date."),
-    name: z.string().trim().min(2, "Enter the customer's name.").max(80, "Name is too long."),
-    phone: z.string().trim().regex(/^\+?[0-9][0-9\s-]{7,18}$/, "Enter the customer's phone number."),
-    fulfilment: z.enum(["delivery", "collect"], { error: "Choose delivery or collection." }),
+    start: isoDate("اختر تاريخ الاستلام."),
+    end: isoDate("اختر تاريخ الإرجاع."),
+    name: z.string().trim().min(2, "اكتب اسم العميل.").max(80, "الاسم طويل مرّة."),
+    phone: z.string().trim().regex(/^\+?[0-9][0-9\s-]{7,18}$/, "اكتب جوال العميل."),
+    fulfilment: z.enum(["delivery", "collect"], { error: "اختر توصيل أو استلام." }),
     deliveryZone: z.string().trim().optional().transform((value) => value || undefined),
-    customTotal: optionalSar("Agreed total"),
+    customTotal: optionalSar("المبلغ المتفق عليه"),
     note: optionalText(500),
   })
-  .refine((value) => value.end > value.start, { message: "Return must be after pickup.", path: ["end"] });
+  .refine((value) => value.end > value.start, { message: "الإرجاع لازم يكون بعد الاستلام.", path: ["end"] });
 
 export const deliveryFeeSchema = z.object({
-  deliveryFee: optionalSar("Delivery fee"),
+  deliveryFee: optionalSar("رسوم التوصيل"),
 });
 
 /** Owner Settings: one fee field per zone slug (`fee_<slug>`). Blank clears. */
@@ -39,14 +39,14 @@ export const deliveryZonesSchema = z.object({
   zones: z
     .string()
     .trim()
-    .min(1, "No zones to save.")
+    .min(1, "ما فيه مناطق تنحفظ.")
     .transform((raw) =>
       raw
         .split(",")
         .map((slug) => slug.trim())
         .filter(Boolean)
     )
-    .refine((slugs) => slugs.length > 0, "No zones to save."),
+    .refine((slugs) => slugs.length > 0, "ما فيه مناطق تنحفظ."),
 });
 
 /** Owner Settings: blank clears; otherwise store wa.me digits (9665…). */
@@ -57,6 +57,6 @@ export const businessWhatsappSchema = z.object({
     .transform((value) => normalizeWhatsappDigits(value))
     .refine(
       (digits) => digits === null || isSaudiMobileDigits(digits),
-      "Enter a Saudi mobile number (05xxxxxxxx)."
+      "اكتب رقم جوال سعودي (05xxxxxxxx)."
     ),
 });

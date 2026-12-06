@@ -13,7 +13,7 @@ function formatDay(iso: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
   if (!match) return iso;
   const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -22,11 +22,11 @@ function formatDay(iso: string) {
 }
 
 const STATUS_LABEL: Record<BookingStatus, string> = {
-  held: "Held",
-  confirmed: "Confirmed",
-  out: "Out",
-  returned: "Returned",
-  cancelled: "Cancelled",
+  held: "محجوز مؤقت",
+  confirmed: "مؤكد",
+  out: "عند العميل",
+  returned: "رجع",
+  cancelled: "ملغي",
 };
 
 function statusVariant(
@@ -40,7 +40,7 @@ function statusVariant(
 }
 
 function statusLabel(status: BookingStatus, expired: boolean) {
-  if (expired) return "Expired";
+  if (expired) return "انتهى";
   return STATUS_LABEL[status];
 }
 
@@ -50,9 +50,9 @@ export default async function OwnerBookingsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-heading text-lg font-semibold">Bookings</h1>
+        <h1 className="font-heading text-lg font-semibold">الحجوزات</h1>
         <Link href="/manager/bookings/new" className={buttonVariants()}>
-          Add booking
+          إضافة حجز
         </Link>
       </div>
       <BookingBoard />
@@ -61,26 +61,26 @@ export default async function OwnerBookingsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Gear</TableHead>
-              <TableHead>Barcode</TableHead>
-              <TableHead>Dates</TableHead>
-              <TableHead>Quote</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead className="text-right">Contact</TableHead>
+              <TableHead>القطعة</TableHead>
+              <TableHead>الباركود</TableHead>
+              <TableHead>التواريخ</TableHead>
+              <TableHead>السعر</TableHead>
+              <TableHead>العميل</TableHead>
+              <TableHead>الحالة</TableHead>
+              <TableHead className="text-end">التواصل</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {bookings.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="py-6 text-center text-muted-foreground">
-                  No holds yet.
+                  ما فيه حجوزات للحين.
                 </TableCell>
               </TableRow>
             ) : (
               bookings.map((booking) => {
                 const gear = Array.isArray(booking.equipment) ? booking.equipment[0] : booking.equipment;
-                const gearName = gear?.name ?? "Reserved piece";
+                const gearName = gear?.name ?? "قطعة محجوزة";
                 const barcode = gear?.barcode ?? "—";
                 const zone = Array.isArray(booking.delivery_zones)
                   ? booking.delivery_zones[0]
@@ -114,10 +114,10 @@ export default async function OwnerBookingsPage() {
                           {booking.delivery_fee_sar != null ? (
                             <span className="text-xs text-muted-foreground">
                               {booking.fulfilment === "collect"
-                                ? "Collect"
-                                : zone?.name_en
-                                  ? `Delivery · ${zone.name_en}`
-                                  : "Delivery"}{" "}
+                                ? "استلام من المستودع"
+                                : zone?.name_ar
+                                  ? `توصيل · ${zone.name_ar}`
+                                  : "توصيل"}{" "}
                               {formatSar(booking.delivery_fee_sar, "")}
                             </span>
                           ) : null}
@@ -141,7 +141,7 @@ export default async function OwnerBookingsPage() {
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`WhatsApp ${booking.customer_name}`}
+                          aria-label={`واتساب ${booking.customer_name}`}
                           className="text-sm font-medium text-primary underline-offset-4 hover:underline"
                         >
                           WhatsApp

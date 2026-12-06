@@ -13,12 +13,12 @@ export default function GlobalError({
   retry: () => void;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="ar" dir="rtl" className="dark">
       <body className="flex min-h-screen items-center justify-center p-4 font-sans">
         <div role="alert" className="w-full max-w-md rounded-xl bg-card p-8 text-center ring-1 ring-foreground/10">
-          <h1 className="text-lg font-semibold">Something went wrong</h1>
+          <h1 className="text-lg font-semibold">صار خطأ</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            The app hit an unexpected problem. Try again &mdash; if it keeps happening, let the owner know.
+            The app hit an unexpected problem. جرّب مرة ثانية &mdash; if it keeps happening, let the owner know.
           </p>
           {error.digest ? (
             <p className="mt-2 font-mono text-xs text-muted-foreground">Reference: {error.digest}</p>
@@ -28,7 +28,7 @@ export default function GlobalError({
             onClick={retry}
             className="mt-4 h-8 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground"
           >
-            Try again
+            جرّب مرة ثانية
           </button>
         </div>
       </body>

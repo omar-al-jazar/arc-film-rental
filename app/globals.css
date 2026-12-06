@@ -446,3 +446,12 @@ html:has(.rent) {
     box-shadow: none !important;
   }
 }
+/* Staff pages: Arabic in Thmanyah, right to left. */
+.staff {
+  font-family: var(--font-body), "Thmanyah Sans", sans-serif;
+  line-height: 1.55;
+}
+
+.staff .font-heading {
+  font-family: var(--font-display), var(--font-body), "Thmanyah Serif Display", sans-serif;
+}

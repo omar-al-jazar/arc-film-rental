@@ -16,7 +16,7 @@ type BarcodeScannerInputProps = {
 // so any standard scanner works with no drivers or special pairing.
 export default function BarcodeScannerInput({
   onScan,
-  placeholder = "Scan or type a barcode, then press Enter",
+  placeholder = "امسح الباركود أو اكتبه، بعدين اضغط Enter",
   disabled = false,
   autoFocus = true,
 }: BarcodeScannerInputProps) {
@@ -55,7 +55,7 @@ export default function BarcodeScannerInput({
       />
       <InputGroupAddon align="inline-end">
         <InputGroupButton disabled={disabled || !value.trim()} onClick={() => void submit()}>
-          Add
+          أضف
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>

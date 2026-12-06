@@ -22,7 +22,7 @@ import { safeRedirectPath } from "@/lib/security/safe-redirect";
 
 const initialState: LoginState = {};
 const PIN_LENGTH = 6;
-const ROLE_LABEL = { owner: "Owner", manager: "Warehouse Manager" } as const;
+const ROLE_LABEL = { owner: "المالك", manager: "مدير المستودع" } as const;
 
 export default function LoginForm({ next }: { next?: string }) {
   const safeNext = next ? safeRedirectPath(next, "") : "";
@@ -51,7 +51,7 @@ export default function LoginForm({ next }: { next?: string }) {
     };
   }, []);
 
-  // Auto-submit the moment all 6 digits are in — no separate "Log in" tap.
+  // Auto-submit the moment all 6 digits are in — no separate "دخول" tap.
   useEffect(() => {
     if (pin.length === PIN_LENGTH && !pending) {
       formRef.current?.requestSubmit();
@@ -114,7 +114,7 @@ export default function LoginForm({ next }: { next?: string }) {
         <CardHeader className="justify-items-center text-center">
           <ArcMark />
           <CardTitle className="sr-only">ARC</CardTitle>
-          <CardDescription>Sign in to continue</CardDescription>
+          <CardDescription>سجّل دخولك عشان تكمل</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-6">
           <ToggleGroup
@@ -129,10 +129,10 @@ export default function LoginForm({ next }: { next?: string }) {
             className="w-full"
           >
             <ToggleGroupItem value="manager" className="flex-1">
-              Manager
+              مدير المستودع
             </ToggleGroupItem>
             <ToggleGroupItem value="owner" className="flex-1">
-              Owner
+              المالك
             </ToggleGroupItem>
           </ToggleGroup>
 
@@ -140,8 +140,9 @@ export default function LoginForm({ next }: { next?: string }) {
             <input type="hidden" name="role" value={role} />
             <input type="hidden" name="pin" value={pin} />
             {safeNext ? <input type="hidden" name="next" value={safeNext} /> : null}
-            <p className="text-sm text-muted-foreground">Enter the 6-digit PIN for {ROLE_LABEL[role]}</p>
+            <p className="text-sm text-muted-foreground">اكتب رمز {ROLE_LABEL[role]} من 6 أرقام</p>
             <InputOTP
+              containerClassName="[direction:ltr]"
               maxLength={PIN_LENGTH}
               value={pin}
               onChange={setPin}
@@ -155,7 +156,7 @@ export default function LoginForm({ next }: { next?: string }) {
               </InputOTPGroup>
             </InputOTP>
             <button type="submit" className="sr-only" disabled={pending || pin.length < PIN_LENGTH}>
-              Log in
+              دخول
             </button>
           </form>
 
@@ -170,7 +171,7 @@ export default function LoginForm({ next }: { next?: string }) {
               onClick={signInWithBiometric}
             >
               <FingerprintIcon data-icon="inline-start" />
-              {biometricPending ? "Checking..." : `Use ${biometricLabel} instead`}
+              {biometricPending ? "يتحقق…" : `ادخل بـ ${biometricLabel}`}
             </Button>
           ) : null}
           {biometricError ? <p className="text-xs text-destructive">{biometricError}</p> : null}
@@ -180,18 +181,18 @@ export default function LoginForm({ next }: { next?: string }) {
       <Dialog open={passkeyPromptOpen} onOpenChange={(open) => !open && dismissPasskeyPrompt()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Set up faster sign-in?</DialogTitle>
+            <DialogTitle>تبي دخول أسرع؟</DialogTitle>
             <DialogDescription>
-              Register this device so you can sign in with Face ID, Touch ID, or your fingerprint next time,
-              instead of typing your PIN.
+              سجّل هالجهاز عشان تدخل المرة الجاية بـ Face ID أو Touch ID أو بصمتك،
+              بدل ما تكتب الرمز.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="ghost" onClick={dismissPasskeyPrompt} disabled={settingUpPasskey}>
-              Not now
+              مو الحين
             </Button>
             <Button onClick={setupPasskey} disabled={settingUpPasskey}>
-              {settingUpPasskey ? "Setting up..." : "Set it up"}
+              {settingUpPasskey ? "يجهّز…" : "جهّزه"}
             </Button>
           </DialogFooter>
         </DialogContent>

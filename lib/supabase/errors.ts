@@ -15,9 +15,9 @@ export function dbErrorMessage(error: PostgrestError, fallback: string): string 
     case RAISED_EXCEPTION:
       return error.message;
     case "23505": // unique_violation
-      return "That already exists.";
+      return "هذا موجود من قبل.";
     case "42501": // insufficient_privilege
-      return "You don't have permission to do that.";
+      return "ما عندك صلاحية لهذا.";
     default:
       console.error("[db]", error);
       return fallback;

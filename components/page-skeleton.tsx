@@ -5,11 +5,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 // tailored to one page would flash and change on the others.
 export default function PageSkeleton() {
   return (
-    <div role="status" aria-label="Loading" className="flex flex-col gap-6">
+    <div role="status" aria-label="يحمّل" className="flex flex-col gap-6">
       <Skeleton className="h-6 w-40" />
       <Skeleton className="h-28 rounded-xl" />
       <Skeleton className="h-64 rounded-xl" />
-      <span className="sr-only">Loading&hellip;</span>
+      <span className="sr-only">يحمّل&hellip;</span>
     </div>
   );
 }

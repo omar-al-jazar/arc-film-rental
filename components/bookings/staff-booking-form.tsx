@@ -17,7 +17,7 @@ import { formatSar, rentalDays, type Fulfilment } from "@/lib/rent/dates";
 import type { EquipmentCategory } from "@/lib/supabase/types";
 
 type Piece = { barcode: string; name: string; category: EquipmentCategory; dayRateSar: number | null };
-type Zone = { slug: string; nameEn: string; feeSar: number | null };
+type Zone = { slug: string; nameAr: string; feeSar: number | null };
 
 export default function StaffBookingForm({
   pieces,
@@ -89,7 +89,7 @@ export default function StaffBookingForm({
             id="piece-search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by name or barcode"
+            placeholder="ابحث بالاسم أو الباركود"
             autoComplete="off"
           />
           <ul className="max-h-72 divide-y divide-border overflow-y-auto rounded-md border border-border">
@@ -107,7 +107,7 @@ export default function StaffBookingForm({
 
         <Card className="flex flex-col gap-3 p-4">
           <FieldSet className="gap-2">
-            <FieldLegend variant="label">Dates</FieldLegend>
+            <FieldLegend variant="label">التواريخ</FieldLegend>
             <Calendar
               mode="range"
               locale={enGB}
@@ -127,7 +127,7 @@ export default function StaffBookingForm({
               className="bg-transparent p-0"
             />
             <p className="text-sm text-muted-foreground" aria-live="polite">
-              {start && end ? `Pickup ${start}, return ${end} (${days} ${days === 1 ? "day" : "days"})` : start ? "Now tap the return day." : "Tap the pickup day."}
+              {start && end ? `استلام ${start}، إرجاع ${end} (${days === 1 ? "يوم واحد" : days === 2 ? "يومين" : `${days} أيام`})` : start ? "الحين اختر يوم الإرجاع." : "اختر يوم الاستلام."}
             </p>
           </FieldSet>
         </Card>
@@ -136,15 +136,15 @@ export default function StaffBookingForm({
       <Card className="flex h-fit flex-col gap-4 p-4">
         <FieldGroup className="gap-3">
           <Field>
-            <FieldLabel htmlFor="name">Customer name</FieldLabel>
+            <FieldLabel htmlFor="name">اسم العميل</FieldLabel>
             <Input id="name" name="name" required />
           </Field>
           <Field>
-            <FieldLabel htmlFor="phone">Phone (WhatsApp)</FieldLabel>
+            <FieldLabel htmlFor="phone">الجوال (واتساب)</FieldLabel>
             <Input id="phone" name="phone" type="tel" placeholder="05xxxxxxxx" required />
           </Field>
           <Field>
-            <FieldLabel>Delivery</FieldLabel>
+            <FieldLabel>توصيل</FieldLabel>
             <ToggleGroup
               value={[fulfilment]}
               onValueChange={(value) => {
@@ -163,11 +163,11 @@ export default function StaffBookingForm({
           </Field>
           {fulfilment === "delivery" ? (
             <Field>
-              <FieldLabel htmlFor="zone">Zone</FieldLabel>
+              <FieldLabel htmlFor="zone">المنطقة</FieldLabel>
               <NativeSelect id="zone" value={zoneSlug} onChange={(event) => setZoneSlug(event.target.value)} className="w-full">
                 {zones.map((zone) => (
                   <option key={zone.slug} value={zone.slug}>
-                    {zone.nameEn}
+                    {zone.nameAr}
                     {zone.feeSar != null ? ` (${formatSar(zone.feeSar, "")})` : ""}
                   </option>
                 ))}
@@ -175,15 +175,15 @@ export default function StaffBookingForm({
             </Field>
           ) : null}
           <Field>
-            <FieldLabel htmlFor="customTotal">Agreed total (SAR, VAT included)</FieldLabel>
+            <FieldLabel htmlFor="customTotal">المبلغ المتفق عليه (ريال، شامل الضريبة)</FieldLabel>
             <Input id="customTotal" name="customTotal" type="number" inputMode="decimal" min="0" step="0.01" />
             <FieldDescription>
-              Stored-rate price: {formatSar(stored.total, "set dates and rates")}. Leave blank to use it.
+              السعر حسب الأسعار المسجلة: {formatSar(stored.total, "حدد التواريخ والأسعار")}. خلّه فاضي عشان ينحسب كذا.
             </FieldDescription>
           </Field>
           <Field>
-            <FieldLabel htmlFor="note">Note</FieldLabel>
-            <Textarea id="note" name="note" rows={2} maxLength={500} placeholder="e.g. Paid deposit by transfer" />
+            <FieldLabel htmlFor="note">ملاحظة</FieldLabel>
+            <Textarea id="note" name="note" rows={2} maxLength={500} placeholder="مثل: دفع العربون تحويل" />
           </Field>
         </FieldGroup>
 
@@ -194,7 +194,7 @@ export default function StaffBookingForm({
         ) : null}
 
         <Button type="submit" disabled={pending || picked.length === 0 || days < 1}>
-          {pending ? "Saving…" : "Save booking"}
+          {pending ? "يحفظ…" : "احفظ الحجز"}
         </Button>
       </Card>
     </form>

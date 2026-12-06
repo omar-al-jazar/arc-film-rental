@@ -13,38 +13,38 @@ const WINDOW_DAYS = 14;
 const MAX_DAYS_AHEAD = 365;
 
 const STATES: Record<StockState, { label: string; description: string; className: string }> = {
-  free: { label: "Free", description: "Free to book", className: "text-muted-foreground" },
+  free: { label: "فاضي", description: "متاح للحجز", className: "text-muted-foreground" },
   held: {
-    label: "Held",
-    description: "2-hour web hold",
+    label: "محجوز مؤقت",
+    description: "حجز مؤقت من الموقع لمدة ساعتين",
     className: "border border-dashed border-primary text-primary",
   },
   confirmed: {
-    label: "Confirmed",
-    description: "Confirmed booking",
+    label: "مؤكد",
+    description: "حجز مؤكد",
     className: "border border-primary/60 bg-primary/25 text-foreground",
   },
-  out: { label: "Out", description: "Out with a customer", className: "bg-primary text-primary-foreground" },
+  out: { label: "طالع", description: "عند عميل", className: "bg-primary text-primary-foreground" },
   checkout: {
-    label: "Desk",
-    description: "Checked out at the warehouse desk",
+    label: "المكتب",
+    description: "طالع من مكتب المستودع",
     className: "bg-warn text-primary-foreground",
   },
   maintenance: {
-    label: "Maint.",
-    description: "In maintenance",
+    label: "صيانة",
+    description: "بالصيانة",
     className:
       "bg-[repeating-linear-gradient(135deg,var(--color-secondary)_0_5px,transparent_5px_10px)] text-muted-foreground",
   },
 };
 
 const LEGEND: StockState[] = ["free", "held", "confirmed", "out", "checkout", "maintenance"];
-const STICKY = "sticky left-0 z-10 bg-card shadow-[inset_-1px_0_0_var(--color-border)]";
+const STICKY = "sticky start-0 z-10 bg-card shadow-[inset_1px_0_0_var(--color-border)]";
 
-const weekdayFormat = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" });
-const monthFormat = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
-const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-const fullDayFormat = new Intl.DateTimeFormat("en-GB", {
+const weekdayFormat = new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", { weekday: "short", timeZone: "UTC" });
+const monthFormat = new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", { month: "short", timeZone: "UTC" });
+const dayFormat = new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "short", timeZone: "UTC" });
+const fullDayFormat = new Intl.DateTimeFormat("ar-SA-u-nu-latn-ca-gregory", {
   day: "numeric",
   month: "short",
   year: "numeric",
@@ -77,12 +77,12 @@ export default async function StockCalendarPage({ searchParams }: { searchParams
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <h1 className="font-heading text-lg font-semibold">Stock calendar</h1>
+          <h1 className="font-heading text-lg font-semibold">تقويم المخزون</h1>
           <p className="text-sm text-muted-foreground">
             {firstFormat.format(asDate(start))} – {fullDayFormat.format(asDate(last))}
           </p>
         </div>
-        <nav aria-label="Calendar dates" className="flex gap-2">
+        <nav aria-label="تواريخ التقويم" className="flex gap-2">
           <WindowLink from={previous} direction="previous" />
           <WindowLink from={next} direction="next" />
         </nav>
@@ -101,7 +101,7 @@ export default async function StockCalendarPage({ searchParams }: { searchParams
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead className={STICKY}>Gear</TableHead>
+              <TableHead className={STICKY}>القطعة</TableHead>
               {days.map((day, index) => (
                 <TableHead
                   key={day}
@@ -111,7 +111,7 @@ export default async function StockCalendarPage({ searchParams }: { searchParams
                 >
                   <span className="flex flex-col items-center leading-tight">
                     <span className="text-[10px] font-medium">
-                      {day === today ? "Today" : weekdayFormat.format(asDate(day))}
+                      {day === today ? "اليوم" : weekdayFormat.format(asDate(day))}
                     </span>
                     <span className="text-sm font-semibold">{Number(day.slice(8))}</span>
                     <span className="text-[10px] font-normal text-muted-foreground">
@@ -126,7 +126,7 @@ export default async function StockCalendarPage({ searchParams }: { searchParams
             <TableBody>
               <TableRow>
                 <TableCell colSpan={WINDOW_DAYS + 1} className="py-6 text-center text-muted-foreground">
-                  No gear yet.
+                  ما فيه معدات للحين.
                 </TableCell>
               </TableRow>
             </TableBody>
@@ -172,8 +172,8 @@ function StockCell({ state, piece, barcode, day }: { state: StockState; piece: s
     return (
       <Link
         href={`/manager/bookings/new?barcode=${encodeURIComponent(barcode)}&start=${day}`}
-        title="Free. Add a booking from this day"
-        aria-label={`${piece}, ${fullDayFormat.format(asDate(day))}: free. Add a booking`}
+        title="فاضي. أضف حجز من هذا اليوم"
+        aria-label={`${piece}, ${fullDayFormat.format(asDate(day))}: فاضي. أضف حجز`}
         className={cn(className, linkClass)}
       >
         {label}
@@ -190,8 +190,8 @@ function StockCell({ state, piece, barcode, day }: { state: StockState; piece: s
   return (
     <Link
       href="/manager"
-      title={`${description}. Open bookings`}
-      aria-label={`${piece}, ${fullDayFormat.format(asDate(day))}: ${description}. Open bookings`}
+      title={`${description}. افتح الحجوزات`}
+      aria-label={`${piece}, ${fullDayFormat.format(asDate(day))}: ${description}. افتح الحجوزات`}
       className={cn(className, linkClass)}
     >
       {label}

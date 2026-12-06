@@ -27,23 +27,23 @@ export default function AddEquipmentForm() {
     <form ref={formRef} action={formAction} className="flex flex-col gap-4">
       <FieldGroup className="gap-3">
         <Field>
-          <FieldLabel htmlFor="barcode">{isBulk ? "Barcode prefix" : "Barcode (optional)"}</FieldLabel>
+          <FieldLabel htmlFor="barcode">{isBulk ? "بداية الباركود" : "الباركود (اختياري)"}</FieldLabel>
           <Input
             id="barcode"
             name="barcode"
-            placeholder={isBulk ? "e.g. GRP" : "leave blank to auto-generate"}
+            placeholder={isBulk ? "مثل GRP" : "خلّه فاضي ويتولّد لحاله"}
           />
           {isBulk ? (
-            <FieldDescription>e.g. GRP — items will be numbered GRP-0004, GRP-0005, ...</FieldDescription>
+            <FieldDescription>مثل GRP — القطع تترقّم GRP-0004، GRP-0005، …</FieldDescription>
           ) : null}
         </Field>
         <Field>
-          <FieldLabel htmlFor="name">Name</FieldLabel>
-          <Input id="name" name="name" required placeholder="e.g. Arri Alexa Mini" />
+          <FieldLabel htmlFor="name">الاسم</FieldLabel>
+          <Input id="name" name="name" required placeholder="مثل ARRI Alexa Mini" />
         </Field>
         <div className="flex gap-3">
           <Field>
-            <FieldLabel htmlFor="category">Category</FieldLabel>
+            <FieldLabel htmlFor="category">الفئة</FieldLabel>
             <NativeSelect id="category" name="category" defaultValue="camera" className="w-full">
               {EQUIPMENT_CATEGORIES.map((category) => (
                 <option key={category.value} value={category.value}>
@@ -53,7 +53,7 @@ export default function AddEquipmentForm() {
             </NativeSelect>
           </Field>
           <Field className="max-w-24">
-            <FieldLabel htmlFor="quantity">Quantity</FieldLabel>
+            <FieldLabel htmlFor="quantity">العدد</FieldLabel>
             <Input
               id="quantity"
               name="quantity"
@@ -66,17 +66,17 @@ export default function AddEquipmentForm() {
           </Field>
         </div>
         <Field>
-          <FieldLabel htmlFor="serialNumber">Serial number (optional)</FieldLabel>
-          <Input id="serialNumber" name="serialNumber" placeholder="if a single item" />
+          <FieldLabel htmlFor="serialNumber">الرقم التسلسلي (اختياري)</FieldLabel>
+          <Input id="serialNumber" name="serialNumber" placeholder="إذا كانت قطعة وحدة" />
         </Field>
         <Field>
-          <FieldLabel htmlFor="description">Notes (optional)</FieldLabel>
-          <Input id="description" name="description" placeholder="Accessories, condition, etc." />
+          <FieldLabel htmlFor="description">ملاحظات (اختياري)</FieldLabel>
+          <Input id="description" name="description" placeholder="الملحقات، الحالة، وغيرها" />
         </Field>
       </FieldGroup>
 
       <Button type="submit" disabled={pending} className="self-start">
-        {pending ? "Adding..." : "Add item"}
+        {pending ? "يضيف…" : "أضف القطعة"}
       </Button>
 
       {state.error ? <p className="text-sm text-destructive">{state.error}</p> : null}

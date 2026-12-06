@@ -1,7 +1,7 @@
 import { z } from "zod";
 
-export const categorySchema = z.enum(["camera", "lighting", "grip"], "Pick a valid category.");
-export const staffRoleSchema = z.enum(["manager", "owner"], "Pick a valid role.");
+export const categorySchema = z.enum(["camera", "lighting", "grip"], "اختر فئة صحيحة.");
+export const staffRoleSchema = z.enum(["manager", "owner"], "اختر دور صحيح.");
 
 export const barcodeSchema = z.string().trim().min(1).max(64);
 
@@ -14,7 +14,7 @@ export const optionalText = (max: number) =>
   z
     .string()
     .trim()
-    .max(max, "That value is too long.")
+    .max(max, "القيمة طويلة مرّة.")
     .transform((value) => value || null)
     .default(null);
 
@@ -26,9 +26,9 @@ export const optionalSar = (label: string) =>
   z.preprocess(
     blankAsMissing,
     z.coerce
-      .number(`${label} must be a number.`)
-      .min(0, `${label} can't be negative.`)
-      .max(1_000_000, `${label} is too large.`)
+      .number(`${label} لازم يكون رقم.`)
+      .min(0, `${label} ما يصير بالسالب.`)
+      .max(1_000_000, `${label} كبير مرّة.`)
       .nullable()
       .default(null)
   );

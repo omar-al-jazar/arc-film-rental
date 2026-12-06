@@ -19,7 +19,7 @@ export default function CollapsibleSection({
   return (
     <Card className="overflow-hidden py-0">
       <Collapsible open={open} onOpenChange={setOpen}>
-        <CollapsibleTrigger className="flex w-full items-center justify-between px-5 py-4 text-left">
+        <CollapsibleTrigger className="flex w-full items-center justify-between px-5 py-4 text-start">
           <span className="text-sm font-semibold text-foreground">{title}</span>
           <ChevronDownIcon
             className={`size-4 shrink-0 text-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}

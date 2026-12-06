@@ -11,7 +11,7 @@ export default async function OverdueBanner() {
     <Alert variant="destructive">
       <TriangleAlertIcon />
       <AlertTitle>
-        {overdueOrders.length} order{overdueOrders.length === 1 ? "" : "s"} overdue
+        {overdueOrders.length === 1 ? "طلب واحد متأخر" : `${overdueOrders.length} طلبات متأخرة`}
       </AlertTitle>
       <AlertDescription>
         <ul className="flex flex-col gap-0.5">
@@ -19,8 +19,7 @@ export default async function OverdueBanner() {
             const daysOverdue = Math.max(1, differenceInDays(new Date(), new Date(order.due_date)));
             return (
               <li key={order.id}>
-                {order.project_name} — {order.renter_name} — {daysOverdue} day{daysOverdue === 1 ? "" : "s"}{" "}
-                overdue
+                {order.project_name} — {order.renter_name} — متأخر {daysOverdue === 1 ? "يوم واحد" : daysOverdue === 2 ? "يومين" : `${daysOverdue} أيام`}
               </li>
             );
           })}

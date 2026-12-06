@@ -1,4 +1,5 @@
 import LoginForm from "@/components/login-form";
+import { STAFF_ROOT } from "@/app/fonts";
 import { safeRedirectPath } from "@/lib/security/safe-redirect";
 
 export const metadata = {
@@ -12,5 +13,9 @@ export default async function LoginPage({
   const raw = typeof params.next === "string" ? params.next : undefined;
   const next = raw ? safeRedirectPath(raw, "") || undefined : undefined;
 
-  return <LoginForm next={next} />;
+  return (
+    <div {...STAFF_ROOT} className={`${STAFF_ROOT.className} flex min-h-screen flex-col`}>
+      <LoginForm next={next} />
+    </div>
+  );
 }
