@@ -8,6 +8,7 @@ export const reserveSchema = z
       .max(10, "Choose a piece of gear.")
       .transform((codes) => [...new Set(codes)]),
     fromCart: z.string().optional(),
+    set: z.string().trim().max(64).optional(),
     start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a pickup date."),
     end: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a return date."),
     fulfilment: z.enum(["delivery", "collect"], { error: "Choose delivery or collection." }),

@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { addToCart } from "@/app/actions/rent-cart-actions";
 import GearPhoto from "@/components/rent/gear-photo";
 import { getCart } from "@/lib/rent/cart";
-import { listPublicGear, presentPublicGear } from "@/lib/rent/catalog";
+import { listPublicGear, listPublicSets, presentPublicGear, setDayRate } from "@/lib/rent/catalog";
 import { formatSar } from "@/lib/rent/dates";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
@@ -36,7 +36,7 @@ export default async function CategoryPage({ params }: PageProps<"/rent/gear/[ca
   await connection();
   const locale = await getRentLocale();
   const copy = rentCopy(locale);
-  const [gear, cart] = await Promise.all([listPublicGear(), getCart()]);
+  const [gear, cart, sets] = await Promise.all([listPublicGear(), getCart(), listPublicSets(category)]);
   const counts = Object.fromEntries(
     ORDER.map((c) => [c, presentPublicGear(gear.filter((item) => item.category === c)).length]),
   ) as Record<EquipmentCategory, number>;
@@ -69,6 +69,39 @@ export default async function CategoryPage({ params }: PageProps<"/rent/gear/[ca
         <h1 className="font-heading text-5xl leading-tight font-bold sm:text-6xl">{copy.category[category]}</h1>
         <p className="text-muted-foreground">{copy.pieces(pieces.length)}</p>
       </header>
+
+      {sets.length > 0 ? (
+        <section className="flex flex-col gap-4">
+          <h2 className="font-heading text-2xl font-bold">{copy.setsHeading}</h2>
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {sets.map((set) => {
+              const rate = setDayRate(set);
+              return (
+                <li key={set.slug}>
+                  <Link
+                    href={`/rent/set/${set.slug}`}
+                    className="group flex items-center gap-4 rounded-xl border border-border bg-card p-3 transition-colors hover:border-foreground/40"
+                  >
+                    <div className="flex size-24 shrink-0 items-center overflow-hidden rounded-lg border border-border bg-[var(--product-paper)]">
+                      <GearPhoto src={set.members.find((piece) => piece.imageUrl)?.imageUrl ?? null} className="size-full object-contain p-1" />
+                    </div>
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <span className="font-heading text-lg font-bold leading-snug group-hover:underline">{set.name}</span>
+                      <span className="text-sm text-muted-foreground">{copy.setOf(set.members.length)}</span>
+                      {rate != null ? (
+                        <span className="flex items-baseline gap-2 text-sm text-primary">
+                          <span dir="ltr" className="font-semibold">{formatSar(rate, "")}</span>
+                          <span>{day}</span>
+                        </span>
+                      ) : null}
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
 
       {pieces.length === 0 ? (
         <p className="text-muted-foreground">{copy.gearEmpty}</p>

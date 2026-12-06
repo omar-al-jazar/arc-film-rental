@@ -37,6 +37,7 @@ export type BookingPiece = { barcode: string; dayRateSar: number | null };
 export default function KitBooking({
   pieces,
   fromCart = false,
+  set,
   zones,
   fallbackFeeSar,
   days,
@@ -44,6 +45,8 @@ export default function KitBooking({
 }: {
   pieces: BookingPiece[];
   fromCart?: boolean;
+  /** Booking a whole set: its slug and day rate (null = singles added up). */
+  set?: { slug: string; rateSar: number | null };
   zones: DeliveryZoneOption[];
   fallbackFeeSar: number | null;
   days: Day[];
@@ -63,15 +66,16 @@ export default function KitBooking({
     fulfilment === "collect" ? 0 : (selectedZone?.feeSar ?? fallbackFeeSar);
 
   // The same cart price the server stores: rates added up, delivery fee once.
+  // A set with its own rate is priced as one piece at that rate, like the server does.
   const priced = useMemo(
     () =>
       quoteCart(
         start && end ? rentalDays(start, end) : 0,
-        pieces.map((piece) => piece.dayRateSar),
+        set?.rateSar != null ? [set.rateSar] : pieces.map((piece) => piece.dayRateSar),
         fulfilment,
         deliveryFeeSar,
       ),
-    [start, end, pieces, fulfilment, deliveryFeeSar],
+    [start, end, pieces, set, fulfilment, deliveryFeeSar],
   );
   const { dayRateSar } = priced;
   const firstDay = toDate(days[0]?.date ?? toIso(new Date()));
@@ -122,6 +126,7 @@ export default function KitBooking({
             <input key={piece.barcode} type="hidden" name="barcode" value={piece.barcode} />
           ))}
           {fromCart ? <input type="hidden" name="fromCart" value="1" /> : null}
+          {set ? <input type="hidden" name="set" value={set.slug} /> : null}
           <input type="hidden" name="fulfilment" value={fulfilment} />
           <input type="hidden" name="locale" value={locale} />
           {fulfilment === "delivery" ? (

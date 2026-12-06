@@ -50,7 +50,7 @@ export default async function KitPage({ params }: PageProps<"/rent/[barcode]">) 
       <p className="text-[13px] text-muted-foreground">
         <Link href="/rent">{copy.breadcrumbHome}</Link>
         <span className="px-1.5">/</span>
-        <Link href={`/rent#${gear.category}`}>{copy.category[gear.category]}</Link>
+        <Link href={`/rent/gear/${gear.category}`}>{copy.category[gear.category]}</Link>
         <span className="px-1.5">/</span>
         <span className="text-foreground">{gear.name}</span>
       </p>

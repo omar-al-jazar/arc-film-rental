@@ -57,3 +57,16 @@ test("agreed total: staff price of 5,000 sits on the first piece with its VAT, t
   assert.deepEqual(agreed.map((row) => row.total), [5000, 0]);
   assert.deepEqual(agreed.map((row) => row.vat), [652.17, 0]);
 });
+
+test("a set costs its own rate when it has one, else its lenses added up", async () => {
+  const { setDayRate, quoteCart, agreedRows } = await import("./rent/cart-rules");
+  const { quote } = await import("./rent/dates");
+  const members = [{ dayRateSar: 300 }, { dayRateSar: 300 }, { dayRateSar: 400 }];
+  assert.equal(setDayRate({ setRateSar: null, members }), 1000);
+  assert.equal(setDayRate({ setRateSar: 750, members }), 750);
+  assert.equal(setDayRate({ setRateSar: null, members: [...members, { dayRateSar: null }] }), null);
+  // What the server stores for a set with its own rate adds up to the set price, delivery once.
+  const total = quote(2, 750, "delivery", 100).total!;
+  const rows = agreedRows(quoteCart(2, [300, 300, 400], "delivery", 100).rows, total);
+  assert.equal(rows.reduce((sum, row) => sum + (row.total ?? 0), 0), 1600);
+});

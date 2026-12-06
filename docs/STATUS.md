@@ -2,7 +2,7 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 6 Dec 2026, by Claude.
+Last updated 7 Dec 2026, by Claude.
 
 ## Now: bright shop in review (#49, `claude/hallmark-hero`); pixel-art prototype next
 
@@ -97,3 +97,4 @@ Last updated 6 Dec 2026, by Claude.
 - 5 Dec: Omar found no active order after his test holds: both lapsed after 10 minutes unconfirmed, and web holds only showed on `/owner/bookings`. Booking flow rebuilt (#66): web holds last 2 hours; reserve button reads احجزها. Migration `0015_staff_bookings.sql`: `order_ref` groups a cart into one order, `source` (web/staff), `note`, `checkout_order_id`; staff (owner and manager) may update and add bookings; `hand_over_booking` RPC puts a confirmed order out on one desk checkout; `return_by_barcode` marks the booking returned; `create_checkout` refuses a piece a live booking needs before the due date. Manager home is now **Today** (to confirm, pickups, out, coming up), plus **Calendar** (free days link to Add booking) and **Add booking** (gear, dates, customer, optional agreed total, note). Owner Bookings shows the same board above the history. Checked locally end to end: add → hand over → return → Returned. Local owner PIN is now `DEV_OWNER_PIN` in `.env`.
 - 6 Dec: #66 merged and deployed; migration 0015 applied on Barakat. GitHub repo renamed `arcks-warehouse` → `arc-film-rental` (old URLs redirect). Omar is giving it to LifeOS as its work tracker.
 - 6 Dec: Marketing-ready pass (#68): Arabic link preview card (`public/og.png`, 1200x630) on every shop page; kit pages preview their own photo. Titles and descriptions now say what we do ("ARC — تأجير معدات تصوير بالرياض", "إيجار <piece> بالرياض — ARC"), canonical URLs, cart not indexed. `/sitemap.xml` lists shop, 3 categories and every kit page (built per request); robots.txt points at it. CSP allows Cloudflare Web Analytics (Omar turns it on in the Cloudflare dashboard).
+- 7 Dec: Lens sets (#lens-sets PR, migration `0017_lens_sets.sql`, needs 0016 first): the 6 "Sony G Master Lens" rows are now the 14/24/35/50/85/135 GM lenses, the 5 DZOFilm rows are Arles 25/35/50/75/100, CAM-0026 is SmallHD Cine 7, CAM-0006 is the Signature 15mm and CAM-0031..0035 are the other five Signature primes. New `gear_sets` + `gear_set_members`: a set books each of its real pieces (one order, set price on the first row), so a set and its singles can never double-book. Pages: `/rent/set/[slug]`, sets listed at the top of their category, in the sitemap. Set rate null = singles added up; owner sets it.

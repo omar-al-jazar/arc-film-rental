@@ -5,6 +5,7 @@ import { isProductPhoto } from "@/lib/photo-url";
 import { createAdminClient } from "@/lib/supabase/server";
 import type { EquipmentCategory, EquipmentStatus, GearSpec, KitContentItem } from "@/lib/supabase/types";
 import { eachDay, rentalDays, riyadhToday, STRIP_DAYS } from "@/lib/rent/dates";
+export { setDayRate } from "./cart-rules";
 import { stockBlocks, stockStateOn, type OpenCheckout, type StockBooking } from "@/lib/rent/stock";
 
 export type PublicGear = {
@@ -245,4 +246,60 @@ function toSpecs(value: unknown): GearSpec[] {
       ? [{ label: entry.label.trim(), value: entry.value.trim() }]
       : [],
   );
+}
+
+export type PublicSet = {
+  slug: string;
+  name: string;
+  category: EquipmentCategory;
+  descriptionAr: string | null;
+  /** The set's own day rate, or null to use the single rates added up. */
+  setRateSar: number | null;
+  members: PublicGear[];
+};
+
+const SET_COLUMNS = `slug, name, category, day_rate_sar, public_description, gear_set_members(equipment(${GEAR_COLUMNS}))`;
+
+export async function listPublicSets(category?: EquipmentCategory): Promise<PublicSet[]> {
+  const admin = createAdminClient();
+  let query = admin.from("gear_sets").select(SET_COLUMNS).order("sort_order");
+  if (category) query = query.eq("category", category);
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data ?? []).map(toPublicSet);
+}
+
+export async function getPublicSet(slug: string): Promise<PublicSet | null> {
+  const admin = createAdminClient();
+  const { data, error } = await admin.from("gear_sets").select(SET_COLUMNS).eq("slug", slug).maybeSingle();
+  if (error) throw error;
+  return data ? toPublicSet(data) : null;
+}
+
+function toPublicSet(row: {
+  slug: string;
+  name: string;
+  category: EquipmentCategory;
+  day_rate_sar: number | string | null;
+  public_description: string | null;
+  gear_set_members: unknown;
+}): PublicSet {
+  const members = (Array.isArray(row.gear_set_members) ? row.gear_set_members : [])
+    .map((member: { equipment: unknown }) => (Array.isArray(member.equipment) ? member.equipment[0] : member.equipment))
+    .filter(Boolean)
+    .map((equipment) => toPublicGear(equipment as Parameters<typeof toPublicGear>[0]))
+    // Shortest lens first: names carry the focal length.
+    .sort((a, b) => focal(a.name) - focal(b.name));
+  return {
+    slug: row.slug,
+    name: row.name,
+    category: row.category,
+    descriptionAr: row.public_description,
+    setRateSar: toSar(row.day_rate_sar),
+    members,
+  };
+}
+
+function focal(name: string) {
+  return Number(name.match(/(\d+)mm/)?.[1] ?? 0);
 }
