@@ -52,6 +52,8 @@ export type RentCopy = {
   singleLens: string;
   setsHeading: string;
   setOf: (n: number) => string;
+  browseByCategory: string;
+  pieceCount: (n: number) => string;
   pieces: (n: number) => string;
   addToCart: string;
   inCart: string;
@@ -91,7 +93,7 @@ const en: RentCopy = {
   gearHeading: "The gear",
   gearSupport: "Open a piece, see the day rate, and hold it for your shoot.",
   gearEmpty: "No gear is listed yet.",
-  category: { camera: "Camera", lighting: "Lighting", grip: "Grip" },
+  category: { camera: "Cameras & lenses", lighting: "Lighting", grip: "Grip" },
   statusAvailable: "In the warehouse",
   statusOut: "Out",
   statusMaintenance: "Maintenance",
@@ -124,7 +126,9 @@ const en: RentCopy = {
   vatNote: "All prices on this site include 15% VAT.",
   cart: "Cart",
   navGear: "All gear",
-  seeAll: (category, n) => `${{ camera: "All cameras", lighting: "All lighting", grip: "All grip" }[category]} (${n})`,
+  seeAll: (category, n) => `${{ camera: "All cameras & lenses", lighting: "All lighting", grip: "All grip" }[category]} (${n})`,
+  browseByCategory: "Browse by category",
+  pieceCount: (n) => `${n} ${n === 1 ? "item" : "items"}`,
   pieces: (n) => `${n} ${n === 1 ? "piece" : "pieces"}`,
   addToCart: "Add to cart",
   inCart: "In your cart",
@@ -164,7 +168,7 @@ const ar: RentCopy = {
   gearHeading: "المعدات",
   gearSupport: "افتح القطعة، شوف سعر اليوم، واحجزها لتصويرك. أسماء المعدات بالإنجليزي.",
   gearEmpty: "ما فيه معدات مدرجة الحين.",
-  category: { camera: "كاميرات", lighting: "إضاءة", grip: "قبضة ومساند" },
+  category: { camera: "كاميرات وعدسات", lighting: "إضاءة", grip: "قبضة ومساند" },
   statusAvailable: "بالمستودع",
   statusOut: "خارج",
   statusMaintenance: "صيانة",
@@ -198,7 +202,9 @@ const ar: RentCopy = {
   cart: "السلة",
   navGear: "كل المعدات",
   seeAll: (category, n) =>
-    `${{ camera: "كل الكاميرات", lighting: "كل معدات الإضاءة", grip: "كل معدات القبضة والمساند" }[category]} (${n})`,
+    `${{ camera: "كل الكاميرات والعدسات", lighting: "كل معدات الإضاءة", grip: "كل معدات القبضة والمساند" }[category]} (${n})`,
+  browseByCategory: "تصفح حسب الفئة",
+  pieceCount: (n) => (n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتان" : n <= 10 ? `${n} قطع` : `${n} قطعة`),
   pieces: (n) => `${n} ${n === 2 ? "قطعتين" : n >= 3 && n <= 10 ? "قطع" : "قطعة"}`,
   addToCart: "أضف للسلة",
   inCart: "موجودة في سلتك",
