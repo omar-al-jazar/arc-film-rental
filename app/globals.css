@@ -271,10 +271,7 @@
 
 .rent-tile-stage {
   position: relative;
-  display: grid;
-  place-items: center;
   aspect-ratio: 4 / 3;
-  padding: 10% 8% 14%;
 }
 
 .rent-tile-stage::after {
@@ -290,11 +287,13 @@
   animation: gear-shadow 5s ease-in-out infinite;
 }
 
+/* Absolute so a wide cutout (the Alexa) can never stretch its stage and push the line below out of step. */
 .rent-tile-image {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: 100%;
-  height: 100%;
+  inset: 6% 6% 12%;
+  width: 88%;
+  height: 82%;
   object-fit: contain;
   animation: gear-float 5s ease-in-out infinite;
 }
@@ -306,14 +305,14 @@
 
 @keyframes gear-float {
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-20px) rotate(-1.5deg);
   }
 }
 
 @keyframes gear-shadow {
   50% {
-    transform: scaleX(0.82);
-    opacity: 0.6;
+    transform: scaleX(0.7);
+    opacity: 0.45;
   }
 }
 

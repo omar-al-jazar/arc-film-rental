@@ -21,7 +21,7 @@ function inside(px: number, py: number, pts: number[][]) {
   return hit;
 }
 
-test("the hero sun circles the R without ever touching it, on phone and desktop sizes", () => {
+test("the hero sun orbits the R in a circle without ever touching it, on phone and desktop sizes", () => {
   const [, , vw, vh] = MARK_VIEWBOX.split(" ").map(Number);
   const polys = MARK_POLYGONS.map((p) => p.points.split(" ").map((xy) => xy.split(",").map(Number)));
   for (const [width, sunRadius] of [
@@ -40,6 +40,7 @@ test("the hero sun circles the R without ever touching it, on phone and desktop 
         assert.ok(!inside(cx, cy, pts), `sun inside the R at ${angle}°`);
         const near = Math.min(...pts.map((a, i) => toSegment(cx, cy, a[0], a[1], ...(pts[(i + 1) % pts.length] as [number, number]))));
         assert.ok(near > r, `sun touches the R at ${angle}° (${width}px logo)`);
+        assert.ok(Math.abs(Math.hypot(x, y) - Math.hypot(...Object.values(sunOffset(0, width, height, sunRadius)))) < 1e-9, "orbit is a circle");
       }
     }
   }
