@@ -2,16 +2,19 @@
 
 import { useEffect, useRef } from "react";
 import { MARK_DEFS, MARK_POLYGONS, MARK_VIEWBOX, type MarkFace } from "@/lib/rent/mark-svg";
+import { sunOffset } from "@/lib/rent/sun-path";
 
-// Screen azimuth each face points to (0 = left, 90 = toward the viewer, 180 = right).
-const FACE_AZ: Record<Exclude<MarkFace, "top">, number> = { y: 45, x: 135 };
-// Where the light sits in the original drawing: left and a little in front.
-const SUN_AT_REST = 20;
-const AMBIENT = 0.35;
+// Where the light sits in the original drawing: left and a little above (0 = left, 90 = below, 180 = right, 270 = above).
+const SUN_AT_REST = 330;
+const AMBIENT = 0.45;
 
 const rad = (d: number) => (d * Math.PI) / 180;
-const lit = (sun: number, face: MarkFace) =>
-  face === "top" ? 0.55 + 0.45 * Math.max(0, Math.sin(rad(sun))) : AMBIENT + (1 - AMBIENT) * Math.max(0, Math.cos(rad(sun - FACE_AZ[face])));
+// The y faces look left, the x faces right, the top faces up; each brightens as the sun comes round to its side.
+const lit = (sun: number, face: MarkFace) => {
+  const c = Math.cos(rad(sun));
+  const toward = face === "top" ? -Math.sin(rad(sun)) : face === "y" ? c : -c;
+  return AMBIENT + (1 - AMBIENT) * Math.max(0, toward);
+};
 
 // Average grey of each face, so a white or black wash can scale it to a target brightness.
 const FACE_GREY = MARK_POLYGONS.map((p) => {
@@ -32,6 +35,12 @@ function SunMark() {
     let angle = SUN_AT_REST;
     let last = performance.now();
     let frame = 0;
+    // Logo and sun size on screen, for the sun's path.
+    let size = { width: 0, height: 0, sunRadius: 0 };
+    const measure = () => {
+      const box = svg.current?.getBoundingClientRect();
+      if (box) size = { width: box.width, height: box.height, sunRadius: (sun.current?.offsetWidth ?? 0) / 2 };
+    };
     const paint = () => {
       const s = Math.sin(rad(angle));
       const c = Math.cos(rad(angle));
@@ -50,15 +59,15 @@ function SunMark() {
         }
       });
       if (sun.current) {
-        // An ellipse around the mark: the front half passes low and large, the back half high and behind.
-        sun.current.style.transform = `translate(${-c * 150}%, ${s * 90}%) scale(${0.75 + 0.3 * (s + 1) / 2})`;
-        sun.current.style.zIndex = s > 0 ? "3" : "0";
+        const at = sunOffset(angle, size.width, size.height, size.sunRadius);
+        sun.current.style.transform = `translate(${at.x}px, ${at.y}px)`;
       }
       if (shadow.current) {
-        shadow.current.style.transform = `translateX(calc(-50% + ${c * 34}%)) scaleX(${1 + 0.7 * Math.abs(c)}) scaleY(${0.8 + 0.3 * Math.max(0, -s)})`;
-        shadow.current.style.opacity = String(0.22 + 0.25 * Math.max(0, s));
+        // The shadow falls away from the sun and fades while the sun is below the logo.
+        shadow.current.style.transform = `translateX(calc(-50% + ${c * 30}%)) scaleX(${1 + 0.6 * Math.abs(c)})`;
+        shadow.current.style.opacity = String(0.35 * Math.max(0, -s) + 0.08);
       }
-      if (svg.current) svg.current.style.setProperty("--rim", String(Math.max(0, -s)));
+      if (svg.current) svg.current.style.setProperty("--rim", String(Math.max(0, s) * 0.6));
     };
     const tick = (now: number) => {
       if (!paused.current) angle = (angle + ((now - last) / 1000) * 24) % 360;
@@ -66,9 +75,18 @@ function SunMark() {
       paint();
       frame = requestAnimationFrame(tick);
     };
+    const resize = new ResizeObserver(() => {
+      measure();
+      paint();
+    });
+    if (svg.current) resize.observe(svg.current);
+    measure();
     paint();
     if (!still) frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+    };
   }, []);
 
   return (

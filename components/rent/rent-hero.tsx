@@ -14,7 +14,7 @@ export default function RentHero({ copy }: { copy: RentCopy }) {
             {copy.heroSupport}
           </p>
           <HeroScrollLink
-            href="#camera"
+            href="#categories"
             className="rent-hero-action mt-2 inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-primary-foreground"
           >
             {copy.heroCta}
