@@ -8,9 +8,10 @@ import {
   availabilityFor,
   getPublicBusinessWhatsapp,
   getPublicGear,
+  getPublicSet,
   resolveDeliveryFee,
 } from "@/lib/rent/catalog";
-import { addDays, HOLD_MINUTES, rentalDays, riyadhToday } from "@/lib/rent/dates";
+import { addDays, HOLD_MINUTES, quote, rentalDays, riyadhToday } from "@/lib/rent/dates";
 import {
   isRentLocale,
   localizeReserveFormError,
@@ -18,7 +19,7 @@ import {
   type RentLocale,
 } from "@/lib/rent/i18n";
 import { saveCart, saveLastHold } from "@/lib/rent/cart";
-import { quoteCart } from "@/lib/rent/cart-rules";
+import { agreedRows, quoteCart } from "@/lib/rent/cart-rules";
 import { allowIp, allowPhone, clientIp } from "@/lib/rent/rate-limit";
 import { holdRequestText, whatsappLink } from "@/lib/rent/whatsapp";
 
@@ -50,6 +51,12 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   const gears = await Promise.all(parsed.data.barcodes.map((code) => getPublicGear(code)));
   if (gears.some((gear) => !gear)) return { error: err.missing };
   const pieces = gears.filter((gear) => gear != null);
+  // A set books exactly its own pieces, at the set's day rate.
+  const set = parsed.data.set ? await getPublicSet(parsed.data.set) : null;
+  if (parsed.data.set) {
+    const members = set?.members.map((gear) => gear.barcode).sort().join(",");
+    if (!set || members !== pieces.map((gear) => gear.barcode).sort().join(",")) return { error: err.missing };
+  }
   if (pieces.some((gear) => gear.status === "maintenance")) return { error: err.maintenance };
 
   const today = riyadhToday();
@@ -91,7 +98,9 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   // One row per piece, one insert: Postgres holds all of them or none (the overlap constraint fails the whole statement).
   // Price from stored day rates and the zone fee only; the delivery fee is charged once, on the first piece.
   const heldUntil = new Date(now.getTime() + HOLD_MINUTES * 60 * 1000);
-  const { rows } = quoteCart(days, pieces.map((gear) => gear.dayRateSar), parsed.data.fulfilment, delivery.feeSar);
+  const cartRows = quoteCart(days, pieces.map((gear) => gear.dayRateSar), parsed.data.fulfilment, delivery.feeSar).rows;
+  const setTotal = set?.setRateSar != null ? quote(days, set.setRateSar, parsed.data.fulfilment, delivery.feeSar).total : null;
+  const rows = setTotal != null ? agreedRows(cartRows, setTotal) : cartRows;
   const orderRef = crypto.randomUUID();
   const { error } = await admin.from("bookings").insert(
     pieces.map((gear, index) => {
@@ -127,7 +136,7 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   const text = holdRequestText(
     {
       customerName: parsed.data.name,
-      items: pieces.map((gear) => ({ name: gear.name, barcode: gear.barcode })),
+      items: [...(set ? [{ name: set.name, barcode: set.slug }] : []), ...pieces.map((gear) => ({ name: gear.name, barcode: gear.barcode }))],
       start: parsed.data.start,
       end: parsed.data.end,
     },

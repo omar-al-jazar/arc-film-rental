@@ -40,3 +40,11 @@ export function parseLastHold(raw: string | undefined): LastHold | null {
     return null;
   }
 }
+
+/** The day rate a customer pays for a set: its own rate, else the singles added up (null if any single has no rate). */
+export function setDayRate(set: { setRateSar: number | null; members: { dayRateSar: number | null }[] }) {
+  if (set.setRateSar != null) return set.setRateSar;
+  return set.members.some((piece) => piece.dayRateSar == null)
+    ? null
+    : set.members.reduce((sum, piece) => sum + (piece.dayRateSar ?? 0), 0);
+}

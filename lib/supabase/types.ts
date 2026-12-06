@@ -275,6 +275,57 @@ export type Database = {
         }>;
         Relationships: [];
       };
+      gear_sets: {
+        Row: {
+          id: number;
+          slug: string;
+          name: string;
+          category: EquipmentCategory;
+          day_rate_sar: number | null;
+          public_description: string | null;
+          sort_order: number;
+        };
+        Insert: {
+          id?: number;
+          slug: string;
+          name: string;
+          category: EquipmentCategory;
+          day_rate_sar?: number | null;
+          public_description?: string | null;
+          sort_order?: number;
+        };
+        Update: Partial<{
+          id: number;
+          slug: string;
+          name: string;
+          category: EquipmentCategory;
+          day_rate_sar: number | null;
+          public_description: string | null;
+          sort_order: number;
+        }>;
+        Relationships: [];
+      };
+      gear_set_members: {
+        Row: { set_id: number; equipment_id: number };
+        Insert: { set_id: number; equipment_id: number };
+        Update: Partial<{ set_id: number; equipment_id: number }>;
+        Relationships: [
+          {
+            foreignKeyName: "gear_set_members_set_id_fkey";
+            columns: ["set_id"];
+            isOneToOne: false;
+            referencedRelation: "gear_sets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "gear_set_members_equipment_id_fkey";
+            columns: ["equipment_id"];
+            isOneToOne: false;
+            referencedRelation: "equipment";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       rental_settings: {
         Row: { id: boolean; delivery_fee_sar: number | null; business_whatsapp: string | null };
         Insert: { id?: boolean; delivery_fee_sar?: number | null; business_whatsapp?: string | null };

@@ -49,6 +49,9 @@ export type RentCopy = {
   cart: string;
   navGear: string;
   seeAll: (category: "camera" | "lighting" | "grip", n: number) => string;
+  singleLens: string;
+  setsHeading: string;
+  setOf: (n: number) => string;
   browseByCategory: string;
   pieceCount: (n: number) => string;
   pieces: (n: number) => string;
@@ -84,6 +87,9 @@ const en: RentCopy = {
   heroHeadline: "Film gear, held for your shoot.",
   heroSupport: "Pick a kit, choose dates in Riyadh, hold them for 2 hours.",
   heroCta: "Browse the gear",
+  singleLens: "Single",
+  setsHeading: "Full sets",
+  setOf: (n) => `${n} lenses, booked together`,
   gearHeading: "The gear",
   gearSupport: "Open a piece, see the day rate, and hold it for your shoot.",
   gearEmpty: "No gear is listed yet.",
@@ -156,6 +162,9 @@ const ar: RentCopy = {
   heroHeadline: "معدات تصوير محجوزة لتصويرك.",
   heroSupport: "اختر عدة، حدد التواريخ بالرياض، واحجزها ساعتين.",
   heroCta: "تصفح المعدات",
+  singleLens: "لحالها",
+  setsHeading: "أطقم كاملة",
+  setOf: (n) => `${n} عدسات تنحجز مع بعض`,
   gearHeading: "المعدات",
   gearSupport: "افتح القطعة، شوف سعر اليوم، واحجزها لتصويرك. أسماء المعدات بالإنجليزي.",
   gearEmpty: "ما فيه معدات مدرجة الحين.",
