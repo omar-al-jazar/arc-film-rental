@@ -48,6 +48,21 @@ export type RentCopy = {
   vatNote: string;
   cart: string;
   navGear: string;
+  navCrew: string;
+  crewHeading: string;
+  crewSupport: string;
+  crewDepartment: Record<"camera" | "lighting" | "grip" | "sound", string>;
+  crewAdd: (role: string) => string;
+  crewRemove: (role: string) => string;
+  crewPicked: (n: number) => string;
+  crewPickRoles: string;
+  crewDates: string;
+  crewPickStart: string;
+  crewPickEnd: string;
+  crewNote: string;
+  crewNotePlaceholder: string;
+  crewSend: string;
+  crewSendHint: string;
   seeAll: (category: "camera" | "lighting" | "grip", n: number) => string;
   singleLens: string;
   setsHeading: string;
@@ -126,6 +141,21 @@ const en: RentCopy = {
   vatNote: "All prices on this site include 15% VAT.",
   cart: "Cart",
   navGear: "All gear",
+  navCrew: "Crew",
+  crewHeading: "Crew by the day",
+  crewSupport: "Pick who you need and your shoot days. We send the day rate on WhatsApp.",
+  crewDepartment: { camera: "Camera", lighting: "Lighting", grip: "Grip", sound: "Sound" },
+  crewAdd: (role) => `Add a ${role}`,
+  crewRemove: (role) => `Remove a ${role}`,
+  crewPicked: (n) => (n === 1 ? "1 person" : `${n} people`),
+  crewPickRoles: "Add at least one person.",
+  crewDates: "Shoot days",
+  crewPickStart: "Tap the first shoot day.",
+  crewPickEnd: "Tap the last shoot day, or the same day for one day.",
+  crewNote: "About the shoot (optional)",
+  crewNotePlaceholder: "Location, call time, type of shoot",
+  crewSend: "Request on WhatsApp",
+  crewSendHint: "Opens WhatsApp with your request written out.",
   seeAll: (category, n) => `${{ camera: "All cameras & lenses", lighting: "All lighting", grip: "All grip" }[category]} (${n})`,
   browseByCategory: "Browse by category",
   pieceCount: (n) => `${n} ${n === 1 ? "item" : "items"}`,
@@ -201,6 +231,21 @@ const ar: RentCopy = {
   vatNote: "جميع الأسعار في الموقع شاملة ضريبة القيمة المضافة 15%.",
   cart: "السلة",
   navGear: "كل المعدات",
+  navCrew: "الطاقم",
+  crewHeading: "طاقم تصوير باليوم",
+  crewSupport: "اختر اللي تحتاجهم وأيام التصوير، ونرسل لك السعر اليومي على الواتساب.",
+  crewDepartment: { camera: "الكاميرا", lighting: "الإضاءة", grip: "القريب", sound: "الصوت" },
+  crewAdd: (role) => `زيد ${role}`,
+  crewRemove: (role) => `شيل ${role}`,
+  crewPicked: (n) => (n === 1 ? "شخص واحد" : `${n} أشخاص`),
+  crewPickRoles: "اختر شخص واحد على الأقل.",
+  crewDates: "أيام التصوير",
+  crewPickStart: "اختر أول يوم تصوير.",
+  crewPickEnd: "اختر آخر يوم، أو نفس اليوم لو التصوير يوم واحد.",
+  crewNote: "عن التصوير (اختياري)",
+  crewNotePlaceholder: "المكان، وقت الحضور، نوع التصوير",
+  crewSend: "اطلبهم على الواتساب",
+  crewSendHint: "يفتح لك الواتساب وطلبك مكتوب جاهز.",
   seeAll: (category, n) =>
     `${{ camera: "كل الكاميرات والعدسات", lighting: "كل معدات الإضاءة", grip: "كل معدات القبضة والمساند" }[category]} (${n})`,
   browseByCategory: "تصفح حسب الفئة",
