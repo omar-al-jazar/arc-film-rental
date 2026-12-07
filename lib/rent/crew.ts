@@ -13,6 +13,7 @@ export const CREW_ROLES = [
   { slug: "key-light", department: "lighting", ar: "فني الإضاءة الرئيسي", en: "Key light" },
   { slug: "light-assistant", department: "lighting", ar: "مساعد إضاءة", en: "Light assistant" },
   { slug: "key-grip", department: "grip", ar: "رئيس القريب", en: "Key grip" },
+  { slug: "grip-assistant", department: "grip", ar: "مساعد قريب", en: "Grip assistant" },
   { slug: "sound-engineer", department: "sound", ar: "مهندس صوت", en: "Sound engineer" },
   { slug: "sound-assistant", department: "sound", ar: "مساعد صوت", en: "Sound assistant" },
 ] as const satisfies readonly { slug: string; department: CrewDepartment; ar: string; en: string }[];

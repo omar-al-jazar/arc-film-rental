@@ -83,11 +83,22 @@ export default async function RentIndexPage() {
         </div>
       </section>
       {whatsapp ? (
-        <section id="crew" className="rent-chapter border-t border-border">
-          <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-8 px-6 py-14 lg:px-10 lg:py-20">
+        <section id="crew" className="rent-chapter crew-scene isolate overflow-hidden">
+          {/* Stock footage: Elias Cherian on Pexels (free licence), two clips joined into one loop. Decorative, so muted and hidden from screen readers. */}
+          <video
+            className="crew-scene-video"
+            src="/crew/on-set.mp4"
+            poster="/crew/on-set.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto flex w-full max-w-[90rem] flex-col gap-8 px-6 py-14 lg:px-10 lg:py-20">
             <div className="flex flex-col gap-3">
               <h2 className="font-heading text-4xl leading-none font-bold sm:text-5xl">{copy.crewHeading}</h2>
-              <p className="max-w-[52ch] text-lg text-muted-foreground">{copy.crewSupport}</p>
+              <p className="crew-scene-muted max-w-[52ch] text-lg">{copy.crewSupport}</p>
             </div>
             <CrewRequest locale={locale} whatsapp={whatsapp} />
           </div>

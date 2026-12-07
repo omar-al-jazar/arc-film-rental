@@ -31,7 +31,7 @@ export default function CrewRequest({ locale, whatsapp }: { locale: RentLocale; 
       <div className="grid grid-cols-1 content-start gap-x-8 gap-y-6 sm:grid-cols-2">
         {DEPARTMENTS.map((department) => (
           <div key={department} className="flex flex-col gap-2">
-            <h3 className="text-sm font-semibold text-muted-foreground">{copy.crewDepartment[department]}</h3>
+            <h3 className="crew-scene-muted text-sm font-semibold">{copy.crewDepartment[department]}</h3>
             <ul className="flex flex-col gap-2">
               {CREW_ROLES.filter((role) => role.department === department).map((role) => {
                 const n = counts[role.slug] ?? 0;
@@ -40,7 +40,7 @@ export default function CrewRequest({ locale, whatsapp }: { locale: RentLocale; 
                   <li
                     key={role.slug}
                     data-picked={n > 0 || undefined}
-                    className="crew-role flex items-center justify-between gap-3 rounded-xl border border-border bg-[var(--product-paper)] py-2.5 ps-4 pe-2"
+                    className="crew-role flex items-center text-foreground justify-between gap-3 rounded-xl border border-border bg-[var(--product-paper)] py-2.5 ps-4 pe-2"
                   >
                     <span className="flex min-w-0 flex-col gap-1">
                       <span className="font-heading text-lg leading-[1.3] font-bold">{label}</span>
@@ -73,7 +73,7 @@ export default function CrewRequest({ locale, whatsapp }: { locale: RentLocale; 
         ))}
       </div>
 
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5">
+      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-foreground">
         <FieldSet className="gap-2">
           <FieldLegend variant="label">{copy.crewDates}</FieldLegend>
           <Calendar
