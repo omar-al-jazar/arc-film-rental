@@ -380,6 +380,13 @@ html:has(.rent) {
   scroll-snap-type: y proximity;
 }
 
+/* Phones scroll with momentum and a resizing address bar; snapping fights both, so it is desktop only. */
+@media (pointer: coarse) {
+  html:has(.rent) {
+    scroll-snap-type: none;
+  }
+}
+
 /* The nav is a snap point too, or the hero's snap keeps pulling the page back under it. */
 .rent-nav,
 .rent-chapter {
