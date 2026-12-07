@@ -386,6 +386,62 @@ html:has(.rent) {
   scroll-snap-align: start;
 }
 
+/*
+ * Home scene change, the vertical move Apple and the GTA VI site use: the section you leave sinks back
+ * and fades while the next one rises over it with rounded top corners. Only transforms move, so the
+ * layout (and the scroll snap above) stays where it was. Browsers without scroll timelines just scroll.
+ */
+.rent-chapter,
+.rent > footer {
+  position: relative;
+  background-color: var(--background);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rent-chapter {
+      animation: chapter-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .rent-chapter + .rent-chapter {
+      animation:
+        chapter-arrive linear both,
+        chapter-recede linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 100%,
+        exit 0% exit 100%;
+    }
+
+    .rent > footer {
+      animation: chapter-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes chapter-recede {
+  to {
+    translate: 0 45%;
+    scale: 0.9;
+    opacity: 0.25;
+  }
+}
+
+@keyframes chapter-arrive {
+  from {
+    border-radius: 40px 40px 0 0;
+    box-shadow: 0 -24px 60px -28px color-mix(in oklab, var(--foreground) 35%, transparent);
+  }
+  to {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rent-hero-text,
   .rent-hero-stage {
