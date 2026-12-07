@@ -32,7 +32,7 @@ export default function CrewRequest({ locale, whatsapp }: { locale: RentLocale; 
         {DEPARTMENTS.map((department) => (
           <div key={department} className="flex flex-col gap-2">
             <h3 className="crew-scene-muted text-sm font-semibold">{copy.crewDepartment[department]}</h3>
-            <ul className="flex flex-col gap-2">
+            <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-col">
               {CREW_ROLES.filter((role) => role.department === department).map((role) => {
                 const n = counts[role.slug] ?? 0;
                 const label = locale === "ar" ? role.ar : role.en;
@@ -40,17 +40,17 @@ export default function CrewRequest({ locale, whatsapp }: { locale: RentLocale; 
                   <li
                     key={role.slug}
                     data-picked={n > 0 || undefined}
-                    className="crew-role flex items-center text-foreground justify-between gap-3 rounded-xl border border-border bg-[var(--product-paper)] py-2.5 ps-4 pe-2"
+                    className="crew-role flex flex-col justify-between gap-2 rounded-xl border border-border bg-[var(--product-paper)] p-3 text-foreground sm:flex-row sm:items-center sm:gap-3 sm:py-2.5 sm:ps-4 sm:pe-2"
                   >
                     <span className="flex min-w-0 flex-col gap-1">
-                      <span className="font-heading text-lg leading-[1.3] font-bold">{label}</span>
+                      <span className="font-heading text-base leading-[1.3] font-bold sm:text-lg">{label}</span>
                       {locale === "ar" ? (
                         <span className="text-xs text-muted-foreground" dir="ltr">
                           {role.en}
                         </span>
                       ) : null}
                     </span>
-                    <span className="flex shrink-0 items-center gap-1">
+                    <span className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
                       {n > 0 ? (
                         <>
                           <StepButton label={copy.crewRemove(label)} onClick={() => bump(role.slug, -1)}>
@@ -71,9 +71,19 @@ export default function CrewRequest({ locale, whatsapp }: { locale: RentLocale; 
             </ul>
           </div>
         ))}
+        {people > 0 ? (
+          // Phones: the roles list is long, so a bar sticks to the screen bottom until the dates card scrolls in.
+          <a
+            href="#crew-dates"
+            className="sticky bottom-3 z-10 flex h-12 items-center justify-between rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-lg sm:col-span-2 lg:hidden"
+          >
+            <span>{copy.crewPicked(people)}</span>
+            <span>{copy.crewDates} ↓</span>
+          </a>
+        ) : null}
       </div>
 
-      <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-foreground">
+      <div id="crew-dates" className="flex scroll-mt-20 flex-col gap-4 rounded-2xl border border-border bg-card p-5 text-foreground">
         <FieldSet className="gap-2">
           <FieldLegend variant="label">{copy.crewDates}</FieldLegend>
           <Calendar
