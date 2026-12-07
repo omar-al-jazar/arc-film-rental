@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import CrewVideo from "@/components/rent/crew-video";
 import CrewRequest from "@/components/rent/crew-request";
 import RentHero from "@/components/rent/rent-hero";
 import { getPublicBusinessWhatsapp, listPublicGear, presentPublicGear } from "@/lib/rent/catalog";
@@ -83,18 +84,11 @@ export default async function RentIndexPage() {
         </div>
       </section>
       {whatsapp ? (
-        <section id="crew" className="rent-chapter crew-scene isolate overflow-hidden">
-          {/* Stock footage: Elias Cherian on Pexels (free licence), two clips joined into one loop. Decorative, so muted and hidden from screen readers. */}
-          <video
-            className="crew-scene-video"
-            src="/crew/on-set.mp4"
-            poster="/crew/on-set.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+        <section id="crew" className="rent-chapter crew-scene isolate overflow-clip">
+          {/* Stock footage, free Pexels licence: cottonbro studio (3888250), Elias Cherian (36604692), Jonathan Cooper (13583272). Decorative, so muted and hidden from screen readers. */}
+          <div className="crew-scene-backdrop" aria-hidden="true">
+            <CrewVideo />
+          </div>
           <div className="relative mx-auto flex w-full max-w-[90rem] flex-col gap-8 px-6 py-14 lg:px-10 lg:py-20">
             <div className="flex flex-col gap-3">
               <h2 className="font-heading text-4xl leading-none font-bold sm:text-5xl">{copy.crewHeading}</h2>
