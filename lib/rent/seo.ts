@@ -44,8 +44,8 @@ export const BUSINESS_EMAIL = "rakan@arcfilmrental.com";
 /**
  * schema.org LocalBusiness for the shop home page, so search engines and AI
  * answers can name the business, where it is and how to reach it. Address and
- * pin are from OpenStreetMap for Omar's map link; no building number (Saudi
- * National Address) or opening hours until the owner gives them.
+ * pin are from OpenStreetMap for Omar's map link; open 24 hours, every day.
+ * No building number (Saudi National Address) until the owner gives it.
  */
 export function localBusinessJsonLd({ whatsapp, description }: { whatsapp: string | null; description: string }) {
   const site = "https://arcfilmrental.com";
@@ -73,6 +73,12 @@ export function localBusinessJsonLd({ whatsapp, description }: { whatsapp: strin
     hasMap: "https://www.google.com/maps?q=24.59032,46.69236",
     areaServed: { "@type": "City", name: "Riyadh" },
     currenciesAccepted: "SAR",
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
   };
 }
 

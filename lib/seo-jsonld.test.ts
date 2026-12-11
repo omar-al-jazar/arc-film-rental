@@ -8,6 +8,7 @@ test("business data carries the WhatsApp number in international form", () => {
   assert.equal(data.address.addressLocality, "Riyadh");
   assert.equal(data.address.postalCode, "12791");
   assert.deepEqual([data.geo.latitude, data.geo.longitude], [24.59032, 46.69236]);
+  assert.equal(data.openingHoursSpecification.dayOfWeek.length, 7);
 });
 
 test("no number means no telephone field", () => {
