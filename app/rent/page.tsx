@@ -6,7 +6,7 @@ import RentHero from "@/components/rent/rent-hero";
 import { getPublicBusinessWhatsapp, listPublicGear, presentPublicGear } from "@/lib/rent/catalog";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
-import { shopMetadata } from "@/lib/rent/seo";
+import { jsonLdScript, localBusinessJsonLd, shopMetadata } from "@/lib/rent/seo";
 import type { EquipmentCategory } from "@/lib/supabase/types";
 import alexaCutout from "@/public/gear/CAM-0005.png";
 import pantherCutout from "@/public/gear/GRP-0040.png";
@@ -39,8 +39,11 @@ export default async function RentIndexPage() {
     return { category, count: presentPublicGear(items).length, cover };
   }).filter((tile) => tile.count > 0);
 
+  const business = localBusinessJsonLd({ whatsapp, description: copy.metaDescription });
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(business) }} />
       <RentHero copy={copy} />
       <section id="categories" className="rent-chapter border-t border-border">
         <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-8 px-6 py-14 lg:px-10 lg:py-20">

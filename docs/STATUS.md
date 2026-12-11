@@ -45,6 +45,7 @@ Last updated 11 Dec 2026, by Claude.
 ## Waiting on the user
 
 - Photos for the 4 pieces in #40.
+- Building number and extra number (Saudi National Address) for the LocalBusiness data; check the SPL National Address app.
 
 ## Known problems
 
@@ -109,3 +110,6 @@ Last updated 11 Dec 2026, by Claude.
 - 7 Dec: Omar on a phone: the live shop still hid the nav (swipe-up stops at 114px) and scrolling stuck; the crew clip looked sped up. Scroll snap is now off on touch screens (`pointer: coarse`), desktop keeps it; phone swipe test on the local build reaches 0 both ways. Crew background is now only the normal-speed Pexels clip (36604687), black and white, 7.8s plain loop, 350 KB; the time-lapse clip is dropped.
 - 11 Dec, 1:07 PM Riyadh: SEO report (HOTH, grade C+) fixes started. Cloudflare Always Use HTTPS turned on; http:// and http://www now 301 to https. `<html lang>` was hard-coded `en` on Arabic pages; the root layout now uses the shop locale cookie (`ar` by default, `en` if picked). Staff pages on `main` are still English but also get `ar` until the staff Arabic work lands. #77 merged and deployed (only `app/layout.tsx` rsynced); live `/rent` says `lang="ar"`, `en` with the English cookie.
 - 11 Dec: Shop title and description lengthened for search (report: title 31, description 78 chars). Arabic title 58, description 147; English 53 / 157. They name ARRI, Sony, Aputure, SkyPanel, the 2-hour hold, WhatsApp and crew by the day. Used on `/rent` and the category pages.
+- 11 Dec: #78 merged and deployed (only `lib/rent/i18n.ts` rsynced); live titles checked in both languages. LocalBusiness JSON-LD on `/rent` (`localBusinessJsonLd` in `lib/rent/seo.ts`): name, Riyadh, SA, email, WhatsApp as telephone, logo, SAR. No street address or opening hours yet: Omar to give them (and set up a Google Business Profile). Not rendered locally (local Docker image is old); check live after deploy.
+- 11 Dec, 1:55 PM Riyadh: LocalBusiness JSON-LD now has the address: Al Aqtar Street, Ad Duraihimiyah, Riyadh 12791, and the map pin 24.59032, 46.69236. Both come from OpenStreetMap for Omar's map link. The building number and extra number (Saudi National Address) are still missing; Omar can check them in the SPL National Address app.
+- 11 Dec, 2:55 PM Riyadh: LocalBusiness JSON-LD says open 24 hours, every day (Omar: it is a 24-hour business). Building number still missing; reminder filed as an issue.
