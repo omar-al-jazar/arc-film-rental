@@ -2,7 +2,7 @@
 
 The only handoff between Cursor and Claude Code (the old `LOCAL-HANDOFF.md` and `BARAKAT-CLAUDE-TASK.md` are gone). Whoever finishes a task updates this file in the same pull request. GitHub is newer than this file: check open pull requests and unmerged branches before trusting it.
 
-Last updated 7 Dec 2026, by Claude.
+Last updated 11 Dec 2026, by Claude.
 
 ## Now: bright shop in review (#49, `claude/hallmark-hero`); pixel-art prototype next
 
@@ -107,3 +107,4 @@ Last updated 7 Dec 2026, by Claude.
 - 7 Dec: Home gets a third section, **Crew by the day** (`#crew`, nav link الطاقم): 10 roles in 4 departments (`lib/rent/crew.ts`), + / − per role, shoot-day range calendar (days counted inclusive), optional note; the request opens WhatsApp to the business number with the list written out (`crewRequestText`, tested). No rates stored yet: the message asks for the day rate. Section hides if no business WhatsApp. Home sections now change like Apple / GTA VI: the one you leave sinks back and fades while the next rises over it with rounded top corners (CSS scroll timelines, transforms only, so scroll snap is unchanged; reduced motion and browsers without scroll timelines just scroll). Checked in local Docker build + headless Chrome.
 - 7 Dec: Crew adds Grip assistant (11 roles). The crew section is now a dark scene over a looping film-crew video (`public/crew/on-set.mp4`, 12s, 0.9 MB, two Pexels clips by Elias Cherian, free licence, joined with ffmpeg; `on-set.jpg` poster, shown alone under reduced motion). Cards stay white paper.
 - 7 Dec: Omar on a phone: the live shop still hid the nav (swipe-up stops at 114px) and scrolling stuck; the crew clip looked sped up. Scroll snap is now off on touch screens (`pointer: coarse`), desktop keeps it; phone swipe test on the local build reaches 0 both ways. Crew background is now only the normal-speed Pexels clip (36604687), black and white, 7.8s plain loop, 350 KB; the time-lapse clip is dropped.
+- 11 Dec, 1:07 PM Riyadh: SEO report (HOTH, grade C+) fixes started. Cloudflare Always Use HTTPS turned on; http:// and http://www now 301 to https. `<html lang>` was hard-coded `en` on Arabic pages; the root layout now uses the shop locale cookie (`ar` by default, `en` if picked). Staff pages on `main` are still English but also get `ar` until the staff Arabic work lands. Needs a Barakat redeploy to go live.
