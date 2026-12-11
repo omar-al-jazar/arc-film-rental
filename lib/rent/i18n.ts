@@ -176,8 +176,8 @@ const en: RentCopy = {
   rangeTaken: "That range includes a booked day.",
   daysUnit: (n) => (n === 1 ? "1 day" : `${n} days`),
   kitPhotoPlaceholder: "[ KIT PHOTO ]",
-  metaTitle: "ARC — Film equipment rental in Riyadh",
-  metaDescription: "Rent cameras, lighting and grip in Riyadh. Pick your dates and hold them online for 2 hours.",
+  metaTitle: "ARC — Film camera, lighting and grip rental in Riyadh",
+  metaDescription: "Rent ARRI and Sony cameras, lenses, Aputure and SkyPanel lights and grip in Riyadh. Hold your dates online for 2 hours, confirm on WhatsApp. Crew by the day.",
   metaKitTitle: (name) => `Rent ${name} in Riyadh — ARC`,
   metaKitDescription: (name) => `Rent ${name} in Riyadh by the day. Pick your dates and hold them online for 2 hours.`,
 };
@@ -267,8 +267,8 @@ const ar: RentCopy = {
   rangeTaken: "هالمدى فيه يوم محجوز.",
   daysUnit: (n) => `${n} ${n === 1 ? "يوم" : "أيام"}`,
   kitPhotoPlaceholder: "[ صورة العدة ]",
-  metaTitle: "ARC — تأجير معدات تصوير بالرياض",
-  metaDescription: "إيجار كاميرات وإضاءة وجريب بالرياض. اختر التواريخ واحجزها أونلاين لمدة ساعتين.",
+  metaTitle: "ARC — تأجير كاميرات وإضاءة وجريب للتصوير السينمائي بالرياض",
+  metaDescription: "إيجار كاميرات ARRI وSony وعدسات وإضاءة Aputure وSkyPanel وجريب بالرياض. احجز تواريخك أونلاين ساعتين وأكّد على الواتساب. وفيه طاقم تصوير باليوم بعد.",
   metaKitTitle: (name) => `إيجار ${name} بالرياض — ARC`,
   metaKitDescription: (name) => `إيجار ${name} بالرياض باليوم. اختر التواريخ واحجزها أونلاين لمدة ساعتين.`,
 };
