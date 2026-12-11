@@ -43,8 +43,9 @@ export const BUSINESS_EMAIL = "rakan@arcfilmrental.com";
 
 /**
  * schema.org LocalBusiness for the shop home page, so search engines and AI
- * answers can name the business, its city and how to reach it. Only facts we
- * hold: no street address or opening hours until the owner gives them.
+ * answers can name the business, where it is and how to reach it. Address and
+ * pin are from OpenStreetMap for Omar's map link; no building number (Saudi
+ * National Address) or opening hours until the owner gives them.
  */
 export function localBusinessJsonLd({ whatsapp, description }: { whatsapp: string | null; description: string }) {
   const site = "https://arcfilmrental.com";
@@ -61,7 +62,15 @@ export function localBusinessJsonLd({ whatsapp, description }: { whatsapp: strin
     image: `${site}/og.png`,
     email: BUSINESS_EMAIL,
     ...(phone ? { telephone: `+${phone}` } : {}),
-    address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressCountry: "SA" },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Al Aqtar Street, Ad Duraihimiyah",
+      addressLocality: "Riyadh",
+      postalCode: "12791",
+      addressCountry: "SA",
+    },
+    geo: { "@type": "GeoCoordinates", latitude: 24.59032, longitude: 46.69236 },
+    hasMap: "https://www.google.com/maps?q=24.59032,46.69236",
     areaServed: { "@type": "City", name: "Riyadh" },
     currenciesAccepted: "SAR",
   };

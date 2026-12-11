@@ -6,6 +6,8 @@ test("business data carries the WhatsApp number in international form", () => {
   const data = localBusinessJsonLd({ whatsapp: "0551234567", description: "d" });
   assert.equal(data.telephone, "+966551234567");
   assert.equal(data.address.addressLocality, "Riyadh");
+  assert.equal(data.address.postalCode, "12791");
+  assert.deepEqual([data.geo.latitude, data.geo.longitude], [24.59032, 46.69236]);
 });
 
 test("no number means no telephone field", () => {
