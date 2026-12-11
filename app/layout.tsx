@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Unbounded, Figtree, IBM_Plex_Mono } from "next/font/google";
+import { getRentLocale } from "@/lib/rent/locale";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -27,10 +28,12 @@ export const metadata: Metadata = {
   description: "Film equipment checkout and inventory",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Search engines read the language from <html>; the shop is Arabic unless the visitor picked English.
+  const locale = await getRentLocale();
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`dark ${unbounded.variable} ${figtree.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
