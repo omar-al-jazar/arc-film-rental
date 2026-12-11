@@ -4,9 +4,8 @@ import { getCart } from "@/lib/rent/cart";
 import { getPublicBusinessWhatsapp } from "@/lib/rent/catalog";
 import { rentCopy } from "@/lib/rent/i18n";
 import { getRentLocale } from "@/lib/rent/locale";
+import { BUSINESS_EMAIL } from "@/lib/rent/seo";
 import { whatsappLink } from "@/lib/rent/whatsapp";
-
-const BUSINESS_EMAIL = "rakan@arcfilmrental.com";
 
 export default async function RentLayout({ children }: LayoutProps<"/rent">) {
   const locale = await getRentLocale();
