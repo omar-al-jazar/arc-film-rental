@@ -21,7 +21,7 @@ import {
 import { saveCart, saveLastHold } from "@/lib/rent/cart";
 import { agreedRows, quoteCart } from "@/lib/rent/cart-rules";
 import { allowIp, allowPhone, clientIp } from "@/lib/rent/rate-limit";
-import { holdRequestText, whatsappLink } from "@/lib/rent/whatsapp";
+import { holdRequestText, normalizeWhatsappDigits, whatsappLink } from "@/lib/rent/whatsapp";
 
 export type ReserveState = {
   error?: string;
@@ -44,9 +44,11 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
   const locale: RentLocale = isRentLocale(parsed.data.locale) ? parsed.data.locale : "ar";
   const err = reserveErrors[locale];
 
+  // One form per number: "055 123 4567" and "+966551234567" must count as the same phone.
+  const phone = normalizeWhatsappDigits(parsed.data.phone) ?? parsed.data.phone;
   const ip = await clientIp();
   if (!allowIp(ip)) return { error: err.rateIp };
-  if (!(await allowPhone(parsed.data.phone))) return { error: err.ratePhone };
+  if (!(await allowPhone(phone))) return { error: err.ratePhone };
 
   const gears = await Promise.all(parsed.data.barcodes.map((code) => getPublicGear(code)));
   if (gears.some((gear) => !gear)) return { error: err.missing };
@@ -113,7 +115,7 @@ export async function reserveGear(_prev: ReserveState, formData: FormData): Prom
         status: "held" as const,
         held_until: heldUntil.toISOString(),
         customer_name: parsed.data.name,
-        customer_phone: parsed.data.phone,
+        customer_phone: phone,
         day_rate_sar: gear.dayRateSar,
         delivery_fee_sar: priced.fee,
         delivery_zone_id: parsed.data.fulfilment === "delivery" ? delivery.zoneId : null,

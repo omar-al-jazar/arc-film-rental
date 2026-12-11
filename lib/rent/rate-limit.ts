@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/server";
+import { ipFromHeaders } from "@/lib/security/client-ip";
 
 /** Sliding window for public reserve. Keeps spam off without a Redis box. */
 const WINDOW_MS = 15 * 60 * 1000;
@@ -12,15 +13,8 @@ function prune(hits: number[], now: number): number[] {
   return hits.filter((t) => now - t < WINDOW_MS);
 }
 
-/** Best-effort IP key from the incoming request. Empty when unknown. */
 export async function clientIp(): Promise<string> {
-  const h = await headers();
-  const forwarded = h.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return h.get("x-real-ip")?.trim() ?? "";
+  return ipFromHeaders(await headers());
 }
 
 /** In-process IP cap. Soft on multi-instance hosts; still cuts hot loops. */
